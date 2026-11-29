@@ -12,269 +12,12 @@
   // SVG Data URI dự phòng chất lượng cao (không bao giờ lỗi)
   const FALLBACK_IMAGE = "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%20fill%3D%22none%22%3E%3Crect%20width%3D%22300%22%20height%3D%22300%22%20fill%3D%22%23F5F5F5%22%2F%3E%3Cpath%20d%3D%22M150%20110c-16.57%200-30%2013.43-30%2030s13.43%2030%2030%2030%2030-13.43%2030-30-13.43-30-30-30zm0%2048c-9.94%200-18-8.06-18-18s8.06-18%2018-18%2018%208.06%2018%2018-8.06%2018-18%2018zm60-88H90c-11.05%200-20%208.95-20%2020v120c0%2011.05%208.95%2020%2020%2020h120c11.05%200%2020-8.95%2020-20V90c0-11.05-8.95-20-20-20zm8%20140c0%204.41-3.59%208-8%208H90c-4.41%200-8-3.59-8-8V90c0-4.41%203.59-8%208-8h120c4.41%200%208%203.59%208%208v120z%22%20fill%3D%22%23B0B0B0%22%2F%3E%3Ctext%20x%3D%22150%22%20y%3D%22225%22%20text-anchor%3D%22middle%22%20fill%3D%22%23888888%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22500%22%3EImage%20Not%20Available%3C%2Ftext%3E%3C%2Fsvg%3E";
 
-  // Bộ dữ liệu sản phẩm mẫu phong phú từ tài nguyên ảnh của dự án
-  const MOCK_PRODUCTS = [
-    {
-      id: 1,
-      name: "Gucci duffle bag",
-      category: "fashion",
-      price: 960,
-      oldPrice: 1160,
-      discount: "-35%",
-      badge: "-35%",
-      badgeType: "sale",
-      rating: 5.0,
-      reviewsCount: 65,
-      image: "../assets/images/products/Frame 606.png",
-      stock: "In Stock",
-      description: "Túi du lịch Gucci Duffle Bag phong cách thanh lịch, chất liệu da cao cấp chống thấm nước, khóa mạ vàng tinh tế, phù hợp cho mọi chuyến đi."
-    },
-    {
-      id: 2,
-      name: "RGB liquid CPU Cooler",
-      category: "electronics",
-      price: 1960,
-      oldPrice: null,
-      discount: null,
-      badge: null,
-      badgeType: null,
-      rating: 4.8,
-      reviewsCount: 42,
-      image: "../assets/images/products/Frame 610.png",
-      stock: "In Stock",
-      description: "Bộ tản nhiệt nước AIO hiệu năng cao kèm đèn LED ARGB tùy biến, quạt tản nhiệt êm ái, tương thích hoàn hảo socket Intel & AMD mới nhất."
-    },
-    {
-      id: 3,
-      name: "GP11 Shooter USB Gamepad",
-      category: "gaming",
-      price: 550,
-      oldPrice: null,
-      discount: null,
-      badge: null,
-      badgeType: null,
-      rating: 4.9,
-      reviewsCount: 55,
-      image: "../assets/images/products/GP11_PRD3 1.png",
-      stock: "In Stock",
-      description: "Tay cầm chơi game USB cổng đôi với bộ rung phản hồi lực chân thực, phím bấm êm tay, tối ưu cho game đua xe và bóng đá trên PC."
-    },
-    {
-      id: 4,
-      name: "Quilted Satin Jacket",
-      category: "fashion",
-      price: 750,
-      oldPrice: null,
-      discount: null,
-      badge: null,
-      badgeType: null,
-      rating: 4.7,
-      reviewsCount: 38,
-      image: "../assets/images/products/698717_Z8A1X_3475_001_100_0000_Light-Reversible-quilted-satin-jacket 1.png",
-      stock: "In Stock",
-      description: "Áo khoác satin trần bông siêu nhẹ, thiết kế hai mặt tiện dụng, kiểu dáng bomber trẻ trung giữ ấm tuyệt vời trong mùa đông."
-    },
-    {
-      id: 5,
-      name: "ASUS FHD Gaming Laptop",
-      category: "computers",
-      price: 960,
-      oldPrice: 1160,
-      discount: "-35%",
-      badge: "-35%",
-      badgeType: "sale",
-      rating: 5.0,
-      reviewsCount: 65,
-      image: "../assets/images/products/ideapad-gaming-3i-01-500x500 1.png",
-      stock: "In Stock",
-      description: "Laptop gaming ASUS màn hình 144Hz FHD sắc nét, vi xử lý Core i7 mạnh mẽ, card đồ họa RTX cân mọi tựa game AAA mượt mà."
-    },
-    {
-      id: 6,
-      name: "IPS LCD Gaming Monitor",
-      category: "computers",
-      price: 1160,
-      oldPrice: null,
-      discount: null,
-      badge: null,
-      badgeType: null,
-      rating: 5.0,
-      reviewsCount: 65,
-      image: "../assets/images/products/Frame 613.png",
-      stock: "In Stock",
-      description: "Màn hình cong chuyên game tấm nền IPS chân thực, tần số quét 165Hz tốc độ phản hồi 1ms, hỗ trợ công nghệ chống xé hình G-Sync."
-    },
-    {
-      id: 7,
-      name: "HAVIT HV-G92 Gamepad",
-      category: "gaming",
-      price: 560,
-      oldPrice: null,
-      discount: null,
-      badge: "NEW",
-      badgeType: "new",
-      rating: 5.0,
-      reviewsCount: 65,
-      image: "../assets/images/products/Frame 611.png",
-      stock: "In Stock",
-      description: "Tay cầm gamepad Havit phong cách Pro gaming, tích hợp cần analog 360 độ chính xác, phím bấm phản xạ tức thì, bảo hành 12 tháng."
-    },
-    {
-      id: 8,
-      name: "AK-900 Wired Keyboard",
-      category: "gaming",
-      price: 200,
-      oldPrice: null,
-      discount: null,
-      badge: null,
-      badgeType: null,
-      rating: 5.0,
-      reviewsCount: 65,
-      image: "../assets/images/products/Frame 612 (1).png",
-      stock: "In Stock",
-      description: "Bàn phím cơ có dây AK-900 đèn nền LED Rainbow nhiều chế độ, keycap chống bám vân tay, độ bền lên tới 50 triệu lượt bấm."
-    },
-    {
-      id: 9,
-      name: "CANON EOS DSLR Camera",
-      category: "electronics",
-      price: 360,
-      oldPrice: null,
-      discount: null,
-      badge: null,
-      badgeType: null,
-      rating: 4.8,
-      reviewsCount: 95,
-      image: "../assets/images/products/eos-250d-03-500x500 1.png",
-      stock: "In Stock",
-      description: "Máy ảnh kỹ thuật số Canon EOS cảm biến CMOS 24.1MP, hỗ trợ quay video 4K sắc nét, chống rung quang học, chụp lấy nét siêu tốc."
-    },
-    {
-      id: 10,
-      name: "Jr. Zoom Soccer Cleats",
-      category: "sports",
-      price: 1160,
-      oldPrice: null,
-      discount: null,
-      badge: null,
-      badgeType: null,
-      rating: 5.0,
-      reviewsCount: 35,
-      image: "../assets/images/products/Copa_Sense 1.png",
-      stock: "In Stock",
-      description: "Giày đá bóng sân cỏ tự nhiên cao cấp, đệm khí Zoom Air trợ lực êm chân, đinh tán bám sân cực tốt cho các pha bứt tốc."
-    },
-    {
-      id: 11,
-      name: "Kids Electric Toy Car",
-      category: "baby-toys",
-      price: 960,
-      oldPrice: null,
-      discount: null,
-      badge: "NEW",
-      badgeType: "new",
-      rating: 5.0,
-      reviewsCount: 65,
-      image: "../assets/images/products/New-Mercedes-Benz-Gtr-Licensed-Ride-on-Car-Kids-Electric-Toy-Car 1.png",
-      stock: "In Stock",
-      description: "Ô tô điện trẻ em Mercedes-Benz GTR bản quyền, 2 động cơ mạnh mẽ, điều khiển từ xa an toàn cho bé, đèn còi âm nhạc vui nhộn."
-    },
-    {
-      id: 12,
-      name: "Curology Product Set",
-      category: "health-beauty",
-      price: 500,
-      oldPrice: null,
-      discount: null,
-      badge: null,
-      badgeType: null,
-      rating: 4.6,
-      reviewsCount: 145,
-      image: "../assets/images/products/curology-j7pKVQrTUsM-unsplash 1.png",
-      stock: "In Stock",
-      description: "Bộ mỹ phẩm chăm sóc da chuyên sâu Curology, thành phần thiên nhiên lành tính giúp dưỡng ẩm và ngăn ngừa lão hóa da hiệu quả."
-    },
-    {
-      id: 13,
-      name: "The North Coat",
-      category: "fashion",
-      price: 260,
-      oldPrice: 360,
-      discount: "-28%",
-      badge: "-28%",
-      badgeType: "sale",
-      rating: 4.9,
-      reviewsCount: 72,
-      image: "../assets/images/products/Frame 605.png",
-      stock: "In Stock",
-      description: "Áo khoác gió thể thao The North công nghệ Gore-Tex chống mưa bão tuyệt đối, mũ trùm điều chỉnh thông minh, giữ nhiệt tối đa."
-    },
-    {
-      id: 14,
-      name: "S-Series Comfort Chair",
-      category: "home-lifestyle",
-      price: 375,
-      oldPrice: 400,
-      discount: "-10%",
-      badge: "-10%",
-      badgeType: "sale",
-      rating: 4.7,
-      reviewsCount: 99,
-      image: "../assets/images/products/Frame 614.png",
-      stock: "In Stock",
-      description: "Ghế công thái học S-Series đệm lưới thoáng khí, ngả lưng 135 độ thư giãn, bảo vệ cột sống tuyệt đối cho người ngồi làm việc lâu."
-    },
-    {
-      id: 15,
-      name: "Small BookShelf",
-      category: "home-lifestyle",
-      price: 360,
-      oldPrice: null,
-      discount: null,
-      badge: null,
-      badgeType: null,
-      rating: 4.9,
-      reviewsCount: 80,
-      image: "../assets/images/products/Frame 612.png",
-      stock: "In Stock",
-      description: "Kệ sách gỗ công nghiệp cao cấp chống ẩm mốc, thiết kế 4 tầng thông minh tối ưu không gian sống cho phòng khách và phòng làm việc."
-    },
-    {
-      id: 16,
-      name: "Breed Dry Dog Food",
-      category: "groceries",
-      price: 100,
-      oldPrice: null,
-      discount: null,
-      badge: null,
-      badgeType: null,
-      rating: 4.8,
-      reviewsCount: 35,
-      image: "../assets/images/products/71RdoeXxtrL 1.png",
-      stock: "In Stock",
-      description: "Thức ăn hạt dinh dưỡng cao cấp cho chó lớn, bổ sung đầy đủ vitamin và khoáng chất giúp xương chắc khỏe và lông mượt mà."
-    },
-    {
-      id: 17,
-      name: "JBL Wireless Speaker",
-      category: "electronics",
-      price: 450,
-      oldPrice: 520,
-      discount: "-15%",
-      badge: "-15%",
-      badgeType: "sale",
-      rating: 5.0,
-      reviewsCount: 110,
-      image: "../assets/images/products/Frame 694.png",
-      stock: "In Stock",
-      description: "Loa Bluetooth không dây JBL âm trầm sống động, pin nghe nhạc liên tục 12 tiếng, chuẩn kháng nước IPX7 thoải mái tiệc tùng bãi biển."
-    }
-  ];
-
   // Khởi tạo trang Shop
   function initShopPage() {
     // State quản lý trang Shop
     let allProducts = [];
+    let wishlistIds = new Set();
+    let currentModalProduct = null;
     let filteredProducts = [];
     let currentPage = 1;
     const pageSize = 8; // 8 sản phẩm / trang -> Tạo ra 3 trang để demo phân trang rõ ràng
@@ -354,21 +97,13 @@
         return;
       }
       if (!window.T1ShopAuth || !window.T1ShopAuth.getAccessToken()) {
+        sessionStorage.setItem("t1shop-return-url", window.location.href);
         window.location.assign("./Login.html?auth=required");
         return;
       }
       try {
-        const response = await window.T1ShopAuth.fetch("/cart/items", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ variant_id: Number(product.variantId), quantity: Number(quantity) || 1 })
-        });
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error?.message || result.detail || "Không thể thêm vào giỏ hàng.");
-        document.querySelectorAll(".cart-badge").forEach((badge) => {
-          badge.textContent = result.cart.total_items;
-          badge.style.display = result.cart.total_items > 0 ? "inline-flex" : "none";
-        });
+        await window.T1ShopCart.add(Number(product.variantId), Number(quantity) || 1);
+        window.T1Shop.updateCartBadges();
         showToast(isVi ? `Đã thêm ${product.name} vào giỏ hàng.` : `Added ${product.name} to your cart.`);
         closeProductDetails();
       } catch (error) {
@@ -409,30 +144,32 @@
     async function tryFetchBackendProducts() {
       try {
         const api = window.T1ShopAuth;
-        const res = await (api ? api.fetch("/products") : fetch("http://127.0.0.1:8000/api/products"));
-        if (!res.ok) throw new Error("Không thể tải sản phẩm từ máy chủ.");
-        const data = await res.json();
+        if (!api) throw new Error("Phiên API chưa được khởi tạo.");
+        const data = await window.T1ShopProductsApi.list();
         if (Array.isArray(data)) {
-          allProducts = data.map((item, idx) => {
+          allProducts = data.map((item) => {
             const variants = Array.isArray(item.variants) ? item.variants : [];
             const variant = variants.find((entry) => Number(entry.stock) > 0) || variants[0] || null;
             return {
-              id: item.id || idx + 1,
+              id: item.id,
               variantId: variant ? variant.id : null,
-              name: item.name || "Sản phẩm",
+              name: item.name,
               category: item.category?.slug || "all",
-              price: Number(item.price) || 100,
+              price: Number(item.price),
               oldPrice: item.old_price ? Number(item.old_price) : null,
               discount: item.discount || null,
               badge: null,
               badgeType: "sale",
               rating: item.rating ? Number(item.rating) : 0,
-              reviewsCount: 45,
-              image: item.image_url || `../assets/images/products/Frame 60${(idx % 6) + 5}.png`,
+              reviewsCount: 0,
+              image: item.image_url || FALLBACK_IMAGE,
               stock: variant ? Number(variant.stock) : Number(item.stock) || 0,
-              description: item.description || "Sản phẩm chất lượng cao chính hãng từ T1 Shop."
+              description: item.description || ""
             };
           });
+          if (window.T1ShopSession.isAuthenticated()) {
+            try { wishlistIds = new Set((await window.T1ShopWishlistApi.list()).map((item) => Number(item.product_id))); } catch (_) { wishlistIds = new Set(); }
+          }
           applyFilterAndSort();
         }
       } catch (error) {
@@ -482,11 +219,11 @@
       if (minPrice !== null || maxPrice !== null) {
         let priceText = "";
         if (minPrice !== null && maxPrice !== null) {
-          priceText = `$${minPrice} – $${maxPrice}`;
+          priceText = `${window.T1ShopFormat.money(minPrice)} – ${window.T1ShopFormat.money(maxPrice)}`;
         } else if (minPrice !== null) {
-          priceText = isVi ? `Từ $${minPrice}` : `≥ $${minPrice}`;
+          priceText = isVi ? `Từ ${window.T1ShopFormat.money(minPrice)}` : `≥ ${window.T1ShopFormat.money(minPrice)}`;
         } else if (maxPrice !== null) {
-          priceText = isVi ? `Đến $${maxPrice}` : `≤ $${maxPrice}`;
+          priceText = isVi ? `Đến ${window.T1ShopFormat.money(maxPrice)}` : `≤ ${window.T1ShopFormat.money(maxPrice)}`;
         }
 
         chips.push(`
@@ -587,7 +324,7 @@
         ? `<span class="shop-card__badge ${product.badgeType === 'new' ? 'shop-card__badge--new' : 'shop-card__badge--sale'}">${product.badge}</span>`
         : "";
       const oldPriceHtml = product.oldPrice
-        ? `<span class="shop-card__old-price">$${product.oldPrice}</span>`
+        ? `<span class="shop-card__old-price">${window.T1ShopFormat.money(product.oldPrice)}</span>`
         : "";
 
       return `
@@ -595,23 +332,23 @@
           <div class="shop-card__thumb" data-action="open-detail">
             ${badgeHtml}
             <div class="shop-card__actions">
-              <button class="shop-action-btn" type="button" aria-label="Yêu thích" data-action="toggle-wishlist">
+              <button class="shop-action-btn ${wishlistIds.has(product.id) ? "is-active" : ""}" type="button" aria-label="Yêu thích" data-action="toggle-wishlist">
                 <svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg>
               </button>
               <button class="shop-action-btn" type="button" aria-label="Xem chi tiết" data-action="quick-view">
                 <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
-            <img src="${product.image}" alt="${product.name}" loading="lazy">
+            <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy">
             <button class="shop-card__add-cart" type="button" data-action="add-cart">
               <svg viewBox="0 0 24 24"><path d="M2.5 3h2.3l2.1 12.1a2 2 0 0 0 2 1.7h9.8a2 2 0 0 0 1.9-1.5L22 7H5.1"/><circle cx="9" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
               <span class="btn-cart-text">${isVi ? "Thêm Vào Giỏ Hàng" : "Add To Cart"}</span>
             </button>
           </div>
           <div class="shop-card__details">
-            <h3 class="shop-card__name" data-action="open-detail">${product.name}</h3>
+            <h3 class="shop-card__name" data-action="open-detail">${escapeHtml(product.name)}</h3>
             <div class="shop-card__pricing">
-              <span class="shop-card__price">$${product.price}</span>
+              <span class="shop-card__price">${window.T1ShopFormat.money(product.price)}</span>
               ${oldPriceHtml}
             </div>
             <div class="shop-card__rating">
@@ -739,14 +476,15 @@
 
     // Mở Product Details Modal (Tiêu chí 3)
     function openProductDetails(product) {
+      currentModalProduct = product;
       if (!detailModal || !product) return;
       const isVi = document.documentElement.lang === "vi";
 
       modalTitle.textContent = product.name;
-      modalPrice.textContent = `$${product.price}`;
+      modalPrice.textContent = window.T1ShopFormat.money(product.price);
 
       if (product.oldPrice) {
-        modalOldPrice.textContent = `$${product.oldPrice}`;
+        modalOldPrice.textContent = window.T1ShopFormat.money(product.oldPrice);
         modalOldPrice.style.display = "inline";
       } else {
         modalOldPrice.style.display = "none";
@@ -767,9 +505,7 @@
         modalAddCartBtn.dataset.variantId = product.variantId || "";
         modalAddCartBtn.disabled = !product.variantId || Number(product.stock) < 1;
       }
-      modalDesc.textContent = isVi
-        ? `Sản phẩm ${product.name} chính hãng chất lượng cao, thiết kế đón đầu xu hướng với độ bền vượt trội. Được bảo hành chính hãng 12 tháng tại hệ thống T1 Shop.`
-        : `Authentic ${product.name} designed with premium quality and performance. Backed by 100% genuine warranty from T1 Shop.`;
+      modalDesc.textContent = product.description || (isVi ? "Chưa có mô tả cho sản phẩm này." : "No description is available for this product.");
 
       modalImg.src = product.image;
       modalImg.alt = product.name;
@@ -780,7 +516,7 @@
 
       const viewDetailsLink = document.getElementById("modalViewDetailsLink");
       if (viewDetailsLink) {
-        viewDetailsLink.href = `./ProductDetailsPage.html?id=${product.id}&name=${encodeURIComponent(product.name)}&price=${product.price}&img=${encodeURIComponent(product.image)}`;
+        viewDetailsLink.href = `./ProductDetails.html?id=${encodeURIComponent(product.id)}`;
         viewDetailsLink.textContent = isVi ? "Xem chi tiết đầy đủ" : "View Full Details";
       }
 
@@ -830,7 +566,7 @@
 
     // Bấm xem chi tiết hoặc tương tác trên card sản phẩm
     if (gridItemsContainer) {
-      gridItemsContainer.addEventListener("click", (e) => {
+      gridItemsContainer.addEventListener("click", async (e) => {
         const card = e.target.closest(".shop-card");
         if (!card) return;
 
@@ -850,10 +586,11 @@
             window.location.href = "./Login.html";
             return;
           }
-          const active = wishBtn.classList.toggle("is-active");
-          showToast(active
-            ? (isVi ? `Đã thêm "${product.name}" vào danh sách yêu thích!` : `Added "${product.name}" to wishlist!`)
-            : (isVi ? `Đã bỏ lưu "${product.name}"!` : `Removed "${product.name}" from wishlist!`));
+          try {
+            if (wishlistIds.has(product.id)) { await window.T1ShopWishlistApi.remove(product.id); wishlistIds.delete(product.id); wishBtn.classList.remove("is-active"); }
+            else { await window.T1ShopWishlistApi.add(product.id); wishlistIds.add(product.id); wishBtn.classList.add("is-active"); }
+            showToast(wishlistIds.has(product.id) ? (isVi ? `Đã thêm "${product.name}" vào danh sách yêu thích!` : `Added "${product.name}" to wishlist!`) : (isVi ? `Đã bỏ lưu "${product.name}"!` : `Removed "${product.name}" from wishlist!`));
+          } catch (error) { showToast(error.message || "Không thể cập nhật danh sách yêu thích."); }
           return;
         }
 
@@ -862,22 +599,7 @@
         if (addCartBtn) {
           e.preventDefault();
           e.stopPropagation();
-<<<<<<< HEAD
-          if (window.T1Shop) {
-            window.T1Shop.addToCart({
-              id: product.id,
-              name: product.name,
-              price: product.price,
-              image: product.image,
-              quantity: 1
-            });
-          } else {
-            const isVi = document.documentElement.lang === "vi";
-            showToast(isVi ? `Đã thêm "${product.name}" vào giỏ hàng!` : `Added "${product.name}" to cart!`);
-          }
-=======
-          addProductToCart(product, 1);
->>>>>>> 03cc1e40872621bec95c1744c43a05c674a321e4
+addProductToCart(product, 1);
           return;
         }
 
@@ -984,23 +706,23 @@
           maxPrice = null;
           if (customPriceWrap) customPriceWrap.style.display = "none";
           applyFilterAndSort();
-        } else if (val === "0-100") {
+        } else if (val === "0-1000000") {
           minPrice = 0;
-          maxPrice = 100;
+          maxPrice = 1000000;
           if (customPriceWrap) customPriceWrap.style.display = "none";
           applyFilterAndSort();
-        } else if (val === "100-500") {
-          minPrice = 100;
-          maxPrice = 500;
+        } else if (val === "1000000-5000000") {
+          minPrice = 1000000;
+          maxPrice = 5000000;
           if (customPriceWrap) customPriceWrap.style.display = "none";
           applyFilterAndSort();
-        } else if (val === "500-1000") {
-          minPrice = 500;
-          maxPrice = 1000;
+        } else if (val === "5000000-10000000") {
+          minPrice = 5000000;
+          maxPrice = 10000000;
           if (customPriceWrap) customPriceWrap.style.display = "none";
           applyFilterAndSort();
-        } else if (val === "1000-plus") {
-          minPrice = 1000;
+        } else if (val === "10000000-plus") {
+          minPrice = 10000000;
           maxPrice = null;
           if (customPriceWrap) customPriceWrap.style.display = "none";
           applyFilterAndSort();
@@ -1127,7 +849,7 @@
     }
 
     if (modalFavBtn) {
-      modalFavBtn.addEventListener("click", function () {
+      modalFavBtn.addEventListener("click", async function () {
         const isVi = document.documentElement.lang === "vi";
         if (window.T1Shop && !window.T1Shop.isLoggedIn()) {
           alert(isVi ? "Vui lòng đăng nhập để lưu sản phẩm vào danh sách yêu thích!" : "Please log in to save items to your wishlist!");
@@ -1135,40 +857,22 @@
           window.location.href = "./Login.html";
           return;
         }
-        const active = this.classList.toggle("is-active");
-        showToast(active
-          ? (isVi ? "Đã lưu vào mục yêu thích!" : "Added to wishlist favorites!")
-          : (isVi ? "Đã bỏ lưu khỏi mục yêu thích!" : "Removed from wishlist favorites!"));
+        if (!currentModalProduct) return;
+        try {
+          const isSaved = wishlistIds.has(currentModalProduct.id);
+          if (isSaved) { await window.T1ShopWishlistApi.remove(currentModalProduct.id); wishlistIds.delete(currentModalProduct.id); }
+          else { await window.T1ShopWishlistApi.add(currentModalProduct.id); wishlistIds.add(currentModalProduct.id); }
+          this.classList.toggle("is-active", !isSaved);
+          showToast(isSaved ? (isVi ? "Đã bỏ lưu khỏi mục yêu thích!" : "Removed from wishlist favorites!") : (isVi ? "Đã lưu vào mục yêu thích!" : "Added to wishlist favorites!"));
+        } catch (error) { showToast(error.message || "Không thể cập nhật danh sách yêu thích."); }
       });
     }
 
     if (modalAddCartBtn) {
       modalAddCartBtn.addEventListener("click", () => {
-<<<<<<< HEAD
-        const title = modalTitle.textContent.trim();
-        const qty = modalQtyInput ? Math.max(1, parseInt(modalQtyInput.value, 10) || 1) : 1;
-        const price = modalPrice ? parseFloat(modalPrice.textContent.replace(/[^0-9.]/g, "")) : 120;
-        const img = modalImg ? modalImg.src : "";
-
-        if (window.T1Shop) {
-          const added = window.T1Shop.addToCart({
-            id: "modal-" + Date.now(),
-            name: title,
-            price: price,
-            image: img,
-            quantity: qty
-          });
-          if (added) closeProductDetails();
-        } else {
-          const isVi = document.documentElement.lang === "vi";
-          showToast(isVi ? `Đã thêm ${qty}x "${title}" vào giỏ hàng!` : `Added ${qty}x "${title}" to cart!`);
-          closeProductDetails();
-        }
-=======
         const product = allProducts.find((item) => String(item.variantId) === modalAddCartBtn.dataset.variantId);
         const quantity = Math.max(1, Number(modalQtyInput?.value) || 1);
         if (product) addProductToCart(product, quantity);
->>>>>>> 03cc1e40872621bec95c1744c43a05c674a321e4
       });
     }
 
@@ -1265,10 +969,10 @@
       // Dropdown khoảng giá
       if (priceFilterSelect && priceFilterSelect.options.length >= 6) {
         priceFilterSelect.options[0].text = isVi ? "Tất cả mức giá" : "All Prices";
-        priceFilterSelect.options[1].text = isVi ? "Dưới $100" : "Under $100";
-        priceFilterSelect.options[2].text = isVi ? "$100 – $500" : "$100 – $500";
-        priceFilterSelect.options[3].text = isVi ? "$500 – $1,000" : "$500 – $1,000";
-        priceFilterSelect.options[4].text = isVi ? "Trên $1,000" : "Over $1,000";
+        priceFilterSelect.options[1].text = isVi ? "Dưới 1.000.000₫" : "Under ₫1,000,000";
+        priceFilterSelect.options[2].text = "₫1,000,000 – ₫5,000,000";
+        priceFilterSelect.options[3].text = "₫5,000,000 – ₫10,000,000";
+        priceFilterSelect.options[4].text = isVi ? "Trên 10.000.000₫" : "Over ₫10,000,000";
         priceFilterSelect.options[5].text = isVi ? "Khoảng giá tùy chỉnh..." : "Custom Range...";
       }
 
@@ -1325,3 +1029,7 @@
     initShopPage();
   }
 })();
+
+
+
+

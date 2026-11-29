@@ -1,1 +1,17 @@
-(function (global) { "use strict"; const session = global.T1ShopSession; const api = global.T1ShopAuthApi; global.T1ShopAuth = Object.freeze({ apiBase: global.T1ShopConfig.apiBase, getAccessToken: session.getAccessToken, getUser: session.getUser, saveSession: session.save, fetch: (path, options) => fetch(global.T1ShopConfig.apiBase + path, Object.assign({}, options || {}, { headers: Object.assign({}, options?.headers || {}, session.getAccessToken() ? { Authorization: "Bearer " + session.getAccessToken() } : {}) })), logout: async () => { try { await api.logout(); } finally { session.clear(); } } }); })(window);
+(function (global) {
+  "use strict";
+  const session = global.T1ShopSession, api = global.T1ShopAuthApi;
+  const fetchApi = (path, options) => fetch(global.T1ShopConfig.apiBase + path, Object.assign({}, options || {}, { headers: Object.assign({}, options?.headers || {}, session.getAccessToken() ? { Authorization: "Bearer " + session.getAccessToken() } : {}) }));
+  async function requireAuth() { if (!session.isAuthenticated()) { sessionStorage.setItem("t1shop-return-url", location.href); location.assign("./Login.html?auth=required"); return null; } try { return { user: await api.me() }; } catch (_) { session.clear(); location.assign("./Login.html?expired=1"); return null; } }
+  async function logout() { try { await api.logout(); } finally { session.clear(); } }
+  global.T1ShopAuth = Object.freeze({ apiBase: global.T1ShopConfig.apiBase, getAccessToken: session.getAccessToken, getUser: session.getUser, saveSession: session.save, fetch: fetchApi, logout, requireAuth });
+  global.T1Shop = Object.freeze({
+    pages: { home: "./Home.html", shop: "./Shop.html", cart: "./Cart.html", checkout: "./Checkout.html", login: "./Login.html", account: "./Account.html" },
+    isLoggedIn: session.isAuthenticated, getLoggedInUser: session.getUser,
+    requireLogin: (callback) => { if (session.isAuthenticated()) { if (typeof callback === "function") callback(); return true; } sessionStorage.setItem("t1shop-return-url", location.href); location.assign("./Login.html?auth=required"); return false; },
+    updateCartBadges: () => global.T1ShopCartApi.get().then((cart) => { const count = Number(cart.total_items) || 0; document.querySelectorAll(".cart-link, [aria-label='Giỏ hàng'], [aria-label='Cart']").forEach((link) => { let badge = link.querySelector(".cart-badge"); if (count && !badge) { badge = document.createElement("span"); badge.className = "cart-badge"; link.appendChild(badge); } if (badge) { badge.textContent = String(count); badge.hidden = count === 0; } }); }).catch(() => {})
+  });
+})(window);
+
+
+

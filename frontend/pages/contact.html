@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact - T1 Shop</title>
+  <link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css"><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css">
 
   <!-- Google Fonts: Inter & Poppins -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +24,9 @@
 </head>
 
 <body>
+  <script src="../js/app-bootstrap.js"></script>
   <!-- ========================================================
-       HEADER & NAVIGATION (Đồng bộ từ E-CommerceHomePage.html)
+       HEADER & NAVIGATION (Đồng bộ từ Home.html)
        ======================================================== -->
   <header class="site-header">
     <!-- Thanh khuyến mãi phía trên -->
@@ -65,7 +67,7 @@
     <!-- Header chính -->
     <div class="main-header">
       <div class="main-header__inner">
-        <a class="brand" href="./E-CommerceHomePage.html" aria-label="Trang chủ T1 Shop">
+        <a class="brand" href="./Home.html" aria-label="Trang chủ T1 Shop">
           <img src="/frontend/assets/images/Worlds_2026_Simulator-removebg-preview.png"
             onerror="this.onerror=null; this.src='../assets/images/Worlds_2026_Simulator-removebg-preview.png'"
             alt="Logo T1 Shop">
@@ -77,10 +79,10 @@
         </button>
 
         <nav class="navigation" id="primary-navigation" aria-label="Điều hướng chính">
-          <a class="navigation__link" href="./E-CommerceHomePage.html">Home</a>
+          <a class="navigation__link" href="./Home.html">Home</a>
           <a class="navigation__link navigation__link--active" href="./contact.html">Contact</a>
           <a class="navigation__link" href="./About.html">About</a>
-          <a class="navigation__link" href="./Sign-in.html">Sign Up</a>
+          <a class="navigation__link" href="./SignUp.html">Sign Up</a>
         </nav>
 
         <div class="header-actions">
@@ -129,7 +131,7 @@
             <nav class="account-popup-menu" id="accountPopupMenu" aria-label="Menu tài khoản">
               <ul class="account-popup-list">
                 <li>
-                  <a class="account-popup-item" href="./myAccount.html">
+                  <a class="account-popup-item" href="./Account.html">
                     <svg class="account-popup-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
@@ -139,7 +141,7 @@
                   </a>
                 </li>
                 <li>
-                  <a class="account-popup-item" href="./myAccount.html#my-order">
+                  <a class="account-popup-item" href="./Account.html#my-order">
                     <svg class="account-popup-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
@@ -150,7 +152,7 @@
                   </a>
                 </li>
                 <li>
-                  <a class="account-popup-item" href="./myAccount.html#my-cancellations">
+                  <a class="account-popup-item" href="./Account.html#my-cancellations">
                     <svg class="account-popup-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <circle cx="12" cy="12" r="10" />
@@ -161,7 +163,7 @@
                   </a>
                 </li>
                 <li>
-                  <a class="account-popup-item" href="./myAccount.html#my-reviews">
+                  <a class="account-popup-item" href="./Account.html#my-reviews">
                     <svg class="account-popup-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <polygon
@@ -196,7 +198,7 @@
     <!-- Breadcrumb -->
     <div class="contact-topbar">
       <nav class="contact-breadcrumb" aria-label="Breadcrumb">
-        <a href="./E-CommerceHomePage.html" class="bc-home">Home</a>
+        <a href="./Home.html" class="bc-home">Home</a>
         <span class="breadcrumb-separator" aria-hidden="true">/</span>
         <span class="breadcrumb-current" aria-current="page">Contact</span>
       </nav>
@@ -264,7 +266,7 @@
   </main>
 
   <!-- ========================================================
-       FOOTER (Đồng bộ 100% từ E-CommerceHomePage.html)
+       FOOTER (Đồng bộ 100% từ Home.html)
        ======================================================== -->
   <footer class="site-footer">
     <div class="footer-container">
@@ -301,7 +303,7 @@
       <nav class="footer-column" aria-label="Account">
         <h2>Account</h2>
         <ul>
-          <li><a href="./myAccount.html">My Account</a></li>
+          <li><a href="./Account.html">My Account</a></li>
           <li><a href="./Login.html">Login / Register</a></li>
           <li><a href="./Shop.html">Cart</a></li>
           <li><a href="./WishList.html">Wishlist</a></li>
@@ -499,3 +501,11 @@
 </body>
 
 </html>
+
+
+
+
+
+
+
+
