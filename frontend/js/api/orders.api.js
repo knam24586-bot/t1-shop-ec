@@ -1,0 +1,1 @@
+(function (global) { "use strict"; global.T1ShopOrdersApi = Object.freeze({ placeCod: (payload) => global.T1ShopHttp.request("/orders/cod", { method: "POST", body: JSON.stringify(payload) }), list: () => global.T1ShopHttp.request("/orders"), get: (id) => global.T1ShopHttp.request("/orders/" + encodeURIComponent(id)) }); })(window);
