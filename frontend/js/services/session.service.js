@@ -16,3 +16,6 @@
   }
   global.T1ShopSession = Object.freeze({ getAccessToken, getUser, save, clear, isAuthenticated: () => Boolean(getAccessToken()) });
 })(window);
+
+
+

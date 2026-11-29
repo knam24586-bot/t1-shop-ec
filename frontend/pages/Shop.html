@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shop - T1 Shop</title>
+  <link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css"><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -12,10 +13,11 @@
     rel="stylesheet">
   <link rel="stylesheet" href="../css/style1.css">
   <link rel="stylesheet" href="../css/wishlist.css">
-  <link rel="stylesheet" href="../css/shop.css">
+  <link rel="stylesheet" href="../css/pages/shop.css">
 </head>
 
 <body>
+  <script src="../js/app-bootstrap.js"></script>
   <!-- Header chính của T1 Shop (Lấy chuẩn từ test.html & wishlist.css) -->
   <header class="site-header">
     <!-- Thanh khuyến mãi phía trên -->
@@ -56,7 +58,7 @@
     <!-- Header chính -->
     <div class="main-header">
       <div class="main-header__inner">
-        <a class="brand" href="./E-CommerceHomePage.html" aria-label="Trang chủ">
+        <a class="brand" href="./Home.html" aria-label="Trang chủ">
           <img src="../assets/images/Worlds_2026_Simulator-removebg-preview.png"
             onerror="this.onerror=null; this.src='/frontend/assets/images/Worlds_2026_Simulator-removebg-preview.png';"
             alt="Logo thương hiệu">
@@ -68,10 +70,10 @@
         </button>
 
         <nav class="navigation" id="primary-navigation" aria-label="Điều hướng chính">
-          <a class="navigation__link navigation__link--active" href="./E-CommerceHomePage.html">Home</a>
+          <a class="navigation__link navigation__link--active" href="./Home.html">Home</a>
           <a class="navigation__link" href="#contact">Contact</a>
           <a class="navigation__link" href="#about">About</a>
-          <a class="navigation__link" href="./Sign-in.html">Sign Up</a>
+          <a class="navigation__link" href="./SignUp.html">Sign Up</a>
         </nav>
 
         <div class="header-actions">
@@ -102,7 +104,7 @@
             <span class="cart-badge" style="display: none;"></span>
           </a>
 
-          <a class="icon-link account-link" href="./AccountDropdownWithAccount.html" aria-label="Tài khoản">
+          <a class="icon-link account-link" href="./Account.html" aria-label="Tài khoản">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="8" r="3.5"></circle>
               <path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path>
@@ -118,7 +120,7 @@
   <main>
     <!-- Breadcrumb -->
     <nav class="shop-breadcrumb" aria-label="Breadcrumb">
-      <a href="./E-CommerceHomePage.html">Home</a>
+      <a href="./Home.html">Home</a>
       <span>/</span>
       <span class="current" id="breadcrumbCurrent">All Products</span>
     </nav>
@@ -163,10 +165,10 @@
           <div class="shop-price-filter-wrap">
             <select class="shop-filter-select" id="shopPriceFilter" aria-label="Lọc theo khoảng giá">
               <option value="all">All Prices</option>
-              <option value="0-100">Under $100</option>
-              <option value="100-500">$100 – $500</option>
-              <option value="500-1000">$500 – $1,000</option>
-              <option value="1000-plus">Over $1,000</option>
+              <option value="0-1000000">Dưới 1.000.000₫</option>
+              <option value="1000000-5000000">1.000.000₫ – 5.000.000₫</option>
+              <option value="5000000-10000000">5.000.000₫ – 10.000.000₫</option>
+              <option value="10000000-plus">Trên 10.000.000₫</option>
               <option value="custom">Custom Range...</option>
             </select>
 
@@ -368,7 +370,7 @@
                 <span id="modalAddCartText">Add To Cart</span>
               </button>
 
-              <a class="btn-secondary product-modal__view-details" id="modalViewDetailsLink" href="./ProductDetailsPage.html" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border: 1px solid #111; border-radius: 4px; font-weight: 500; font-size: 14px; color: #111; background: #fff; margin-left: 8px;">View Details</a>
+              <a class="btn-secondary product-modal__view-details" id="modalViewDetailsLink" href="./ProductDetails.html" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border: 1px solid #111; border-radius: 4px; font-weight: 500; font-size: 14px; color: #111; background: #fff; margin-left: 8px;">View Details</a>
 
               <button class="product-modal__fav-btn" id="modalFavBtn" type="button" aria-label="Lưu vào yêu thích">
                 <svg viewBox="0 0 24 24">
@@ -424,7 +426,7 @@
       <nav class="footer-column" aria-label="Account">
         <h2>Account</h2>
         <ul>
-          <li><a href="./myAccount.html">My Account</a></li>
+          <li><a href="./Account.html">My Account</a></li>
           <li><a href="./Login.html">Login / Register</a></li>
           <li><a href="./Cart.html">Cart</a></li>
           <li><a href="./WishList.html">Wishlist</a></li>
@@ -541,8 +543,17 @@
   <!-- Global Search Bar & Live Autocomplete -->
   <script src="../js/search-bar.js"></script>
   <!-- Script quản lý sản phẩm, phân trang, lọc, tìm kiếm, modal chi tiết -->
-  <script src="../js/shop.js"></script>
+  <script src="../js/pages/shop.page.js"></script>
   <script src="../js/navigation.js"></script>
 </body>
 
 </html>
+
+
+
+
+
+
+
+
+

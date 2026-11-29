@@ -5,7 +5,7 @@
  * 1. Tìm theo từ khóa và lọc danh mục / khoảng giá
  * 2. Tiêu chí lọc được phản ánh trên danh sách và URL parameters (?q=, ?category=, ?min=, ?max=)
  * 3. Không có kết quả hiển thị empty state
- * 4. Đồng bộ trên toàn bộ các file: Shop.html, E-CommerceHomePage.html, WishList.html, AccountDropdownWithAccount.html
+ * 4. Đồng bộ trên toàn bộ các file: Shop.html, Home.html, WishList.html, AccountDropdownWithAccount.html
  */
 
 (() => {
@@ -27,168 +27,13 @@
 
   // Khoảng giá gợi ý
   const PRICE_PRESETS = [
-    { labelEn: "Under $100", labelVi: "Dưới $100", min: 0, max: 100, keywords: ["duoi 100", "under 100", "<100", "< 100", "gia re", "re"] },
-    { labelEn: "$100 – $500", labelVi: "Từ $100 đến $500", min: 100, max: 500, keywords: ["100-500", "100 500", "tam trung"] },
-    { labelEn: "$500 – $1,000", labelVi: "Từ $500 đến $1,000", min: 500, max: 1000, keywords: ["500-1000", "500 1000", "500-1.000"] },
-    { labelEn: "Over $1,000", labelVi: "Trên $1,000", min: 1000, max: null, keywords: ["tren 1000", "over 1000", ">1000", "> 1000", "cao cap"] }
+    { labelEn: "Under ₫1,000,000", labelVi: "Dưới 1.000.000₫", min: 0, max: 1000000, keywords: ["duoi 1000000", "duoi 1 trieu", "under 1000000", "<1000000", "gia re", "re"] },
+    { labelEn: "₫1,000,000 – ₫5,000,000", labelVi: "Từ 1.000.000₫ đến 5.000.000₫", min: 1000000, max: 5000000, keywords: ["1000000-5000000", "1-5 trieu", "tam trung"] },
+    { labelEn: "₫5,000,000 – ₫10,000,000", labelVi: "Từ 5.000.000₫ đến 10.000.000₫", min: 5000000, max: 10000000, keywords: ["5000000-10000000", "5-10 trieu"] },
+    { labelEn: "Over ₫10,000,000", labelVi: "Trên 10.000.000₫", min: 10000000, max: null, keywords: ["tren 10000000", "tren 10 trieu", "over 10000000", ">10000000", "cao cap"] }
   ];
 
-  // Catalogue sản phẩm hoàn chỉnh của T1 Shop
-  const CATALOG_PRODUCTS = [
-    {
-      id: 1,
-      name: "Gucci duffle bag",
-      category: "fashion",
-      price: 960,
-      oldPrice: 1160,
-      image: "../assets/images/products/Frame 606.png",
-      description: "Túi du lịch Gucci Duffle Bag phong cách thanh lịch, chất liệu da cao cấp chống thấm nước."
-    },
-    {
-      id: 2,
-      name: "RGB liquid CPU Cooler",
-      category: "electronics",
-      price: 1960,
-      oldPrice: null,
-      image: "../assets/images/products/Frame 610.png",
-      description: "Bộ tản nhiệt nước AIO hiệu năng cao kèm đèn LED ARGB tùy biến, quạt tản nhiệt êm ái."
-    },
-    {
-      id: 3,
-      name: "GP11 Shooter USB Gamepad",
-      category: "gaming",
-      price: 550,
-      oldPrice: null,
-      image: "../assets/images/products/GP11_PRD3 1.png",
-      description: "Tay cầm chơi game USB cổng đôi với bộ rung phản hồi lực chân thực, tối ưu cho PC."
-    },
-    {
-      id: 4,
-      name: "Quilted Satin Jacket",
-      category: "fashion",
-      price: 750,
-      oldPrice: null,
-      image: "../assets/images/products/698717_Z8A1X_3475_001_100_0000_Light-Reversible-quilted-satin-jacket 1.png",
-      description: "Áo khoác satin trần bông siêu nhẹ, thiết kế hai mặt tiện dụng, kiểu dáng bomber trẻ trung."
-    },
-    {
-      id: 5,
-      name: "ASUS FHD Gaming Laptop",
-      category: "computers",
-      price: 960,
-      oldPrice: 1160,
-      image: "../assets/images/products/ideapad-gaming-3i-01-500x500 1.png",
-      description: "Laptop gaming ASUS màn hình 144Hz FHD sắc nét, vi xử lý Core i7 mạnh mẽ, card RTX."
-    },
-    {
-      id: 6,
-      name: "IPS LCD Gaming Monitor",
-      category: "computers",
-      price: 1160,
-      oldPrice: null,
-      image: "../assets/images/products/Frame 613.png",
-      description: "Màn hình cong chuyên game tấm nền IPS chân thực, tần số quét 165Hz tốc độ phản hồi 1ms."
-    },
-    {
-      id: 7,
-      name: "HAVIT HV-G92 Gamepad",
-      category: "gaming",
-      price: 560,
-      oldPrice: null,
-      image: "../assets/images/products/Frame 611.png",
-      description: "Tay cầm gamepad Havit phong cách Pro gaming, tích hợp cần analog 360 độ chính xác."
-    },
-    {
-      id: 8,
-      name: "AK-900 Wired Keyboard",
-      category: "gaming",
-      price: 200,
-      oldPrice: null,
-      image: "../assets/images/products/Frame 612 (1).png",
-      description: "Bàn phím cơ có dây AK-900 đèn nền LED Rainbow nhiều chế độ, phím bấm nhạy nảy."
-    },
-    {
-      id: 9,
-      name: "CANON EOS DSLR Camera",
-      category: "electronics",
-      price: 360,
-      oldPrice: null,
-      image: "../assets/images/products/eos-250d-03-500x500 1.png",
-      description: "Máy ảnh kỹ thuật số Canon EOS cảm biến CMOS 24.1MP, hỗ trợ quay video 4K sắc nét."
-    },
-    {
-      id: 10,
-      name: "Jr. Zoom Soccer Cleats",
-      category: "sports",
-      price: 1160,
-      oldPrice: null,
-      image: "../assets/images/products/Copa_Sense 1.png",
-      description: "Giày đá bóng sân cỏ tự nhiên cao cấp, đệm khí Zoom Air trợ lực êm chân."
-    },
-    {
-      id: 11,
-      name: "Kids Electric Toy Car",
-      category: "baby-toys",
-      price: 960,
-      oldPrice: null,
-      image: "../assets/images/products/New-Mercedes-Benz-Gtr-Licensed-Ride-on-Car-Kids-Electric-Toy-Car 1.png",
-      description: "Ô tô điện trẻ em Mercedes-Benz GTR bản quyền, 2 động cơ mạnh mẽ, điều khiển từ xa an toàn."
-    },
-    {
-      id: 12,
-      name: "Curology Product Set",
-      category: "health-beauty",
-      price: 500,
-      oldPrice: null,
-      image: "../assets/images/products/curology-j7pKVQrTUsM-unsplash 1.png",
-      description: "Bộ mỹ phẩm chăm sóc da chuyên sâu Curology, thành phần thiên nhiên dưỡng ẩm phục hồi."
-    },
-    {
-      id: 13,
-      name: "The North Coat",
-      category: "fashion",
-      price: 260,
-      oldPrice: null,
-      image: "../assets/images/products/672462_ZAH9D_5626_002_100_0000_Light-The-North-Face-x-Gucci-coat 1.png",
-      description: "Áo măng tô The North Coat vải dạ dày dặn dệt chéo, giữ ấm tối đa khi trời trở lạnh."
-    },
-    {
-      id: 14,
-      name: "S-Series Comfort Chair",
-      category: "home-lifestyle",
-      price: 375,
-      oldPrice: 400,
-      image: "../assets/images/products/sam-moghadam-khamseh-kvmdsTrGOBM-unsplash 1.png",
-      description: "Ghế bành công thái học thư giãn đệm mút nguyên khối đàn hồi cao, tựa lưng nâng đỡ cột sống."
-    },
-    {
-      id: 15,
-      name: "Small BookShelf",
-      category: "home-lifestyle",
-      price: 360,
-      oldPrice: null,
-      image: "../assets/images/products/sam-moghadam-khamseh-L_7AcioNKTg-unsplash 1.png",
-      description: "Kệ sách gỗ công nghiệp kháng ẩm 4 tầng phong cách Bắc Âu tối giản, đa năng."
-    },
-    {
-      id: 16,
-      name: "Breed Dry Dog Food",
-      category: "groceries",
-      price: 100,
-      oldPrice: null,
-      image: "../assets/images/products/71RdoeXxtrL 1.png",
-      description: "Thức ăn hạt cao cấp cho chó giống trung và lớn, bổ sung đầy đủ đạm, canxi và omega-3."
-    },
-    {
-      id: 17,
-      name: "JBL Wireless Speaker",
-      category: "electronics",
-      price: 450,
-      oldPrice: null,
-      image: "../assets/images/products/Frame 610.png",
-      description: "Loa Bluetooth di động chống nước chuẩn IPX7, âm bass sâu trầm uy lực, pin 12 giờ."
-    }
-  ];
+  let CATALOG_PRODUCTS = [];
 
   // Hàm chuyển đổi đường dẫn Shop.html chuẩn xác theo ngữ cảnh thư mục
   function resolveShopUrl() {
@@ -199,13 +44,13 @@
     return "/frontend/pages/Shop.html";
   }
 
-  // Hàm chuyển đổi đường dẫn ProductDetailsPage.html chuẩn xác theo ngữ cảnh thư mục
+  // Hàm chuyển đổi đường dẫn ProductDetails.html chuẩn xác theo ngữ cảnh thư mục
   function resolveProductDetailsUrl() {
     const path = window.location.pathname;
     if (path.includes("/pages/") || path.endsWith("/pages")) {
-      return "./ProductDetailsPage.html";
+      return "./ProductDetails.html";
     }
-    return "/frontend/pages/ProductDetailsPage.html";
+    return "/frontend/pages/ProductDetails.html";
   }
 
   // Khử dấu tiếng Việt để tìm kiếm không phân biệt dấu
@@ -264,6 +109,18 @@
     searchInput.setAttribute("name", "q");
     searchInput.setAttribute("autocomplete", "off");
     searchInput.setAttribute("spellcheck", "false");
+    window.T1ShopProductsApi.list().then((items) => {
+      CATALOG_PRODUCTS = (Array.isArray(items) ? items : []).map((item) => ({
+        id: item.id,
+        name: item.name,
+        category: String(item.category_id || "all"),
+        price: Number(item.price),
+        oldPrice: null,
+        image: item.image_url || FALLBACK_IMAGE,
+        description: item.description || ""
+      }));
+      if (searchInput.value.trim()) renderSuggestions(searchInput.value);
+    }).catch(() => { CATALOG_PRODUCTS = []; });
 
     // 2. Thêm hoặc chuẩn hóa nút Xóa nhanh (✕) duy nhất
     const CLEAR_ICON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
@@ -430,10 +287,10 @@
             ? `<span class="search-item__wl-badge">❤️ ${isVi ? "Trong Wishlist" : "In Wishlist"}</span>`
             : "";
 
-          const itemUrl = `${detailsUrl}?id=${prod.id}&name=${encodeURIComponent(prod.name)}&price=${prod.price}&img=${encodeURIComponent(prod.image)}`;
+          const itemUrl = `${detailsUrl}?id=${encodeURIComponent(prod.id)}`;
           html += `
             <a href="${itemUrl}" class="search-dropdown__item" data-id="${prod.id}">
-              <img src="${prod.image}" alt="${escapeHtml(prod.name)}" class="search-item__thumb" onerror="this.src='${FALLBACK_IMAGE}'">
+              <img src="${escapeHtml(prod.image)}" alt="${escapeHtml(prod.name)}" class="search-item__thumb" onerror="this.src='${FALLBACK_IMAGE}'">
               <div class="search-item__info">
                 <div class="search-item__name">${highlightedName}</div>
                 <div class="search-item__meta">
@@ -442,7 +299,7 @@
                 </div>
               </div>
               <div class="search-item__price-box">
-                <span class="search-item__price">$${prod.price}</span>
+                <span class="search-item__price">${window.T1ShopFormat.money(prod.price)}</span>
                 ${oldPriceHtml}
               </div>
             </a>
@@ -618,3 +475,8 @@
     initHeaderSearchBar();
   }
 })();
+
+
+
+
+
