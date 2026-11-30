@@ -157,7 +157,15 @@ def create_product(db: Session, data: ProductCreate) -> Product:
     if payload["image_url"] is not None:
         payload["image_url"] = str(payload["image_url"])
     product = Product(**payload)
-    product.variants = [ProductVariant(**variant.model_dump()) for variant in data.variants]
+    product.variants = [
+        ProductVariant(
+            **{
+                **variant.model_dump(exclude={"price"}),
+                "price": variant.price if variant.price is not None else data.price,
+            }
+        )
+        for variant in data.variants
+    ]
     db.add(product)
     db.commit()
     db.refresh(product)
@@ -175,7 +183,13 @@ def update_product(db: Session, product: Product, data: ProductUpdate) -> Produc
     if data.variants is not None:
         product.variants.clear()
         product.variants.extend(
-            ProductVariant(**variant.model_dump()) for variant in data.variants
+            ProductVariant(
+                **{
+                    **variant.model_dump(exclude={"price"}),
+                    "price": variant.price if variant.price is not None else product.price,
+                }
+            )
+            for variant in data.variants
         )
     db.commit()
     saved_product = get_product(db, product.id)

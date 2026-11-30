@@ -25,7 +25,11 @@ class Product(Base):
         nullable=False,
         index=True,
     )
-    store_id: Mapped[int | None] = mapped_column(nullable=True, index=True)
+    store_id: Mapped[int | None] = mapped_column(
+        ForeignKey("stores.id", ondelete="SET NULL", onupdate="CASCADE"),
+        nullable=True,
+        index=True,
+    )
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     slug: Mapped[str] = mapped_column(
         String(255), nullable=False, unique=True, index=True
@@ -42,6 +46,9 @@ class Product(Base):
     )
     created_at: Mapped[datetime] = mapped_column(
         DateTime, nullable=False, server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime, nullable=False, server_default=func.now(), onupdate=func.now()
     )
 
     category: Mapped[Category] = relationship(back_populates="products")

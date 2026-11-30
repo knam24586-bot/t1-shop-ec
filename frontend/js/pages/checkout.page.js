@@ -15,7 +15,7 @@
   form.addEventListener("submit", async (event) => {
     event.preventDefault(); if (!form.reportValidity() || !cart?.items?.length) return;
     window.T1ShopLoading.set(button, true, "Đang tạo đơn…");
-    try { const result = await window.T1ShopOrdersApi.placeCod({ shipping_address: document.getElementById("shippingAddress").value.trim() }); const order = result.order || result; if (!order.order_code) throw new Error("Máy chủ chưa trả mã đơn hàng; vui lòng kiểm tra danh sách đơn trước khi thử lại."); location.assign(`./OrderSuccess.html?order=${encodeURIComponent(order.order_code)}`); }
+    try { const result = await window.T1ShopOrdersApi.placeCod({ shipping_address: document.getElementById("shippingAddress").value.trim(), recipient_name: document.getElementById("fullName").value.trim(), recipient_phone: document.getElementById("phone").value.trim() }); const order = result.order || result; if (!order.order_code) throw new Error("Máy chủ chưa trả mã đơn hàng; vui lòng kiểm tra danh sách đơn trước khi thử lại."); location.assign(`./OrderSuccess.html?order=${encodeURIComponent(order.order_code)}`); }
     catch (error) { showError(error.message); window.T1ShopLoading.set(button, false); }
   });
   init();

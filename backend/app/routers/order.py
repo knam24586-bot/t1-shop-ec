@@ -45,6 +45,9 @@ def create_cod_order_endpoint(
         db=db,
         user_id=current_user.id,
         shipping_address=payload.shipping_address,
+        recipient_name=payload.recipient_name,
+        recipient_phone=payload.recipient_phone,
+        note=payload.note,
         voucher_code=payload.voucher_code,
     )
     return CreateOrderActionMessage(

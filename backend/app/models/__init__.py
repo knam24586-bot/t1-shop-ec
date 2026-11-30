@@ -20,3 +20,5 @@ from app.models.store_order import StoreOrder  # noqa: F401
 from app.models.inventory_movement import InventoryMovement  # noqa: F401
 from app.models.voucher import Voucher  # noqa: F401
 from app.models.wishlist import Wishlist  # noqa: F401
+from app.models.admin_audit_log import AdminOrderAuditLog  # noqa: F401
+from app.models.admin_voucher_log import AdminVoucherLog  # noqa: F401

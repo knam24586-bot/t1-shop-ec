@@ -146,7 +146,12 @@ def register_middleware_and_handlers(app: FastAPI) -> None:
                 exc.status_code,
             )
             code = "SERVICE_UNAVAILABLE" if exc.status_code == 503 else "INTERNAL_ERROR"
-            message = "Đã xảy ra lỗi hệ thống."
+            # Explicit 503 details are safe, actionable readiness/configuration messages.
+            message = (
+                exc.detail
+                if exc.status_code == 503 and isinstance(exc.detail, str)
+                else "Đã xảy ra lỗi hệ thống."
+            )
             details = None
         else:
             code = _HTTP_ERROR_CODES.get(exc.status_code, "REQUEST_ERROR")

@@ -10,9 +10,11 @@ PRODUCT_STATUSES = {"Published", "Draft", "Archived"}
 
 class ProductVariantBase(BaseModel):
     sku: str = Field(min_length=1, max_length=100)
+    price: Decimal | None = Field(default=None, gt=0, max_digits=12, decimal_places=2)
     color: str | None = Field(default=None, max_length=100)
     size: str | None = Field(default=None, max_length=50)
     stock: int = Field(default=0, ge=0)
+    status: str = Field(default="ACTIVE", max_length=30)
 
 
 class ProductVariantCreate(ProductVariantBase):
@@ -33,6 +35,8 @@ class ProductImageResponse(BaseModel):
     filename: str
     content_type: str
     size_bytes: int
+    variant_id: int | None = None
+    is_primary: bool = False
     created_at: datetime
 
 

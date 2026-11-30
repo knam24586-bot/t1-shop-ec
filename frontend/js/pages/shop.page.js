@@ -1,11 +1,9 @@
 /**
- * T1 Shop - Shop & Product Listing Page Interactions (Kết nối SQL Backend Port 8000)
+ * T1 Shop - Shop & Product Listing Page Interactions (Kết nối SQL Backend Port 8001)
  */
 
 (() => {
-  const API_BASE_URL = "http://127.0.0.1:8000";
-  const API_PRODUCTS_URL = `${API_BASE_URL}/api/products`;
-  const API_CATEGORIES_URL = `${API_BASE_URL}/api/categories`;
+  const API_BASE_URL = new URL(window.T1ShopConfig.apiBase).origin;
 
   // SVG Data URI dự phòng khi ảnh lỗi
   const FALLBACK_IMAGE =
@@ -25,6 +23,7 @@
     let isLoading = false;
     let isForcedEmpty = false;
     let fetchError = null;
+    const wishlistIds = new Set();
 
     // DOM Elements
     const gridContainer = document.getElementById("shopGrid");
@@ -35,7 +34,8 @@
     const paginationContainer = document.getElementById("shopPagination");
     const loadMoreContainer = document.getElementById("shopLoadMore");
     const loadMoreBtn = document.getElementById("loadMoreBtn");
-    const categoryBtns = document.querySelectorAll(".shop-cat-btn");
+    const categoryContainer = document.querySelector(".shop-categories");
+    let categoryBtns = Array.from(document.querySelectorAll(".shop-cat-btn"));
     const searchInput = document.getElementById("shopSearchInput");
     const searchClearBtn = document.getElementById("shopSearchClear");
     const sortSelect = document.getElementById("shopSortSelect");
@@ -82,7 +82,58 @@
       }, 2800);
     }
 
-    // Chuẩn hóa URL ảnh từ SQL (/uploads/... -> http://127.0.0.1:8000/uploads/...)
+    async function toggleWishlist(product, button) {
+      const productId = Number(product?.id);
+      if (!productId) return;
+      if (!window.T1ShopSession.isAuthenticated()) {
+        sessionStorage.setItem("t1shop-return-url", window.location.href);
+        window.location.assign("./Login.html?auth=required");
+        return;
+      }
+
+      const wasSaved = wishlistIds.has(productId);
+      if (button) button.disabled = true;
+      try {
+        if (wasSaved) {
+          await window.T1ShopWishlistApi.remove(productId);
+          wishlistIds.delete(productId);
+        } else {
+          await window.T1ShopWishlistApi.add(productId);
+          wishlistIds.add(productId);
+        }
+        document.querySelectorAll(`.shop-card[data-id="${productId}"] [data-action="toggle-wishlist"]`)
+          .forEach((item) => item.classList.toggle("is-active", !wasSaved));
+        if (modalFavBtn) modalFavBtn.classList.toggle("is-active", !wasSaved);
+        const isVi = document.documentElement.lang === "vi";
+        showToast(wasSaved
+          ? (isVi ? `Đã bỏ lưu "${product.name}"!` : `Removed "${product.name}" from wishlist!`)
+          : (isVi ? `Đã thêm "${product.name}" vào danh sách yêu thích!` : `Added "${product.name}" to wishlist!`));
+      } catch (error) {
+        showToast(error.message || "Không thể cập nhật danh sách yêu thích.");
+      } finally {
+        if (button) button.disabled = false;
+      }
+    }
+
+    async function addProductToCart(product, quantity) {
+      if (!window.T1ShopSession.isAuthenticated()) {
+        sessionStorage.setItem("t1shop-return-url", window.location.href);
+        window.location.assign("./Login.html?auth=required");
+        return;
+      }
+      if (!product?.variantId || product.stockCount <= 0) {
+        showToast(document.documentElement.lang === "vi" ? "Sản phẩm hiện đã hết hàng." : "This product is out of stock.");
+        return;
+      }
+      try {
+        await window.T1ShopCart.add(product.variantId, Math.max(1, Number(quantity) || 1));
+        showToast(document.documentElement.lang === "vi" ? "Đã thêm sản phẩm vào giỏ hàng." : "Added to cart.");
+      } catch (error) {
+        showToast(error.message);
+      }
+    }
+
+    // Chuẩn hóa URL ảnh từ SQL (/uploads/... -> API origin hiện tại)
     function resolveImageUrl(rawUrl) {
       if (!rawUrl || typeof rawUrl !== "string") return FALLBACK_IMAGE;
       const trimmed = rawUrl.trim();
@@ -148,6 +199,7 @@
 
       return {
         id: item.id ?? idx + 1,
+        variantId: (item.variants || []).find((variant) => Number(variant.stock) > 0)?.id || (item.variants || [])[0]?.id || null,
         name: item.name || "Unnamed Product",
         slug: item.slug || "",
         category: String(catSlug).toLowerCase(),
@@ -165,21 +217,23 @@
       };
     }
 
-    // Gọi API Backend cổng 8000 để lấy dữ liệu thật từ MySQL
+    // Gọi API backend để lấy dữ liệu thật từ MySQL
     async function fetchProductsFromBackend() {
       const isVi = document.documentElement.lang === "vi";
       setLoading(true);
       fetchError = null;
 
       try {
-        const [prodRes, catRes] = await Promise.allSettled([
-          fetch(API_PRODUCTS_URL, { headers: { Accept: "application/json" } }),
-          fetch(API_CATEGORIES_URL, { headers: { Accept: "application/json" } })
+        const [prodRes, catRes, wishlistRes] = await Promise.allSettled([
+          window.T1ShopProductsApi.list(),
+          window.T1ShopHttp.request("/categories"),
+          window.T1ShopSession.isAuthenticated()
+            ? window.T1ShopWishlistApi.list()
+            : Promise.resolve([])
         ]);
 
-        if (catRes.status === "fulfilled" && catRes.value.ok) {
-          const catPayload = await catRes.value.json();
-          console.log("[T1 Shop] Categories từ SQL:", catPayload);
+        if (catRes.status === "fulfilled") {
+          const catPayload = catRes.value;
           const catList = Array.isArray(catPayload)
             ? catPayload
             : Array.isArray(catPayload.items)
@@ -191,19 +245,20 @@
           catList.forEach((c) => {
             if (c.id && c.slug) categoryMap[c.id] = c.slug.toLowerCase();
           });
+          renderCategoryButtons(catList);
         }
 
-        if (prodRes.status !== "fulfilled") {
-          throw new Error("Không thể kết nối tới http://127.0.0.1:8000");
+        wishlistIds.clear();
+        if (wishlistRes.status === "fulfilled" && Array.isArray(wishlistRes.value)) {
+          wishlistRes.value.forEach((item) => {
+            const id = Number(item.product_id);
+            if (id) wishlistIds.add(id);
+          });
         }
 
-        if (!prodRes.value.ok) {
-          const errText = await prodRes.value.text();
-          throw new Error(`HTTP ${prodRes.value.status}: ${errText}`);
-        }
+        if (prodRes.status !== "fulfilled") throw prodRes.reason;
 
-        const payload = await prodRes.value.json();
-        console.log("[T1 Shop] Products từ SQL:", payload);
+        const payload = prodRes.value;
 
         const rawList = Array.isArray(payload)
           ? payload
@@ -225,8 +280,8 @@
         render();
         showToast(
           isVi
-            ? `Lỗi kết nối Backend (8000): ${err.message}`
-            : `Backend error (8000): ${err.message}`
+            ? `Lỗi kết nối Backend: ${err.message}`
+            : `Backend error: ${err.message}`
         );
       } finally {
         setLoading(false);
@@ -290,6 +345,23 @@
         activeFiltersChips.innerHTML = "";
         activeFiltersBar.style.display = "none";
       }
+    }
+
+    function renderCategoryButtons(categories) {
+      if (!categoryContainer) return;
+      const allLabel = document.documentElement.lang === "vi" ? "Tất cả sản phẩm" : "All Products";
+      const activeCategories = categories.filter(
+        (category) => category.slug && (!category.status || category.status.toLowerCase() === "active")
+      );
+      categoryContainer.innerHTML = [
+        `<button class="shop-cat-btn${currentCategory === "all" ? " is-active" : ""}" type="button" data-category="all">${allLabel}</button>`,
+        ...activeCategories.map((category) => {
+          const slug = String(category.slug).toLowerCase();
+          const selected = currentCategory === slug ? " is-active" : "";
+          return `<button class="shop-cat-btn${selected}" type="button" data-category="${escapeHtml(slug)}">${escapeHtml(category.name)}</button>`;
+        })
+      ].join("");
+      categoryBtns = Array.from(categoryContainer.querySelectorAll(".shop-cat-btn"));
     }
 
     function resetAllFilters() {
@@ -379,7 +451,7 @@
           <div class="shop-card__thumb" data-action="open-detail">
             ${badgeHtml}
             <div class="shop-card__actions">
-              <button class="shop-action-btn ${wishlistIds.has(product.id) ? "is-active" : ""}" type="button" aria-label="Yêu thích" data-action="toggle-wishlist">
+              <button class="shop-action-btn ${wishlistIds.has(Number(product.id)) ? "is-active" : ""}" type="button" aria-label="Yêu thích" data-action="toggle-wishlist">
                 <svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg>
               </button>
               <button class="shop-action-btn" type="button" aria-label="Xem chi tiết" data-action="quick-view">
@@ -435,14 +507,14 @@
           const emptyBtn = document.getElementById("shopEmptyResetBtn");
 
           if (fetchError) {
-            if (emptyTitle) emptyTitle.textContent = isVi ? "Lỗi kết nối API Backend (8000)" : "Backend API Error (8000)";
+            if (emptyTitle) emptyTitle.textContent = isVi ? "Lỗi kết nối API Backend" : "Backend API Error";
             if (emptyDesc) emptyDesc.textContent = fetchError;
             if (emptyBtn) emptyBtn.textContent = isVi ? "Thử Gọi Lại API" : "Retry API";
           } else if (allProducts.length === 0) {
             if (emptyTitle) emptyTitle.textContent = isVi ? "Database SQL chưa có sản phẩm" : "No products in SQL database";
             if (emptyDesc) emptyDesc.textContent = isVi
-              ? "Kết nối Backend cổng 8000 thành công nhưng bảng products đang trống."
-              : "Connected to port 8000, but the SQL products table is empty.";
+              ? "Kết nối Backend thành công nhưng bảng products đang trống."
+              : "Connected to backend, but the SQL products table is empty.";
             if (emptyBtn) emptyBtn.textContent = isVi ? "Tải Lại Dữ Liệu" : "Reload Data";
           } else {
             if (emptyTitle) emptyTitle.textContent = isVi ? "Không tìm thấy sản phẩm nào" : "No products found";
@@ -535,8 +607,12 @@
     }
 
     function openProductDetails(product) {
-      currentModalProduct = product;
       if (!detailModal || !product) return;
+      if (modalAddCartBtn) modalAddCartBtn.dataset.variantId = product.variantId || "";
+      if (modalFavBtn) {
+        modalFavBtn.dataset.productId = String(product.id);
+        modalFavBtn.classList.toggle("is-active", wishlistIds.has(Number(product.id)));
+      }
       const isVi = document.documentElement.lang === "vi";
 
       modalTitle.textContent = product.name;
@@ -638,16 +714,7 @@
         if (wishBtn) {
           e.preventDefault();
           e.stopPropagation();
-          const isVi = document.documentElement.lang === "vi";
-          showToast(
-            active
-              ? isVi
-                ? `Đã thêm "${product.name}" vào danh sách yêu thích!`
-                : `Added "${product.name}" to wishlist!`
-              : isVi
-              ? `Đã bỏ lưu "${product.name}"!`
-              : `Removed "${product.name}" from wishlist!`
-          );
+          await toggleWishlist(product, wishBtn);
           return;
         }
 
@@ -668,8 +735,10 @@ addProductToCart(product, 1);
       });
     }
 
-    categoryBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
+    if (categoryContainer) {
+      categoryContainer.addEventListener("click", (event) => {
+        const btn = event.target.closest(".shop-cat-btn");
+        if (!btn) return;
         categoryBtns.forEach((b) => b.classList.remove("is-active"));
         btn.classList.add("is-active");
         currentCategory = btn.getAttribute("data-category") || "all";
@@ -677,7 +746,7 @@ addProductToCart(product, 1);
         if (demoEmptyBtn) demoEmptyBtn.classList.remove("is-active");
         applyFilterAndSort();
       });
-    });
+    }
 
     if (searchInput) {
       let searchDebounce = null;
@@ -881,16 +950,8 @@ addProductToCart(product, 1);
 
     if (modalFavBtn) {
       modalFavBtn.addEventListener("click", async function () {
-        const isVi = document.documentElement.lang === "vi";
-        showToast(
-          active
-            ? isVi
-              ? "Đã lưu vào mục yêu thích!"
-              : "Added to wishlist favorites!"
-            : isVi
-            ? "Đã bỏ lưu khỏi mục yêu thích!"
-            : "Removed from wishlist favorites!"
-        );
+        const product = allProducts.find((item) => Number(item.id) === Number(modalFavBtn.dataset.productId));
+        if (product) await toggleWishlist(product, modalFavBtn);
       });
     }
 
