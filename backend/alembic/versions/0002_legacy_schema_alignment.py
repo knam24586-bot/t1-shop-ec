@@ -424,14 +424,17 @@ def _align_order_items(bind) -> None:
             f"Hãy kiểm tra các dòng ID: {', '.join(map(str, invalid))}."
         )
     checks = inspect(bind).get_check_constraints("order_items")
-    existing_sql = " ".join(str(check.get("sqltext", "")).lower() for check in checks)
+    existing_names = {check.get("name") for check in checks}
+    existing_sql = " ".join(
+        str(check.get("sqltext", "")).lower().replace("`", "") for check in checks
+    )
     required = (
         ("ck_order_items_quantity_positive", "quantity > 0"),
         ("ck_order_items_unit_price_nonnegative", "unit_price >= 0"),
         ("ck_order_items_line_total_nonnegative", "line_total >= 0"),
     )
     for constraint_name, expression in required:
-        if expression not in existing_sql:
+        if constraint_name not in existing_names and expression not in existing_sql:
             bind.execute(
                 text(
                     f"ALTER TABLE order_items ADD CONSTRAINT "

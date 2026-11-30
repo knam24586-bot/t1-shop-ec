@@ -1,3 +1,1615 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>T1 Shop</title></head><body><script>location.replace("./Home.html"+location.search+location.hash)</script><a href="Home.html">Tiếp tục</a></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exclusive - E-Commerce Home Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/frontend/css/E-CommerceHomePage.css">
+    <link rel="stylesheet" href="/frontend/css/navigation.css">
+    <link rel="stylesheet" href="/frontend/css/search-bar.css">
+</head>
+<body>
 
+    <div class="top-header">
+        <div class="container top-header-inner">
+            <div class="top-header-text">
+                <span>Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!</span>
+                <a href="/frontend/html/E-CommerceHomePage.html#flash-sales">ShopNow</a>
+            </div>
+            <div class="lang-selector">
+                <button class="lang-btn" id="langBtn">
+                    <span id="currentLang">English</span>
+                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                        <path d="M1 1.5L6 6.5L11 1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="lang-dropdown" id="langDropdown">
+                    <a href="#" data-lang="English">English</a>
+                    <a href="#" data-lang="Tiếng Việt">Tiếng Việt</a>
+                </div>
+            </div>
+        </div>
+    </div>
 
+    <header class="main-header">
+        <div class="container header-inner">
+            <a href="/frontend/html/E-CommerceHomePage.html" class="logo">Exclusive</a>
+            <nav class="main-nav">
+                <a href="/frontend/html/E-CommerceHomePage.html" class="active">Home</a>
+                <a href="/frontend/html/Contact.html">Contact</a>
+                <a href="/frontend/html/About.html">About</a>
+                <a href="/frontend/html/SignUp.html">Sign Up</a>
+            </nav>
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="What are you looking for?">
+                    <button type="button" id="searchBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </div>
+                <a href="/frontend/html/Wishlist.html" class="icon-btn" title="Wishlist">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span class="badge" id="wishlistBadge" style="display:none;">0</span>
+                </a>
+                <a href="/frontend/html/Cart.html" class="icon-btn" title="Cart">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="badge" id="cartBadge" style="display:none;">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="container hero-inner">
+            <aside class="hero-sidebar">
+                <ul class="category-menu" id="sidebarCategoryMenu">
+                    <li class="has-sub">
+                        <a href="#">Woman's Fashion</a>
+                        <svg width="8" height="14" viewBox="0 0 8 14" fill="none"><path d="M1 1L7 7L1 13" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </li>
+                    <li class="has-sub">
+                        <a href="#">Men's Fashion</a>
+                        <svg width="8" height="14" viewBox="0 0 8 14" fill="none"><path d="M1 1L7 7L1 13" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </li>
+                    <li><a href="#">Electronics</a></li>
+                    <li><a href="#">Home & Lifestyle</a></li>
+                    <li><a href="#">Medicine</a></li>
+                    <li><a href="#">Sports & Outdoor</a></li>
+                    <li><a href="#">Baby's & Toys</a></li>
+                    <li><a href="#">Groceries & Pets</a></li>
+                    <li><a href="#">Health & Beauty</a></li>
+                </ul>
+            </aside>
+            <div class="hero-banner-wrapper">
+                <div class="hero-banner" id="heroBanner">
+                    <div class="hero-slide active">
+                        <div class="slide-content">
+                            <div class="slide-brand">
+                                <svg width="40" height="49" viewBox="0 0 40 49" fill="white">
+                                    <path d="M33.1 25.9c-.1-5.4 4.4-8 4.6-8.1-2.5-3.7-6.4-4.2-7.8-4.3-3.3-.3-6.5 2-8.2 2-1.7 0-4.3-1.9-7.1-1.9-3.6.1-7 2.1-8.8 5.4-3.8 6.6-1 16.3 2.7 21.6 1.8 2.6 3.9 5.5 6.8 5.4 2.7-.1 3.8-1.8 7.1-1.8 3.3 0 4.2 1.8 7.1 1.7 2.9-.1 4.8-2.6 6.6-5.2 2.1-3 2.9-6 3-6.1-.1-.1-5.9-2.3-6-8.7zM27.7 10.1c1.5-1.8 2.5-4.3 2.2-6.8-2.2.1-4.8 1.4-6.3 3.2-1.4 1.6-2.6 4.1-2.3 6.6 2.4.2 4.9-1.2 6.4-3z"/>
+                                </svg>
+                                <span>iPhone 14 Series</span>
+                            </div>
+                            <h1>Up to 10%<br>off Voucher</h1>
+                            <a href="/frontend/html/E-CommerceHomePage.html#flash-sales" class="shop-now-link">
+                                <span>Shop Now</span>
+                                <svg width="18" height="16" viewBox="0 0 18 16" fill="none">
+                                    <path d="M1 8H17M17 8L10 1M17 8L10 15" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="slide-image">
+                            <img src="/frontend/images/banner/iphone14.png" alt="iPhone 14 Pro" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'width:350px;height:260px;background:linear-gradient(135deg,#2a1b3d,#44318d);border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:600;\'>iPhone 14 Pro Max</div>'">
+                        </div>
+                    </div>
+                    <div class="hero-slide">
+                        <div class="slide-content">
+                            <div class="slide-brand">
+                                <span style="font-size:24px;font-weight:700;color:#DB4444;">SONY</span>
+                                <span>PlayStation 5</span>
+                            </div>
+                            <h1>Next-Gen<br>Gaming Experience</h1>
+                            <a href="/frontend/html/E-CommerceHomePage.html#flash-sales" class="shop-now-link">
+                                <span>Shop Now</span>
+                                <svg width="18" height="16" viewBox="0 0 18 16" fill="none"><path d="M1 8H17M17 8L10 1M17 8L10 15" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
+                        </div>
+                        <div class="slide-image">
+                            <div style="width:350px;height:260px;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:600;">PlayStation 5 Console</div>
+                        </div>
+                    </div>
+                    <div class="hero-slide">
+                        <div class="slide-content">
+                            <div class="slide-brand">
+                                <span style="font-size:24px;font-weight:700;color:#00FF66;">JBL</span>
+                                <span>Boombox Series</span>
+                            </div>
+                            <h1>Feel The<br>Deep Bass</h1>
+                            <a href="/frontend/html/E-CommerceHomePage.html#best-selling" class="shop-now-link">
+                                <span>Shop Now</span>
+                                <svg width="18" height="16" viewBox="0 0 18 16" fill="none"><path d="M1 8H17M17 8L10 1M17 8L10 15" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
+                        </div>
+                        <div class="slide-image">
+                            <div style="width:350px;height:260px;background:linear-gradient(135deg,#1a1a1a,#333);border-radius:16px;display:flex;align-items:center;justify-content:center;color:#00FF66;font-size:22px;font-weight:600;">JBL Boombox 3</div>
+                        </div>
+                    </div>
+                    <div class="hero-slide">
+                        <div class="slide-content">
+                            <div class="slide-brand">
+                                <span style="font-size:22px;font-weight:700;color:#FFAD33;">ASUS ROG</span>
+                                <span>Gaming Laptops</span>
+                            </div>
+                            <h1>Up to 20%<br>off Gaming Gear</h1>
+                            <a href="/frontend/html/E-CommerceHomePage.html#explore-products" class="shop-now-link">
+                                <span>Shop Now</span>
+                                <svg width="18" height="16" viewBox="0 0 18 16" fill="none"><path d="M1 8H17M17 8L10 1M17 8L10 15" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
+                        </div>
+                        <div class="slide-image">
+                            <div style="width:350px;height:260px;background:linear-gradient(135deg,#2b0000,#660000);border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:600;">ROG Strix G16</div>
+                        </div>
+                    </div>
+                    <div class="hero-slide">
+                        <div class="slide-content">
+                            <div class="slide-brand">
+                                <span style="font-size:22px;font-weight:700;color:#fff;">GUCCI</span>
+                                <span>Luxury Collection</span>
+                            </div>
+                            <h1>New Season<br>Arrivals 2026</h1>
+                            <a href="/frontend/html/E-CommerceHomePage.html#new-arrival" class="shop-now-link">
+                                <span>Shop Now</span>
+                                <svg width="18" height="16" viewBox="0 0 18 16" fill="none"><path d="M1 8H17M17 8L10 1M17 8L10 15" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
+                        </div>
+                        <div class="slide-image">
+                            <div style="width:350px;height:260px;background:linear-gradient(135deg,#2c2c2c,#4a4a4a);border-radius:16px;display:flex;align-items:center;justify-content:center;color:#f5d78e;font-size:22px;font-weight:600;">Gucci Savoy Collection</div>
+                        </div>
+                    </div>
+
+                    <div class="hero-dots" id="heroDots">
+                        <span class="dot active" data-slide="0"></span>
+                        <span class="dot" data-slide="1"></span>
+                        <span class="dot" data-slide="2"></span>
+                        <span class="dot" data-slide="3"></span>
+                        <span class="dot" data-slide="4"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="flash-sales">
+        <div class="container">
+            <div class="section-tag">
+                <span class="tag-rect"></span>
+                <span class="tag-text">Today's</span>
+            </div>
+            <div class="section-header-row">
+                <div class="section-title-group">
+                    <h2 class="section-title">Flash Sales</h2>
+                    <div class="countdown" id="flashCountdown">
+                        <div class="time-unit">
+                            <span class="time-label">Days</span>
+                            <span class="time-val" id="cdDays">03</span>
+                        </div>
+                        <span class="time-colon">:</span>
+                        <div class="time-unit">
+                            <span class="time-label">Hours</span>
+                            <span class="time-val" id="cdHours">23</span>
+                        </div>
+                        <span class="time-colon">:</span>
+                        <div class="time-unit">
+                            <span class="time-label">Minutes</span>
+                            <span class="time-val" id="cdMins">19</span>
+                        </div>
+                        <span class="time-colon">:</span>
+                        <div class="time-unit">
+                            <span class="time-label">Seconds</span>
+                            <span class="time-val" id="cdSecs">56</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-arrows">
+                    <button class="arrow-btn" id="flashPrev" aria-label="Previous">
+                        <svg width="16" height="14" viewBox="0 0 16 14" fill="none"><path d="M15 7H1M1 7L7 1M1 7L7 13" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="arrow-btn" id="flashNext" aria-label="Next">
+                        <svg width="16" height="14" viewBox="0 0 16 14" fill="none"><path d="M1 7H15M15 7L9 1M15 7L9 13" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="products-row" id="flashProductsRow">
+                <div class="product-card" data-product-id="1" data-name="HAVIT HV-G92 Gamepad" data-price="120" data-old-price="160">
+                    <div class="product-img-box">
+                        <span class="discount-badge">-40%</span>
+                        <div class="product-actions">
+                            <button class="action-icon-btn wishlist-toggle" title="Add to Wishlist">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                            <button class="action-icon-btn quick-view" title="Quick View" onclick="goToProduct('HAVIT HV-G92 Gamepad')">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <div class="product-placeholder gamepad-art" onclick="goToProduct('HAVIT HV-G92 Gamepad')">
+                            <svg width="130" height="95" viewBox="0 0 130 95" fill="none">
+                                <rect x="18" y="22" width="94" height="46" rx="23" fill="#D9383A"/>
+                                <path d="M18 45L10 74C8 81 14 87 21 85L38 66H92L109 85C116 87 122 81 120 74L112 45" fill="#B8292B"/>
+                                <rect x="34" y="39" width="16" height="5" rx="2" fill="#222"/>
+                                <rect x="39.5" y="33.5" width="5" height="16" rx="2" fill="#222"/>
+                                <circle cx="88" cy="36" r="3.5" fill="#00FF66"/>
+                                <circle cx="96" cy="43" r="3.5" fill="#FF4444"/>
+                                <circle cx="88" cy="50" r="3.5" fill="#3B82F6"/>
+                                <circle cx="80" cy="43" r="3.5" fill="#FFAD33"/>
+                                <circle cx="52" cy="55" r="7" fill="#222"/>
+                                <circle cx="78" cy="55" r="7" fill="#222"/>
+                            </svg>
+                        </div>
+                        <button class="add-to-cart-bar">Add To Cart</button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title"><a href="/frontend/html/ProductDetails.html?name=HAVIT%20HV-G92%20Gamepad">HAVIT HV-G92 Gamepad</a></h3>
+                        <div class="product-price">
+                            <span class="current-price">$120</span>
+                            <span class="old-price">$160</span>
+                        </div>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="review-count">(88)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="2" data-name="AK-900 Wired Keyboard" data-price="960" data-old-price="1160">
+                    <div class="product-img-box">
+                        <span class="discount-badge">-35%</span>
+                        <div class="product-actions">
+                            <button class="action-icon-btn wishlist-toggle" title="Add to Wishlist">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                            <button class="action-icon-btn quick-view" title="Quick View" onclick="goToProduct('AK-900 Wired Keyboard')">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <div class="product-placeholder" onclick="goToProduct('AK-900 Wired Keyboard')">
+                            <svg width="160" height="80" viewBox="0 0 160 80" fill="none">
+                                <rect x="10" y="18" width="140" height="48" rx="6" fill="#1E1E1E"/>
+                                <rect x="14" y="22" width="132" height="40" rx="4" fill="#111" stroke="#00FF66" stroke-width="1.2"/>
+                                <g fill="#333">
+                                    <rect x="18" y="26" width="10" height="7" rx="1.5"/><rect x="31" y="26" width="10" height="7" rx="1.5"/><rect x="44" y="26" width="10" height="7" rx="1.5"/><rect x="57" y="26" width="10" height="7" rx="1.5"/><rect x="70" y="26" width="10" height="7" rx="1.5"/><rect x="83" y="26" width="10" height="7" rx="1.5"/><rect x="96" y="26" width="10" height="7" rx="1.5"/><rect x="109" y="26" width="10" height="7" rx="1.5"/><rect x="122" y="26" width="18" height="7" rx="1.5"/>
+                                    <rect x="18" y="36" width="14" height="7" rx="1.5"/><rect x="35" y="36" width="10" height="7" rx="1.5"/><rect x="48" y="36" width="10" height="7" rx="1.5"/><rect x="61" y="36" width="10" height="7" rx="1.5"/><rect x="74" y="36" width="10" height="7" rx="1.5"/><rect x="87" y="36" width="10" height="7" rx="1.5"/><rect x="100" y="36" width="10" height="7" rx="1.5"/><rect x="113" y="36" width="10" height="7" rx="1.5"/><rect x="126" y="36" width="14" height="7" rx="1.5"/>
+                                    <rect x="18" y="46" width="18" height="7" rx="1.5"/><rect x="39" y="46" width="56" height="7" rx="1.5"/><rect x="98" y="46" width="14" height="7" rx="1.5"/><rect x="115" y="46" width="25" height="7" rx="1.5"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <button class="add-to-cart-bar">Add To Cart</button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title"><a href="/frontend/html/ProductDetails.html?name=AK-900%20Wired%20Keyboard">AK-900 Wired Keyboard</a></h3>
+                        <div class="product-price">
+                            <span class="current-price">$960</span>
+                            <span class="old-price">$1160</span>
+                        </div>
+                        <div class="product-rating">
+                            <span class="stars">★★★★<span class="empty-star">★</span></span>
+                            <span class="review-count">(75)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="3" data-name="IPS LCD Gaming Monitor" data-price="370" data-old-price="400">
+                    <div class="product-img-box">
+                        <span class="discount-badge">-30%</span>
+                        <div class="product-actions">
+                            <button class="action-icon-btn wishlist-toggle" title="Add to Wishlist">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                            <button class="action-icon-btn quick-view" title="Quick View" onclick="goToProduct('IPS LCD Gaming Monitor')">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <div class="product-placeholder" onclick="goToProduct('IPS LCD Gaming Monitor')">
+                            <svg width="150" height="110" viewBox="0 0 150 110" fill="none">
+                                <rect x="15" y="10" width="120" height="72" rx="4" fill="#18181B"/>
+                                <rect x="19" y="14" width="112" height="62" fill="url(#monGrad)"/>
+                                <path d="M68 82H82L85 96H65L68 82Z" fill="#27272A"/>
+                                <path d="M50 96H100L104 100H46L50 96Z" fill="#18181B"/>
+                                <defs>
+                                    <linearGradient id="monGrad" x1="19" y1="14" x2="131" y2="76" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#DC2626"/>
+                                        <stop offset="0.5" stop-color="#991B1B"/>
+                                        <stop offset="1" stop-color="#1E1B4B"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <button class="add-to-cart-bar">Add To Cart</button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title"><a href="/frontend/html/ProductDetails.html?name=IPS%20LCD%20Gaming%20Monitor">IPS LCD Gaming Monitor</a></h3>
+                        <div class="product-price">
+                            <span class="current-price">$370</span>
+                            <span class="old-price">$400</span>
+                        </div>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="review-count">(99)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="4" data-name="S-Series Comfort Chair" data-price="375" data-old-price="400">
+                    <div class="product-img-box">
+                        <span class="discount-badge">-25%</span>
+                        <div class="product-actions">
+                            <button class="action-icon-btn wishlist-toggle" title="Add to Wishlist">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                            <button class="action-icon-btn quick-view" title="Quick View" onclick="goToProduct('S-Series Comfort Chair')">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <div class="product-placeholder" onclick="goToProduct('S-Series Comfort Chair')">
+                            <svg width="110" height="120" viewBox="0 0 110 120" fill="none">
+                                <path d="M32 22C32 14 78 14 78 22L82 58C82 64 28 64 28 58L32 22Z" fill="#78716C"/>
+                                <ellipse cx="55" cy="64" rx="30" ry="9" fill="#57534E"/>
+                                <path d="M40 72L32 110M70 72L78 110M46 72L42 106M64 72L68 106" stroke="#292524" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <button class="add-to-cart-bar">Add To Cart</button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title"><a href="/frontend/html/ProductDetails.html?name=S-Series%20Comfort%20Chair">S-Series Comfort Chair</a></h3>
+                        <div class="product-price">
+                            <span class="current-price">$375</span>
+                            <span class="old-price">$400</span>
+                        </div>
+                        <div class="product-rating">
+                            <span class="stars">★★★★<span class="half-star">★</span></span>
+                            <span class="review-count">(99)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-center-btn">
+                <a href="/frontend/html/E-CommerceHomePage.html#explore-products" class="btn-primary">View All Products</a>
+            </div>
+            <hr class="section-divider">
+        </div>
+    </section>
+
+    <section class="section" id="categories">
+        <div class="container">
+            <div class="section-tag">
+                <span class="tag-rect"></span>
+                <span class="tag-text">Categories</span>
+            </div>
+            <div class="section-header-row">
+                <h2 class="section-title">Browse By Category</h2>
+                <div class="nav-arrows">
+                    <button class="arrow-btn" id="catPrev" aria-label="Previous Category">
+                        <svg width="16" height="14" viewBox="0 0 16 14" fill="none"><path d="M15 7H1M1 7L7 1M1 7L7 13" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="arrow-btn" id="catNext" aria-label="Next Category">
+                        <svg width="16" height="14" viewBox="0 0 16 14" fill="none"><path d="M1 7H15M15 7L9 1M15 7L9 13" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="categories-grid" id="categoriesGrid">
+                <div class="category-card" data-cat="Phones">
+                    <svg width="48" height="48" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="15" y="6" width="26" height="44" rx="4"/>
+                        <line x1="25" y1="44" x2="31" y2="44" stroke-linecap="round"/>
+                    </svg>
+                    <span>Phones</span>
+                </div>
+                <div class="category-card" data-cat="Computers">
+                    <svg width="48" height="48" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="8" y="10" width="40" height="28" rx="3"/>
+                        <line x1="18" y1="46" x2="38" y2="46" stroke-linecap="round"/>
+                        <line x1="28" y1="38" x2="28" y2="46"/>
+                    </svg>
+                    <span>Computers</span>
+                </div>
+                <div class="category-card" data-cat="SmartWatch">
+                    <svg width="48" height="48" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="16" y="14" width="24" height="28" rx="5"/>
+                        <path d="M21 14V7H35V14M21 42V49H35V42"/>
+                        <polyline points="28,22 28,28 33,28" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>SmartWatch</span>
+                </div>
+                <div class="category-card active" data-cat="Camera">
+                    <svg width="48" height="48" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M8 19C8 16.8 9.8 15 12 15H17L20 10H36L39 15H44C46.2 15 48 16.8 48 19V42C48 44.2 46.2 46 44 46H12C9.8 46 8 44.2 8 42V19Z"/>
+                        <circle cx="28" cy="30" r="9"/>
+                    </svg>
+                    <span>Camera</span>
+                </div>
+                <div class="category-card" data-cat="HeadPhones">
+                    <svg width="48" height="48" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 32V28C12 19.2 19.2 12 28 12C36.8 12 44 19.2 44 28V32"/>
+                        <rect x="9" y="30" width="8" height="14" rx="4"/>
+                        <rect x="39" y="30" width="8" height="14" rx="4"/>
+                    </svg>
+                    <span>HeadPhones</span>
+                </div>
+                <div class="category-card" data-cat="Gaming">
+                    <svg width="48" height="48" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="8" y="16" width="40" height="24" rx="12"/>
+                        <line x1="18" y1="24" x2="18" y2="32" stroke-linecap="round"/>
+                        <line x1="14" y1="28" x2="22" y2="28" stroke-linecap="round"/>
+                        <circle cx="36" cy="25" r="1.5" fill="currentColor"/>
+                        <circle cx="40" cy="30" r="1.5" fill="currentColor"/>
+                    </svg>
+                    <span>Gaming</span>
+                </div>
+            </div>
+            <hr class="section-divider">
+        </div>
+    </section>
+
+    <section class="section" id="best-selling">
+        <div class="container">
+            <div class="section-tag">
+                <span class="tag-rect"></span>
+                <span class="tag-text">This Month</span>
+            </div>
+            <div class="section-header-row">
+                <h2 class="section-title">Best Selling Products</h2>
+                <a href="/frontend/html/E-CommerceHomePage.html#explore-products" class="btn-primary btn-sm">View All</a>
+            </div>
+
+            <div class="products-row">
+                <div class="product-card" data-product-id="5" data-name="The north coat" data-price="260" data-old-price="360">
+                    <div class="product-img-box">
+                        <div class="product-actions">
+                            <button class="action-icon-btn wishlist-toggle" title="Add to Wishlist">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                            <button class="action-icon-btn quick-view" title="Quick View" onclick="goToProduct('The north coat')">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <div class="product-placeholder" onclick="goToProduct('The north coat')">
+                            <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+                                <path d="M36 24L48 16H72L84 24L100 44L88 54L80 42V102H40V42L32 54L20 44L36 24Z" fill="#EF5350"/>
+                                <line x1="60" y1="22" x2="60" y2="102" stroke="#B71C1C" stroke-width="2"/>
+                                <path d="M40 50H80M40 72H80" stroke="#C62828" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <button class="add-to-cart-bar">Add To Cart</button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title"><a href="/frontend/html/ProductDetails.html?name=The%20north%20coat">The north coat</a></h3>
+                        <div class="product-price">
+                            <span class="current-price">$260</span>
+                            <span class="old-price">$360</span>
+                        </div>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="review-count">(65)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="6" data-name="Gucci duffle bag" data-price="960" data-old-price="1160">
+                    <div class="product-img-box">
+                        <div class="product-actions">
+                            <button class="action-icon-btn wishlist-toggle" title="Add to Wishlist">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                            <button class="action-icon-btn quick-view" title="Quick View" onclick="goToProduct('Gucci duffle bag')">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <div class="product-placeholder" onclick="goToProduct('Gucci duffle bag')">
+                            <svg width="140" height="110" viewBox="0 0 140 110" fill="none">
+                                <path d="M48 42C48 24 92 24 92 42" stroke="#5D4037" stroke-width="5" stroke-linecap="round"/>
+                                <rect x="24" y="42" width="92" height="52" rx="14" fill="#D7CCC8" stroke="#6D4C41" stroke-width="3"/>
+                                <rect x="62" y="42" width="16" height="52" fill="#2E7D32"/>
+                                <rect x="66" y="42" width="8" height="52" fill="#C62828"/>
+                            </svg>
+                        </div>
+                        <button class="add-to-cart-bar">Add To Cart</button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title"><a href="/frontend/html/ProductDetails.html?name=Gucci%20duffle%20bag">Gucci duffle bag</a></h3>
+                        <div class="product-price">
+                            <span class="current-price">$960</span>
+                            <span class="old-price">$1160</span>
+                        </div>
+                        <div class="product-rating">
+                            <span class="stars">★★★★<span class="half-star">★</span></span>
+                            <span class="review-count">(65)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="7" data-name="RGB liquid CPU Cooler" data-price="160" data-old-price="170">
+                    <div class="product-img-box">
+                        <div class="product-actions">
+                            <button class="action-icon-btn wishlist-toggle" title="Add to Wishlist">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                            <button class="action-icon-btn quick-view" title="Quick View" onclick="goToProduct('RGB liquid CPU Cooler')">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <div class="product-placeholder" onclick="goToProduct('RGB liquid CPU Cooler')">
+                            <svg width="150" height="100" viewBox="0 0 150 100" fill="none">
+                                <rect x="18" y="34" width="114" height="44" rx="6" fill="#212121"/>
+                                <circle cx="48" cy="56" r="16" fill="#111" stroke="#00E5FF" stroke-width="3"/>
+                                <circle cx="102" cy="56" r="16" fill="#111" stroke="#FF4081" stroke-width="3"/>
+                                <path d="M60 34C60 16 90 16 90 34" stroke="#424242" stroke-width="4"/>
+                            </svg>
+                        </div>
+                        <button class="add-to-cart-bar">Add To Cart</button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title"><a href="/frontend/html/ProductDetails.html?name=RGB%20liquid%20CPU%20Cooler">RGB liquid CPU Cooler</a></h3>
+                        <div class="product-price">
+                            <span class="current-price">$160</span>
+                            <span class="old-price">$170</span>
+                        </div>
+                        <div class="product-rating">
+                            <span class="stars">★★★★<span class="half-star">★</span></span>
+                            <span class="review-count">(65)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="8" data-name="Small BookSelf" data-price="360">
+                    <div class="product-img-box">
+                        <div class="product-actions">
+                            <button class="action-icon-btn wishlist-toggle" title="Add to Wishlist">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                            <button class="action-icon-btn quick-view" title="Quick View" onclick="goToProduct('Small BookSelf')">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <div class="product-placeholder" onclick="goToProduct('Small BookSelf')">
+                            <svg width="110" height="125" viewBox="0 0 110 125" fill="none">
+                                <rect x="26" y="14" width="58" height="88" rx="3" fill="#D7A876" stroke="#8D5B2C" stroke-width="3"/>
+                                <line x1="26" y1="44" x2="84" y2="44" stroke="#8D5B2C" stroke-width="3"/>
+                                <line x1="26" y1="74" x2="84" y2="74" stroke="#8D5B2C" stroke-width="3"/>
+                                <line x1="55" y1="44" x2="55" y2="74" stroke="#8D5B2C" stroke-width="3"/>
+                                <path d="M32 102L28 116M78 102L82 116" stroke="#6D431D" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <button class="add-to-cart-bar">Add To Cart</button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title"><a href="/frontend/html/ProductDetails.html?name=Small%20BookSelf">Small BookSelf</a></h3>
+                        <div class="product-price">
+                            <span class="current-price">$360</span>
+                        </div>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="review-count">(65)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="music-promo-banner">
+                <div class="promo-left">
+                    <span class="promo-tag">Categories</span>
+                    <h2>Enhance Your<br>Music Experience</h2>
+                    <div class="promo-circles" id="promoCountdown">
+                        <div class="promo-circle">
+                            <strong id="pHours">23</strong>
+                            <span>Hours</span>
+                        </div>
+                        <div class="promo-circle">
+                            <strong id="pDays">05</strong>
+                            <span>Days</span>
+                        </div>
+                        <div class="promo-circle">
+                            <strong id="pMins">59</strong>
+                            <span>Minutes</span>
+                        </div>
+                        <div class="promo-circle">
+                            <strong id="pSecs">35</strong>
+                            <span>Seconds</span>
+                        </div>
+                    </div>
+                    <a href="/frontend/html/ProductDetails.html?name=JBL%20Boombox" class="btn-green">Buy Now!</a>
+                </div>
+                <div class="promo-right">
+                    <div class="promo-glow"></div>
+                    <svg width="420" height="240" viewBox="0 0 420 240" fill="none" class="jbl-svg">
+                        <path d="M120 75C120 35 300 35 300 75" stroke="#222" stroke-width="18" stroke-linecap="round"/>
+                        <rect x="65" y="75" width="290" height="125" rx="62" fill="#18181B" stroke="#333" stroke-width="3"/>
+                        <circle cx="95" cy="137" r="46" fill="#09090B" stroke="#DB4444" stroke-width="3"/>
+                        <circle cx="325" cy="137" r="46" fill="#09090B" stroke="#DB4444" stroke-width="3"/>
+                        <rect x="182" y="122" width="56" height="30" rx="4" fill="#DB4444"/>
+                        <text x="210" y="143" fill="white" font-family="Inter, sans-serif" font-weight="800" font-size="18" text-anchor="middle">JBL</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="explore-products">
+        <div class="container">
+            <div class="section-tag">
+                <span class="tag-rect"></span>
+                <span class="tag-text">Our Products</span>
+            </div>
+            <div class="section-header-row">
+                <h2 class="section-title">Explore Our Products</h2>
+                <div class="nav-arrows">
+                    <button class="arrow-btn" id="explorePrev" aria-label="Previous">
+                        <svg width="16" height="14" viewBox="0 0 16 14" fill="none"><path d="M15 7H1M1 7L7 1M1 7L7 13" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="arrow-btn" id="exploreNext" aria-label="Next">
+                        <svg width="16" height="14" viewBox="0 0 16 14" fill="none"><path d="M1 7H15M15 7L9 1M15 7L9 13" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="products-grid-4">
+                <div class="product-card" data-product-id="9" data-name="Breed Dry Dog Food" data-price="100">
+                    <div class="product-img-box">
+                        <div class="product-actions">
+                            <button class="action-icon-btn wishlist-toggle" title="Add to Wishlist">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                            <button class="action-icon-btn quick-view" title="Quick View" onclick="goToProduct('Breed Dry Dog Food')">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <div class="product-placeholder" onclick="goToProduct('Breed Dry Dog Food')">
+                            <svg width="100" height="125" viewBox="0 0 100 125" fill="none">
+                                <rect x="24" y="16" width="52" height="92" rx="8" fill="#5E35B1"/>
+                                <rect x="24" y="16" width="52" height="24" rx="6" fill="#FFB300"/>
+                                <text x="50" y="32" fill="#111" font-size="11" font-weight="800" text-anchor="middle">CESAR</text>
+                                <circle cx="50" cy="68" r="14" fill="#EDE7F6"/>
+                            </svg>
+                        </div>
+                        <button class="add-to-cart-bar">Add To Cart</button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title"><a href="/frontend/html/ProductDetails.html?name=Breed%20Dry%20Dog%20Food">Breed Dry Dog Food</a></h3>
+                        <div class="product-meta-inline">
+                            <span class="current-price">$100</span>
+                            <span class="stars">★★★<span class="empty-star">★★</span></span>
+                            <span class="review-count">(35)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="10" data-name="CANON EOS DSLR Camera" data-price="360">
+                    <div class="product-img-box">
+                        <div class="product-actions">
+                            <button class="action-icon-btn wishlist-toggle" title="Add to Wishlist">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                            <button class="action-icon-btn quick-view" title="Quick View" onclick="goToProduct('CANON EOS DSLR Camera')">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <div class="product-placeholder" onclick="goToProduct('CANON EOS DSLR Camera')">
+                            <svg width="130" height="105" viewBox="0 0 130 105" fill="none">
+                                <rect x="20" y="28" width="90" height="58" rx="8" fill="#1F2937"/>
+                                <path d="M44 28L50 16H80L86 28H44Z" fill="#111827"/>
+                                <circle cx="65" cy="57" r="22" fill="#374151" stroke="#9CA3AF" stroke-width="3"/>
+                                <circle cx="65" cy="57" r="14" fill="#0F172A"/>
+                                <circle cx="60" cy="52" r="4" fill="#38BDF8" opacity="0.6"/>
+                            </svg>
+                        </div>
+                        <button class="add-to-cart-bar">Add To Cart</button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title"><a href="/frontend/html/ProductDetails.html?name=CANON%20EOS%20DSLR%20Camera">CANON EOS DSLR Camera</a></h3>
+                        <div class="product-meta-inline">
+                            <span class="current-price">$360</span>
+                            <span class="stars">★★★★<span class="empty-star">★</span></span>
+                            <span class="review-count">(95)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="11" data-name="ASUS FHD Gaming Laptop" data-price="700">
+                    <div class="product-img-box">
+                        <div class="product-actions">
+                            <button class="action-icon-btn wishlist-toggle" title="Add to Wishlist">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                            <button class="action-icon-btn quick-view" title="Quick View" onclick="goToProduct('ASUS FHD Gaming Laptop')">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <div class="product-placeholder" onclick="goToProduct('ASUS FHD Gaming Laptop')">
+                            <svg width="150" height="105" viewBox="0 0 150 105" fill="none">
+                                <rect x="26" y="14" width="98" height="62" rx="4" fill="#18181B"/>
+                                <rect x="30" y="18" width="90" height="54" fill="#0F172A"/>
+                                <polygon points="30,72 75,30 120,72" fill="#06B6D4" opacity="0.5"/>
+                                <path d="M14 76H136L142 84H8L14 76Z" fill="#3F3F46"/>
+                            </svg>
+                        </div>
+                        <button class="add-to-cart-bar">Add To Cart</button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title"><a href="/frontend/html/ProductDetails.html?name=ASUS%20FHD%20Gaming%20Laptop">ASUS FHD Gaming Laptop</a></h3>
+                        <div class="product-meta-inline">
+                            <span class="current-price">$700</span>
+                            <span class="stars">★★★★★</span>
+                            <span class="review-count">(325)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="12" data-name="Curology Product Set" data-price="500">
+                    <div class="product-img-box">
+                        <div class="product-actions">
+                            <button class="action-icon-btn wishlist-toggle" title="Add to Wishlist">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                            <button class="action-icon-btn quick-view" title="Quick View" onclick="goToProduct('Curology Product Set')">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <div class="product-placeholder" onclick="goToProduct('Curology Product Set')">
+                            <svg width="130" height="110" viewBox="0 0 130 110" fill="none">
+                                <rect x="30" y="28" width="22" height="66" rx="5" fill="#E0E7FF" stroke="#818CF8" stroke-width="2"/>
+                                <rect x="36" y="18" width="10" height="10" fill="#4F46E5"/>
+                                <rect x="58" y="38" width="20" height="56" rx="4" fill="#F3E8FF" stroke="#A855F7" stroke-width="2"/>
+                                <rect x="84" y="64" width="24" height="30" rx="6" fill="#FCE7F3" stroke="#EC4899" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <button class="add-to-cart-bar">Add To Cart</button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title"><a href="/frontend/html/ProductDetails.html?name=Curology%20Product%20Set">Curology Product Set</a></h3>
+                        <div class="product-meta-inline">
+                            <span class="current-price">$500</span>
+                            <span class="stars">★★★★<span class="empty-star">★</span></span>
+                            <span class="review-count">(145)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="13" data-name="Kids Electric Car" data-price="960">
+                    <div class="product-img-box">
+                        <span class="new-badge">NEW</span>
+                        <div class="product-actions">
+                            <button class="action-icon-btn wishlist-toggle" title="Add to Wishlist">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                            <button class="action-icon-btn quick-view" title="Quick View" onclick="goToProduct('Kids Electric Car')">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <div class="product-placeholder" onclick="goToProduct('Kids Electric Car')">
+                            <svg width="150" height="95" viewBox="0 0 150 95" fill="none">
+                                <path d="M22 56L38 34H105L128 52V70H22V56Z" fill="#DC2626"/>
+                                <circle cx="44" cy="70" r="13" fill="#18181B" stroke="#71717A" stroke-width="3"/>
+                                <circle cx="108" cy="70" r="13" fill="#18181B" stroke="#71717A" stroke-width="3"/>
+                            </svg>
+                        </div>
+                        <button class="add-to-cart-bar">Add To Cart</button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title"><a href="/frontend/html/ProductDetails.html?name=Kids%20Electric%20Car">Kids Electric Car</a></h3>
+                        <div class="product-meta-inline">
+                            <span class="current-price">$960</span>
+                            <span class="stars">★★★★★</span>
+                            <span class="review-count">(65)</span>
+                        </div>
+                        <div class="color-swatches">
+                            <span class="swatch active" style="background:#FB1314;" data-color="Red"></span>
+                            <span class="swatch" style="background:#DB4444;" data-color="Coral"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="14" data-name="Jr. Zoom Soccer Cleats" data-price="1160">
+                    <div class="product-img-box">
+                        <div class="product-actions">
+                            <button class="action-icon-btn wishlist-toggle" title="Add to Wishlist">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                            <button class="action-icon-btn quick-view" title="Quick View" onclick="goToProduct('Jr. Zoom Soccer Cleats')">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <div class="product-placeholder" onclick="goToProduct('Jr. Zoom Soccer Cleats')">
+                            <svg width="150" height="95" viewBox="0 0 150 95" fill="none">
+                                <path d="M20 62L45 36L76 46L130 58C134 64 130 72 120 72H20V62Z" fill="#D9F99D" stroke="#65A30D" stroke-width="2"/>
+                                <path d="M45 54L88 60" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <button class="add-to-cart-bar">Add To Cart</button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title"><a href="/frontend/html/ProductDetails.html?name=Jr.%20Zoom%20Soccer%20Cleats">Jr. Zoom Soccer Cleats</a></h3>
+                        <div class="product-meta-inline">
+                            <span class="current-price">$1160</span>
+                            <span class="stars">★★★★★</span>
+                            <span class="review-count">(35)</span>
+                        </div>
+                        <div class="color-swatches">
+                            <span class="swatch active" style="background:#EEFF61;" data-color="Lime"></span>
+                            <span class="swatch" style="background:#DB4444;" data-color="Red"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="15" data-name="GP11 Shooter USB Gamepad" data-price="660">
+                    <div class="product-img-box">
+                        <span class="new-badge">NEW</span>
+                        <div class="product-actions">
+                            <button class="action-icon-btn wishlist-toggle" title="Add to Wishlist">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                            <button class="action-icon-btn quick-view" title="Quick View" onclick="goToProduct('GP11 Shooter USB Gamepad')">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <div class="product-placeholder" onclick="goToProduct('GP11 Shooter USB Gamepad')">
+                            <svg width="130" height="95" viewBox="0 0 130 95" fill="none">
+                                <rect x="18" y="22" width="94" height="46" rx="23" fill="#18181B"/>
+                                <path d="M18 45L10 74C8 81 14 87 21 85L38 66H92L109 85C116 87 122 81 120 74L112 45" fill="#09090B"/>
+                                <circle cx="52" cy="55" r="7" fill="#DB4444"/>
+                                <circle cx="78" cy="55" r="7" fill="#DB4444"/>
+                            </svg>
+                        </div>
+                        <button class="add-to-cart-bar">Add To Cart</button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title"><a href="/frontend/html/ProductDetails.html?name=GP11%20Shooter%20USB%20Gamepad">GP11 Shooter USB Gamepad</a></h3>
+                        <div class="product-meta-inline">
+                            <span class="current-price">$660</span>
+                            <span class="stars">★★★★<span class="half-star">★</span></span>
+                            <span class="review-count">(55)</span>
+                        </div>
+                        <div class="color-swatches">
+                            <span class="swatch active" style="background:#000000;" data-color="Black"></span>
+                            <span class="swatch" style="background:#DB4444;" data-color="Red"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="16" data-name="Quilted Satin Jacket" data-price="660">
+                    <div class="product-img-box">
+                        <div class="product-actions">
+                            <button class="action-icon-btn wishlist-toggle" title="Add to Wishlist">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                            <button class="action-icon-btn quick-view" title="Quick View" onclick="goToProduct('Quilted Satin Jacket')">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <div class="product-placeholder" onclick="goToProduct('Quilted Satin Jacket')">
+                            <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+                                <path d="M36 24L48 16H72L84 24L100 44L88 54L80 42V102H40V42L32 54L20 44L36 24Z" fill="#184A45"/>
+                                <line x1="60" y1="22" x2="60" y2="102" stroke="#0F2E2B" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <button class="add-to-cart-bar">Add To Cart</button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title"><a href="/frontend/html/ProductDetails.html?name=Quilted%20Satin%20Jacket">Quilted Satin Jacket</a></h3>
+                        <div class="product-meta-inline">
+                            <span class="current-price">$660</span>
+                            <span class="stars">★★★★<span class="half-star">★</span></span>
+                            <span class="review-count">(55)</span>
+                        </div>
+                        <div class="color-swatches">
+                            <span class="swatch active" style="background:#184A45;" data-color="Dark Green"></span>
+                            <span class="swatch" style="background:#DB4444;" data-color="Red"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-center-btn">
+                <a href="/frontend/html/E-CommerceHomePage.html#explore-products" class="btn-primary">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="new-arrival">
+        <div class="container">
+            <div class="section-tag">
+                <span class="tag-rect"></span>
+                <span class="tag-text">Featured</span>
+            </div>
+            <div class="section-header-row">
+                <h2 class="section-title">New Arrival</h2>
+            </div>
+
+            <div class="featured-bento">
+                <div class="bento-card bento-large">
+                    <div class="bento-bg-art ps5-bg">
+                        <img src="/frontend/images/items/ps5.png" alt="PlayStation 5" onerror="this.style.display='none'">
+                    </div>
+                    <div class="bento-overlay">
+                        <h3>PlayStation 5</h3>
+                        <p>Black and White version of the PS5 coming out on sale.</p>
+                        <a href="/frontend/html/ProductDetails.html?name=PlayStation%205" class="bento-link">Shop Now</a>
+                    </div>
+                </div>
+
+                <div class="bento-right-col">
+                    <div class="bento-card bento-wide">
+                        <div class="bento-bg-art women-bg"></div>
+                        <div class="bento-overlay">
+                            <h3>Women's Collections</h3>
+                            <p>Featured woman collections that give you another vibe.</p>
+                            <a href="/frontend/html/E-CommerceHomePage.html#explore-products" class="bento-link">Shop Now</a>
+                        </div>
+                    </div>
+
+                    <div class="bento-bottom-row">
+                        <div class="bento-card bento-small">
+                            <div class="bento-bg-art speakers-bg">
+                                <img src="/frontend/images/items/speaker.png" alt="Speakers" onerror="this.style.display='none'">
+                            </div>
+                            <div class="bento-overlay">
+                                <h3>Speakers</h3>
+                                <p>Amazon wireless speakers</p>
+                                <a href="/frontend/html/ProductDetails.html?name=Speakers" class="bento-link">Shop Now</a>
+                            </div>
+                        </div>
+
+                        <div class="bento-card bento-small">
+                            <div class="bento-bg-art perfume-bg">
+                                <img src="/frontend/images/items/perfume.png" alt="Perfume" onerror="this.style.display='none'">
+                            </div>
+                            <div class="bento-overlay">
+                                <h3>Perfume</h3>
+                                <p>GUCCI INTENSE OUD EDP</p>
+                                <a href="/frontend/html/ProductDetails.html?name=Gucci%20Perfume" class="bento-link">Shop Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section features-section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon-ring">
+                        <div class="feature-icon-circle">
+                            <img src="/frontend/images/icons/delivery.png" alt="Delivery" onerror="this.outerHTML='<svg width=\'32\' height=\'32\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'white\' stroke-width=\'2\'><rect x=\'1\' y=\'3\' width=\'15\' height=\'13\'></rect><polygon points=\'16 8 20 8 23 11 23 16 16 16 16 8\'></polygon><circle cx=\'5.5\' cy=\'18.5\' r=\'2.5\'></circle><circle cx=\'18.5\' cy=\'18.5\' r=\'2.5\'></circle></svg>'">
+                        </div>
+                    </div>
+                    <h4>FREE AND FAST DELIVERY</h4>
+                    <p>Free delivery for all orders over $140</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon-ring">
+                        <div class="feature-icon-circle">
+                            <img src="/frontend/images/icons/service.png" alt="Customer Service" onerror="this.outerHTML='<svg width=\'32\' height=\'32\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'white\' stroke-width=\'2\'><path d=\'M3 18v-6a9 9 0 0 1 18 0v6\'></path><path d=\'M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z\'></path></svg>'">
+                        </div>
+                    </div>
+                    <h4>24/7 CUSTOMER SERVICE</h4>
+                    <p>Friendly 24/7 customer support</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon-ring">
+                        <div class="feature-icon-circle">
+                            <img src="/frontend/images/icons/guarantee.png" alt="Money Back Guarantee" onerror="this.outerHTML='<svg width=\'32\' height=\'32\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'white\' stroke-width=\'2\'><path d=\'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\'></path><polyline points=\'9 12 11 14 15 10\'></polyline></svg>'">
+                        </div>
+                    </div>
+                    <h4>MONEY BACK GUARANTEE</h4>
+                    <p>We reurn money within 30 days</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <button class="scroll-top-btn" id="scrollTopBtn" title="Back to Top">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 15V1M8 1L1 8M8 1L15 8" stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="/frontend/html/E-CommerceHomePage.html" class="footer-logo">Exclusive</a>
+                <h4>Subscribe</h4>
+                <p>Get 10% off your first order</p>
+                <form class="subscribe-form" id="subscribeForm">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit" aria-label="Subscribe">
+                        <svg width="20" height="18" viewBox="0 0 22 20" fill="none">
+                            <path d="M21 10L1 1L5 10L1 19L21 10Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+
+            <div class="footer-col">
+                <h4>Support</h4>
+                <p>111 Bijoy sarani, Dhaka,<br>DH 1515, Bangladesh.</p>
+                <p><a href="mailto:exclusive@gmail.com">exclusive@gmail.com</a></p>
+                <p><a href="tel:+88015888889999">+88015-88888-9999</a></p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="/frontend/html/SignUp.html">My Account</a></li>
+                    <li><a href="/frontend/html/SignUp.html">Login / Register</a></li>
+                    <li><a href="/frontend/html/Cart.html">Cart</a></li>
+                    <li><a href="/frontend/html/Wishlist.html">Wishlist</a></li>
+                    <li><a href="/frontend/html/E-CommerceHomePage.html">Shop</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Link</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms Of Use</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="/frontend/html/Contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Download App</h4>
+                <span class="app-save-text">Save $3 with App New User Only</span>
+                <div class="app-download-row">
+                    <div class="qr-box">
+                        <svg width="72" height="72" viewBox="0 0 72 72" fill="white">
+                            <rect x="4" y="4" width="22" height="22" fill="none" stroke="white" stroke-width="4"/>
+                            <rect x="10" y="10" width="10" height="10"/>
+                            <rect x="46" y="4" width="22" height="22" fill="none" stroke="white" stroke-width="4"/>
+                            <rect x="52" y="10" width="10" height="10"/>
+                            <rect x="4" y="46" width="22" height="22" fill="none" stroke="white" stroke-width="4"/>
+                            <rect x="10" y="52" width="10" height="10"/>
+                            <rect x="34" y="8" width="6" height="6"/><rect x="34" y="20" width="6" height="12"/>
+                            <rect x="12" y="34" width="14" height="6"/><rect x="34" y="38" width="10" height="10"/>
+                            <rect x="50" y="36" width="16" height="6"/><rect x="46" y="50" width="8" height="16"/>
+                            <rect x="58" y="54" width="10" height="12"/>
+                        </svg>
+                    </div>
+                    <div class="store-badges">
+                        <a href="#" class="store-badge">
+                            <small>GET IT ON</small>
+                            <strong>Google Play</strong>
+                        </a>
+                        <a href="#" class="store-badge">
+                            <small>Download on the</small>
+                            <strong>App Store</strong>
+                        </a>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Twitter">𝕏</a>
+                    <a href="#" aria-label="Instagram">◎</a>
+                    <a href="#" aria-label="LinkedIn">in</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; Copyright Rimel 2022. All right reserved</p>
+        </div>
+    </footer>
+
+    <div class="toast-msg" id="toastMsg"></div>
+
+    <script>
+        // Backend Host 8000 Configuration
+        const HOST_URL = 'http://localhost:8000';
+        const API_BASE_URL = `${HOST_URL}/api`;
+
+        async function apiFetch(endpoint, options = {}) {
+            const token = localStorage.getItem('access_token');
+            const headers = {
+                'Content-Type': 'application/json',
+                ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
+                ...(options.headers || {})
+            };
+
+            const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+                ...options,
+                headers
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            return response.json();
+        }
+
+        const translations = {
+            "English": {
+                "Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!": "Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!",
+                "ShopNow": "ShopNow",
+                "Home": "Home",
+                "Contact": "Contact",
+                "About": "About",
+                "Sign Up": "Sign Up",
+                "What are you looking for?": "What are you looking for?",
+                "Woman's Fashion": "Woman's Fashion",
+                "Men's Fashion": "Men's Fashion",
+                "Electronics": "Electronics",
+                "Home & Lifestyle": "Home & Lifestyle",
+                "Medicine": "Medicine",
+                "Sports & Outdoor": "Sports & Outdoor",
+                "Baby's & Toys": "Baby's & Toys",
+                "Groceries & Pets": "Groceries & Pets",
+                "Health & Beauty": "Health & Beauty",
+                "Today's": "Today's",
+                "Flash Sales": "Flash Sales",
+                "Days": "Days",
+                "Hours": "Hours",
+                "Minutes": "Minutes",
+                "Seconds": "Seconds",
+                "Add To Cart": "Add To Cart",
+                "View All Products": "View All Products",
+                "Categories": "Categories",
+                "Browse By Category": "Browse By Category",
+                "Phones": "Phones",
+                "Computers": "Computers",
+                "SmartWatch": "SmartWatch",
+                "Camera": "Camera",
+                "HeadPhones": "HeadPhones",
+                "Gaming": "Gaming",
+                "This Month": "This Month",
+                "Best Selling Products": "Best Selling Products",
+                "View All": "View All",
+                "Enhance Your Music Experience": "Enhance Your Music Experience",
+                "Buy Now!": "Buy Now!",
+                "Our Products": "Our Products",
+                "Explore Our Products": "Explore Our Products",
+                "Featured": "Featured",
+                "New Arrival": "New Arrival",
+                "Shop Now": "Shop Now",
+                "FREE AND FAST DELIVERY": "FREE AND FAST DELIVERY",
+                "Free delivery for all orders over $140": "Free delivery for all orders over $140",
+                "24/7 CUSTOMER SERVICE": "24/7 CUSTOMER SERVICE",
+                "Friendly 24/7 customer support": "Friendly 24/7 customer support",
+                "MONEY BACK GUARANTEE": "MONEY BACK GUARANTEE",
+                "We reurn money within 30 days": "We reurn money within 30 days",
+                "Subscribe": "Subscribe",
+                "Get 10% off your first order": "Get 10% off your first order",
+                "Enter your email": "Enter your email",
+                "Support": "Support",
+                "Account": "Account",
+                "My Account": "My Account",
+                "Login / Register": "Login / Register",
+                "Cart": "Cart",
+                "Wishlist": "Wishlist",
+                "Shop": "Shop",
+                "Quick Link": "Quick Link",
+                "Privacy Policy": "Privacy Policy",
+                "Terms Of Use": "Terms Of Use",
+                "FAQ": "FAQ",
+                "Download App": "Download App",
+                "Save $3 with App New User Only": "Save $3 with App New User Only"
+            },
+            "Tiếng Việt": {
+                "Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!": "Giảm Giá Mùa Hè Cho Tất Cả Đồ Bơi Và Giao Hàng Nhanh Miễn Phí - GIẢM 50%!",
+                "ShopNow": "Mua Ngay",
+                "Home": "Trang Chủ",
+                "Contact": "Liên Hệ",
+                "About": "Giới Thiệu",
+                "Sign Up": "Đăng Ký",
+                "What are you looking for?": "Bạn đang tìm kiếm gì?",
+                "Woman's Fashion": "Thời Trang Nữ",
+                "Men's Fashion": "Thời Trang Nam",
+                "Electronics": "Điện Tử",
+                "Home & Lifestyle": "Nhà Cửa & Đời Sống",
+                "Medicine": "Y Tế & Sức Khỏe",
+                "Sports & Outdoor": "Thể Thao & Ngoài Trời",
+                "Baby's & Toys": "Mẹ & Bé",
+                "Groceries & Pets": "Bách Hóa & Thú Cưng",
+                "Health & Beauty": "Làm Đẹp & Chăm Sóc",
+                "Today's": "Hôm Nay",
+                "Flash Sales": "Giảm Giá Chớp Nhoáng",
+                "Days": "Ngày",
+                "Hours": "Giờ",
+                "Minutes": "Phút",
+                "Seconds": "Giây",
+                "Add To Cart": "Thêm Vào Giỏ",
+                "View All Products": "Xem Tất Cả Sản Phẩm",
+                "Categories": "Danh Mục",
+                "Browse By Category": "Duyệt Theo Danh Mục",
+                "Phones": "Điện Thoại",
+                "Computers": "Máy Tính",
+                "SmartWatch": "Đồng Hồ Thông Minh",
+                "Camera": "Máy Ảnh",
+                "HeadPhones": "Tai Nghe",
+                "Gaming": "Chơi Game",
+                "This Month": "Tháng Này",
+                "Best Selling Products": "Sản Phẩm Bán Chạy Nhất",
+                "View All": "Xem Tất Cả",
+                "Enhance Your Music Experience": "Nâng Tầm Trải Nghiệm Âm Nhạc",
+                "Buy Now!": "Mua Ngay!",
+                "Our Products": "Sản Phẩm Của Chúng Tôi",
+                "Explore Our Products": "Khám Phá Sản Phẩm",
+                "Featured": "Nổi Bật",
+                "New Arrival": "Hàng Mới Về",
+                "Shop Now": "Mua Ngay",
+                "FREE AND FAST DELIVERY": "GIAO HÀNG NHANH VÀ MIỄN PHÍ",
+                "Free delivery for all orders over $140": "Miễn phí giao hàng cho đơn trên $140",
+                "24/7 CUSTOMER SERVICE": "CHĂM SÓC KHÁCH HÀNG 24/7",
+                "Friendly 24/7 customer support": "Hỗ trợ khách hàng thân thiện 24/7",
+                "MONEY BACK GUARANTEE": "ĐẢM BẢO HOÀN TIỀN",
+                "We reurn money within 30 days": "Hoàn tiền trong vòng 30 ngày",
+                "Subscribe": "Đăng Ký Nhận Tin",
+                "Get 10% off your first order": "Giảm 10% cho đơn hàng đầu tiên",
+                "Enter your email": "Nhập email của bạn",
+                "Support": "Hỗ Trợ",
+                "Account": "Tài Khoản",
+                "My Account": "Tài Khoản Của Tôi",
+                "Login / Register": "Đăng Nhập / Đăng Ký",
+                "Cart": "Giỏ Hàng",
+                "Wishlist": "Yêu Thích",
+                "Shop": "Cửa Hàng",
+                "Quick Link": "Liên Kết Nhanh",
+                "Privacy Policy": "Chính Sách Bảo Mật",
+                "Terms Of Use": "Điều Khoản Sử Dụng",
+                "FAQ": "Câu Hỏi Thường Gặp",
+                "Download App": "Tải Ứng Dụng",
+                "Save $3 with App New User Only": "Tiết kiệm $3 chỉ dành cho người dùng mới"
+            }
+        };
+
+        function applyLanguage(lang) {
+            const dict = translations[lang];
+            if (!dict) return;
+
+            const topSpan = document.querySelector('.top-header-text span');
+            const topLink = document.querySelector('.top-header-text a');
+            if (topSpan) topSpan.textContent = dict["Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!"];
+            if (topLink) topLink.textContent = dict["ShopNow"];
+
+            const navLinks = document.querySelectorAll('.main-nav a');
+            const navKeys = ["Home", "Contact", "About", "Sign Up"];
+            navLinks.forEach((link, i) => {
+                if (dict[navKeys[i]]) link.textContent = dict[navKeys[i]];
+            });
+
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) searchInput.placeholder = dict["What are you looking for?"];
+
+            const sidebarLinks = document.querySelectorAll('.category-menu a');
+            const sideKeys = ["Woman's Fashion", "Men's Fashion", "Electronics", "Home & Lifestyle", "Medicine", "Sports & Outdoor", "Baby's & Toys", "Groceries & Pets", "Health & Beauty"];
+            sidebarLinks.forEach((link, i) => {
+                if (dict[sideKeys[i]]) link.textContent = dict[sideKeys[i]];
+            });
+
+            const sectionTags = document.querySelectorAll('.section-tag .tag-text');
+            const tagKeys = ["Today's", "Categories", "This Month", "Our Products", "Featured"];
+            sectionTags.forEach((tag, i) => {
+                if (dict[tagKeys[i]]) tag.textContent = dict[tagKeys[i]];
+            });
+
+            const sectionTitles = document.querySelectorAll('.section-title');
+            const titleKeys = ["Flash Sales", "Browse By Category", "Best Selling Products", "Explore Our Products", "New Arrival"];
+            sectionTitles.forEach((title, i) => {
+                if (dict[titleKeys[i]]) title.textContent = dict[titleKeys[i]];
+            });
+
+            const timeLabels = document.querySelectorAll('.countdown .time-label');
+            const timeKeys = ["Days", "Hours", "Minutes", "Seconds"];
+            timeLabels.forEach((lbl, i) => {
+                if (dict[timeKeys[i]]) lbl.textContent = dict[timeKeys[i]];
+            });
+
+            document.querySelectorAll('.add-to-cart-bar').forEach(btn => {
+                btn.textContent = dict["Add To Cart"];
+            });
+
+            document.querySelectorAll('.section-center-btn .btn-primary').forEach(btn => {
+                btn.textContent = dict["View All Products"];
+            });
+
+            const viewAllSm = document.querySelector('#best-selling .btn-sm');
+            if (viewAllSm) viewAllSm.textContent = dict["View All"];
+
+            const catCards = document.querySelectorAll('.category-card span');
+            const catKeys = ["Phones", "Computers", "SmartWatch", "Camera", "HeadPhones", "Gaming"];
+            catCards.forEach((span, i) => {
+                if (dict[catKeys[i]]) span.textContent = dict[catKeys[i]];
+            });
+
+            const promoTitle = document.querySelector('.promo-left h2');
+            if (promoTitle) {
+                promoTitle.innerHTML = lang === "Tiếng Việt" ? "Nâng Tầm<br>Trải Nghiệm Âm Nhạc" : "Enhance Your<br>Music Experience";
+            }
+            const promoBtn = document.querySelector('.promo-left .btn-green');
+            if (promoBtn) promoBtn.textContent = dict["Buy Now!"];
+
+            const promoLabels = document.querySelectorAll('.promo-circle span');
+            const promoTimeKeys = ["Hours", "Days", "Minutes", "Seconds"];
+            promoLabels.forEach((lbl, i) => {
+                if (dict[promoTimeKeys[i]]) lbl.textContent = dict[promoTimeKeys[i]];
+            });
+
+            document.querySelectorAll('.shop-now-link span, .bento-link').forEach(el => {
+                el.textContent = dict["Shop Now"];
+            });
+
+            const featureTitles = document.querySelectorAll('.feature-item h4');
+            const featureDescs = document.querySelectorAll('.feature-item p');
+            const fTitleKeys = ["FREE AND FAST DELIVERY", "24/7 CUSTOMER SERVICE", "MONEY BACK GUARANTEE"];
+            const fDescKeys = ["Free delivery for all orders over $140", "Friendly 24/7 customer support", "We reurn money within 30 days"];
+            featureTitles.forEach((el, i) => { if (dict[fTitleKeys[i]]) el.textContent = dict[fTitleKeys[i]]; });
+            featureDescs.forEach((el, i) => { if (dict[fDescKeys[i]]) el.textContent = dict[fDescKeys[i]]; });
+
+            const footerCols = document.querySelectorAll('.footer-col');
+            if (footerCols.length >= 5) {
+                footerCols[0].querySelector('h4').textContent = dict["Subscribe"];
+                footerCols[0].querySelector('p').textContent = dict["Get 10% off your first order"];
+                footerCols[0].querySelector('input').placeholder = dict["Enter your email"];
+
+                footerCols[1].querySelector('h4').textContent = dict["Support"];
+
+                footerCols[2].querySelector('h4').textContent = dict["Account"];
+                const accLinks = footerCols[2].querySelectorAll('a');
+                const accKeys = ["My Account", "Login / Register", "Cart", "Wishlist", "Shop"];
+                accLinks.forEach((a, i) => { if (dict[accKeys[i]]) a.textContent = dict[accKeys[i]]; });
+
+                footerCols[3].querySelector('h4').textContent = dict["Quick Link"];
+                const qLinks = footerCols[3].querySelectorAll('a');
+                const qKeys = ["Privacy Policy", "Terms Of Use", "FAQ", "Contact"];
+                qLinks.forEach((a, i) => { if (dict[qKeys[i]]) a.textContent = dict[qKeys[i]]; });
+
+                footerCols[4].querySelector('h4').textContent = dict["Download App"];
+                footerCols[4].querySelector('.app-save-text').textContent = dict["Save $3 with App New User Only"];
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastMsg');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        function goToProduct(name) {
+            window.location.href = `/frontend/html/ProductDetails.html?name=${encodeURIComponent(name)}`;
+        }
+
+        const langBtn = document.getElementById('langBtn');
+        const langDropdown = document.getElementById('langDropdown');
+        const currentLang = document.getElementById('currentLang');
+
+        langBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            langDropdown.classList.toggle('open');
+        });
+        document.querySelectorAll('#langDropdown a').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const selectedLang = item.dataset.lang;
+                currentLang.textContent = selectedLang;
+                localStorage.setItem('siteLang', selectedLang);
+                applyLanguage(selectedLang);
+                langDropdown.classList.remove('open');
+                showToast(selectedLang === 'Tiếng Việt' ? 'Đã chuyển sang Tiếng Việt' : 'Language set to English');
+            });
+        });
+        document.addEventListener('click', () => langDropdown.classList.remove('open'));
+
+        const savedLang = localStorage.getItem('siteLang');
+        if (savedLang && translations[savedLang]) {
+            currentLang.textContent = savedLang;
+            applyLanguage(savedLang);
+        }
+
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.hero-dots .dot');
+        let currentSlide = 0;
+
+        function goToSlide(index) {
+            slides.forEach(s => s.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            currentSlide = (index + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => goToSlide(parseInt(dot.dataset.slide, 10)));
+        });
+
+        setInterval(() => goToSlide(currentSlide + 1), 5000);
+
+        let flashTotalSeconds = (3 * 86400) + (23 * 3600) + (19 * 60) + 56;
+        let promoTotalSeconds = (5 * 86400) + (23 * 3600) + (59 * 60) + 35;
+
+        function pad(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        setInterval(() => {
+            if (flashTotalSeconds > 0) {
+                flashTotalSeconds--;
+                const d = Math.floor(flashTotalSeconds / 86400);
+                const h = Math.floor((flashTotalSeconds % 86400) / 3600);
+                const m = Math.floor((flashTotalSeconds % 3600) / 60);
+                const s = flashTotalSeconds % 60;
+                document.getElementById('cdDays').textContent = pad(d);
+                document.getElementById('cdHours').textContent = pad(h);
+                document.getElementById('cdMins').textContent = pad(m);
+                document.getElementById('cdSecs').textContent = pad(s);
+            }
+
+            if (promoTotalSeconds > 0) {
+                promoTotalSeconds--;
+                const d = Math.floor(promoTotalSeconds / 86400);
+                const h = Math.floor((promoTotalSeconds % 86400) / 3600);
+                const m = Math.floor((promoTotalSeconds % 3600) / 60);
+                const s = promoTotalSeconds % 60;
+                document.getElementById('pDays').textContent = pad(d);
+                document.getElementById('pHours').textContent = pad(h);
+                document.getElementById('pMins').textContent = pad(m);
+                document.getElementById('pSecs').textContent = pad(s);
+            }
+        }, 1000);
+
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.category-card').forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                showToast(`Browsing category: ${card.dataset.cat}`);
+            });
+        });
+
+        let cartItems = JSON.parse(localStorage.getItem('cartItems') || '[]');
+        let wishlistItems = JSON.parse(localStorage.getItem('wishlistItems') || '[]');
+
+        async function syncBadges() {
+            const cartBadge = document.getElementById('cartBadge');
+            const wishBadge = document.getElementById('wishlistBadge');
+
+            // Sync with Host 8000 Cart API when authenticated
+            if (localStorage.getItem('access_token')) {
+                try {
+                    const serverCart = await apiFetch('/cart');
+                    const items = serverCart.items || serverCart || [];
+                    if (Array.isArray(items)) {
+                        const serverQty = items.reduce((sum, item) => sum + (item.quantity || 1), 0);
+                        cartBadge.textContent = serverQty;
+                        cartBadge.style.display = serverQty > 0 ? 'flex' : 'none';
+                        wishBadge.textContent = wishlistItems.length;
+                        wishBadge.style.display = wishlistItems.length > 0 ? 'flex' : 'none';
+                        return;
+                    }
+                } catch (_) {
+                    // Fallback to localStorage if offline or unauthenticated
+                }
+            }
+
+            const totalQty = cartItems.reduce((sum, item) => sum + (item.qty || 1), 0);
+            cartBadge.textContent = totalQty;
+            cartBadge.style.display = totalQty > 0 ? 'flex' : 'none';
+            wishBadge.textContent = wishlistItems.length;
+            wishBadge.style.display = wishlistItems.length > 0 ? 'flex' : 'none';
+        }
+        syncBadges();
+
+        document.querySelectorAll('.add-to-cart-bar').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                e.stopPropagation();
+                const card = btn.closest('.product-card');
+                const productId = parseInt(card.dataset.productId || '1', 10);
+                const name = card.dataset.name;
+                const price = parseFloat(card.dataset.price);
+
+                if (localStorage.getItem('access_token')) {
+                    try {
+                        await apiFetch('/cart/items', {
+                            method: 'POST',
+                            body: JSON.stringify({
+                                product_id: productId,
+                                quantity: 1
+                            })
+                        });
+                    } catch (_) {
+                        // Continue with local state fallback
+                    }
+                }
+
+                const existing = cartItems.find(i => i.name === name);
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    cartItems.push({ id: productId, name, price, qty: 1 });
+                }
+                localStorage.setItem('cartItems', JSON.stringify(cartItems));
+                await syncBadges();
+                showToast(`Added "${name}" to cart!`);
+            });
+        });
+
+        document.querySelectorAll('.wishlist-toggle').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const card = btn.closest('.product-card');
+                const name = card.dataset.name;
+                const price = parseFloat(card.dataset.price);
+                btn.classList.toggle('active');
+
+                const idx = wishlistItems.findIndex(i => i.name === name);
+                if (idx === -1) {
+                    wishlistItems.push({ name, price });
+                    showToast(`Added "${name}" to wishlist!`);
+                } else {
+                    wishlistItems.splice(idx, 1);
+                    showToast(`Removed "${name}" from wishlist`);
+                }
+                localStorage.setItem('wishlistItems', JSON.stringify(wishlistItems));
+                syncBadges();
+            });
+        });
+
+        document.querySelectorAll('.color-swatches').forEach(group => {
+            group.querySelectorAll('.swatch').forEach(swatch => {
+                swatch.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    group.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+                    swatch.classList.add('active');
+                });
+            });
+        });
+
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            const q = document.getElementById('searchInput').value.trim();
+            if (q) {
+                showToast(`Searching for "${q}"...`);
+            }
+        });
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                document.getElementById('searchBtn').click();
+            }
+        });
+
+        document.getElementById('subscribeForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('Thank you for subscribing! Check your inbox for 10% off.');
+            e.target.reset();
+        });
+
+        document.getElementById('scrollTopBtn').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+
+    <script src="/frontend/js/navigation.js"></script>
+    <script src="/frontend/js/search-bar.js"></script>
+    <script>
+        function goToCategory(categoryName) {
+            window.location.href = `/frontend/html/E-CommerceHomePage.html?category=${encodeURIComponent(categoryName)}`;
+        }
+    </script>
+</body>
+</html>

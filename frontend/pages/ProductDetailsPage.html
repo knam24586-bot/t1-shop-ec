@@ -1,3 +1,822 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Chi tiết sản phẩm</title></head><body><script>location.replace("./ProductDetails.html"+location.search+location.hash)</script><a href="ProductDetails.html">Tiếp tục</a></body></html>
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - T1 Shop</title>
 
+    <!-- Google Fonts: Inter & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="../css/style1.css">
+    <link rel="stylesheet" href="../css/accontDropdown.css">
+    <link rel="stylesheet" href="../css/ProductDetailsPage.css">
+</head>
+
+<body>
+    <!-- ========================================================
+       HEADER & NAVIGATION
+       ======================================================== -->
+    <header class="site-header">
+        <div class="announcement">
+            <div class="announcement__inner">
+                <p>
+                    Summer Sale For All Swim Suits And Free Express Delivery – OFF 50%!
+                    <a href="./Shop.html">ShopNow</a>
+                </p>
+
+                <div class="language-picker" id="languagePicker">
+                    <button class="language" id="languageBtn" type="button" aria-label="Chọn ngôn ngữ"
+                        aria-expanded="false" aria-haspopup="true">
+                        <span class="language-current-label" id="currentLangLabel">English</span>
+                        <svg viewBox="0 0 12 8" aria-hidden="true">
+                            <path d="m1 1.5 5 5 5-5" />
+                        </svg>
+                    </button>
+                    <ul class="language-dropdown" id="languageDropdown" role="menu" aria-label="Lựa chọn ngôn ngữ">
+                        <li role="none">
+                            <button class="language-item language-item--active" type="button" role="menuitem"
+                                data-lang="en">
+                                <span class="lang-text">English</span>
+                                <span class="lang-check" aria-hidden="true">✓</span>
+                            </button>
+                        </li>
+                        <li role="none">
+                            <button class="language-item" type="button" role="menuitem" data-lang="vi">
+                                <span class="lang-text">Tiếng Việt</span>
+                                <span class="lang-check" aria-hidden="true">✓</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-header">
+            <div class="main-header__inner">
+                <a class="brand" href="./E-CommerceHomePage.html" aria-label="Trang chủ T1 Shop">
+                    <img src="../assets/images/Worlds_2026_Simulator-removebg-preview.png" alt="Logo T1 Shop">
+                </a>
+
+                <button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false"
+                    aria-controls="primary-navigation">
+                    <span></span><span></span><span></span>
+                </button>
+
+                <nav class="navigation" id="primary-navigation" aria-label="Điều hướng chính">
+                    <a class="navigation__link" href="./E-CommerceHomePage.html">Home</a>
+                    <a class="navigation__link" href="./contact.html">Contact</a>
+                    <a class="navigation__link" href="./About.html">About</a>
+                    <a class="navigation__link" href="./Sign-in.html">Sign Up</a>
+                </nav>
+
+                <div class="header-actions">
+                    <form class="search" role="search" action="./Shop.html" method="get">
+                        <input type="search" name="q" placeholder="What are you looking for?"
+                            aria-label="Tìm kiếm sản phẩm" autocomplete="off">
+                        <button class="search-clear-btn" type="button" aria-label="Xóa từ khóa" style="display: none;">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                        <button type="submit" aria-label="Tìm kiếm">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                                <path d="m16 16 5 5"></path>
+                            </svg>
+                        </button>
+                    </form>
+
+                    <a class="icon-link" href="./WishList.html" aria-label="Wishlist">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M20.8 8.8c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z">
+                            </path>
+                        </svg>
+                    </a>
+
+                    <a class="icon-link cart-link" href="./Cart.html" aria-label="Giỏ hàng">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2.5 3h2.3l2.1 12.1a2 2 0 0 0 2 1.7h9.8a2 2 0 0 0 1.9-1.5L22 7H5.1"></path>
+                            <circle cx="9" cy="20" r="1.2"></circle>
+                            <circle cx="18" cy="20" r="1.2"></circle>
+                        </svg>
+                        <span class="cart-badge">0</span>
+                    </a>
+
+                    <div class="user-account-dropdown" id="userAccountDropdown">
+                        <button class="user-avatar-btn" id="userAvatarBtn" type="button"
+                            aria-label="Tài khoản người dùng" aria-expanded="false" aria-haspopup="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </button>
+                        <nav class="account-popup-menu" id="accountPopupMenu" aria-label="Menu tài khoản">
+                            <ul class="account-popup-list">
+                                <li>
+                                    <a class="account-popup-item" href="./myAccount.html">
+                                        <svg class="account-popup-icon" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                            <circle cx="12" cy="7" r="4" />
+                                        </svg>
+                                        <span>Manage My Account</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="account-popup-item" href="./myAccount.html#orders">
+                                        <svg class="account-popup-icon" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                                            <path d="M3 6h18" />
+                                            <path d="M16 10a4 4 0 0 1-8 0" />
+                                        </svg>
+                                        <span>My Order</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="account-popup-item" href="./Login.html" data-logout-link>
+                                        <svg class="account-popup-icon" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                            <polyline points="16 17 21 12 16 7" />
+                                            <line x1="21" y1="12" x2="9" y2="12" />
+                                        </svg>
+                                        <span>Logout</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================
+       MAIN PRODUCT DETAILS CONTENT
+       ======================================================== -->
+    <main class="product-details-page">
+        <div class="details-container">
+
+            <!-- 1. Breadcrumb Navigation -->
+            <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+                <ol class="breadcrumb-list">
+                    <li class="breadcrumb-item">
+                        <a href="./Shop.html" class="bc-account-text">Shop</a>
+                    </li>
+                    <li class="breadcrumb-sep" aria-hidden="true">/</li>
+                    <li class="breadcrumb-item">
+                        <a href="./Shop.html" class="bc-gaming-text" id="bcCategoryLink">Products</a>
+                    </li>
+                    <li class="breadcrumb-sep" aria-hidden="true">/</li>
+                    <li class="breadcrumb-item is-active" aria-current="page">
+                        <span class="bc-product-name" id="bcProductName">Loading...</span>
+                    </li>
+                </ol>
+            </nav>
+
+            <!-- 2. Product Showcase Grid (Gallery + Details) -->
+            <section class="product-showcase-grid" aria-labelledby="productHeading">
+
+                <!-- Cột trái: Bộ sưu tập ảnh -->
+                <div class="product-gallery">
+                    <div class="gallery-thumbs" id="galleryThumbs" role="tablist" aria-label="Ảnh chi tiết sản phẩm">
+                        <button class="thumb-item is-active" type="button" role="tab" aria-selected="true"
+                            data-full-img="../assets/images/products/image 63.png">
+                            <img src="../assets/images/products/image 63.png" alt="Thumbnail 1"
+                                onerror="this.onerror=null; this.src='../assets/images/products/GP11_PRD3 1.png';">
+                        </button>
+                    </div>
+
+                    <div class="gallery-main">
+                        <img id="mainProductImg" src="../assets/images/products/image 63.png"
+                            alt="Product Preview"
+                            onerror="this.onerror=null; this.src='../assets/images/products/GP11_PRD3 1.png';">
+                    </div>
+                </div>
+
+                <!-- Cột phải: Thông tin sản phẩm & Thao tác đặt mua -->
+                <div class="product-info-panel">
+                    <h1 class="product-title" id="productHeading">Loading product...</h1>
+
+                    <div class="product-meta-row">
+                        <div class="product-stars" aria-label="Đánh giá 5 trên 5 sao">
+                            <svg viewBox="0 0 24 24">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                            </svg>
+                            <svg viewBox="0 0 24 24">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                            </svg>
+                            <svg viewBox="0 0 24 24">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                            </svg>
+                            <svg viewBox="0 0 24 24">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                            </svg>
+                            <svg viewBox="0 0 24 24">
+                                <polygon
+                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                            </svg>
+                        </div>
+                        <span class="review-count" id="reviewCount">(150 Reviews)</span>
+                        <span class="meta-divider" aria-hidden="true">|</span>
+                        <span class="stock-status" id="stockStatus">In Stock</span>
+                    </div>
+
+                    <div class="product-price" id="productPrice">$0.00</div>
+
+                    <p class="product-desc" id="productDesc">
+                        Loading product description from server...
+                    </p>
+
+                    <div class="product-divider"></div>
+
+                    <!-- Tùy chọn Biến thể (Variants từ SQL nếu có) -->
+                    <div class="product-option-row" id="variantOptionRow" style="display: none;">
+                        <span class="option-label label-variants">Option:</span>
+                        <div class="size-options" id="variantOptions" role="radiogroup" aria-label="Lựa chọn phiên bản">
+                        </div>
+                    </div>
+
+                    <!-- Tùy chọn Màu sắc -->
+                    <div class="product-option-row" id="colourOptionRow">
+                        <span class="option-label label-colours">Colours:</span>
+                        <div class="colour-options" role="radiogroup" aria-label="Lựa chọn màu sắc">
+                            <button class="colour-btn colour-btn--blue is-active" type="button" role="radio"
+                                aria-checked="true" aria-label="Light Blue"></button>
+                            <button class="colour-btn colour-btn--red" type="button" role="radio" aria-checked="false"
+                                aria-label="Coral Red"></button>
+                        </div>
+                    </div>
+
+                    <!-- Tùy chọn Kích thước -->
+                    <div class="product-option-row" id="sizeOptionRow">
+                        <span class="option-label label-size">Size:</span>
+                        <div class="size-options" role="radiogroup" aria-label="Lựa chọn kích cỡ">
+                            <button class="size-btn" type="button" role="radio" aria-checked="false">XS</button>
+                            <button class="size-btn" type="button" role="radio" aria-checked="false">S</button>
+                            <button class="size-btn is-active" type="button" role="radio" aria-checked="true">M</button>
+                            <button class="size-btn" type="button" role="radio" aria-checked="false">L</button>
+                            <button class="size-btn" type="button" role="radio" aria-checked="false">XL</button>
+                        </div>
+                    </div>
+
+                    <!-- Chọn Số lượng, Nút Mua Ngay & Thêm vào Yêu thích -->
+                    <div class="purchase-action-row">
+                        <div class="quantity-control" aria-label="Chọn số lượng">
+                            <button class="qty-btn qty-btn--minus" id="qtyMinus" type="button"
+                                aria-label="Giảm số lượng">−</button>
+                            <span class="qty-display" id="qtyValue">1</span>
+                            <button class="qty-btn qty-btn--plus" id="qtyPlus" type="button"
+                                aria-label="Tăng số lượng">+</button>
+                        </div>
+
+                        <button class="btn-buy-now" id="btnBuyNow" type="button">Buy Now</button>
+
+                        <button class="btn-details-wishlist" id="btnDetailsWishlist" type="button"
+                            aria-label="Thêm vào danh sách yêu thích">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M20.8 8.8c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Khung Cam kết Dịch vụ & Giao hàng -->
+                    <div class="delivery-trust-box">
+                        <div class="delivery-box-item">
+                            <div class="delivery-box-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="1" y="3" width="15" height="13" />
+                                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                                    <circle cx="5.5" cy="18.5" r="2.5" />
+                                    <circle cx="18.5" cy="18.5" r="2.5" />
+                                </svg>
+                            </div>
+                            <div class="delivery-box-info">
+                                <h4 class="delivery-box-title title-free-delivery">Free Delivery</h4>
+                                <p class="delivery-box-desc">
+                                    <a href="#" class="link-delivery-avail">Enter your postal code for Delivery
+                                        Availability</a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="delivery-box-divider"></div>
+
+                        <div class="delivery-box-item">
+                            <div class="delivery-box-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                                    <path d="M21 3v5h-5" />
+                                    <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                                    <path d="M3 21v-5h5" />
+                                </svg>
+                            </div>
+                            <div class="delivery-box-info">
+                                <h4 class="delivery-box-title title-return-delivery">Return Delivery</h4>
+                                <p class="delivery-box-desc">
+                                    <span class="text-return-policy">Free 30 Days Delivery Returns.</span>
+                                    <a href="#" class="link-return-details">Details</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- 3. Related Item Section (Sản phẩm liên quan từ API) -->
+            <section class="related-items-section" aria-labelledby="relatedHeading">
+                <div class="section-tag-header">
+                    <div class="tag-red-pill" aria-hidden="true"></div>
+                    <span class="tag-label-text" id="relatedHeading">Related Item</span>
+                </div>
+
+                <div class="related-product-grid" id="relatedProductGrid"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ========================================================
+       FOOTER
+       ======================================================== -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <section class="footer-column footer-newsletter" aria-labelledby="newsletter-title">
+                <h2 id="newsletter-title">T1 Shop</h2>
+                <p class="column-subtitle">Subscribe</p>
+                <p class="newsletter-copy">Get 10% off your first order</p>
+                <form class="subscribe-form" action="#subscribe" method="post"
+                    onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã đăng ký!');">
+                    <label class="visually-hidden" for="subscriber-email"
+                        style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0;">Enter
+                        your email</label>
+                    <input id="subscriber-email" type="email" name="email" placeholder="Enter your email" required>
+                    <button type="submit" aria-label="Gửi đăng ký">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m22 2-7 20-4-9-9-4Z" />
+                            <path d="M22 2 11 13" />
+                        </svg>
+                    </button>
+                </form>
+            </section>
+
+            <nav class="footer-column" aria-label="Support">
+                <h2>Support</h2>
+                <ul>
+                    <li><a href="#">PTIT</a></li>
+                    <li><a href="mailto:t1shop@gmail.com">t1shop@gmail.com</a></li>
+                    <li><a href="tel:+84015888889999">+84015-88888-9999</a></li>
+                </ul>
+            </nav>
+
+            <nav class="footer-column" aria-label="Account">
+                <h2>Account</h2>
+                <ul>
+                    <li><a href="./myAccount.html">My Account</a></li>
+                    <li><a href="./Login.html">Login / Register</a></li>
+                    <li><a href="./Cart.html">Cart</a></li>
+                    <li><a href="./WishList.html">Wishlist</a></li>
+                    <li><a href="./Shop.html">Shop</a></li>
+                </ul>
+            </nav>
+
+            <nav class="footer-column" aria-label="Quick links">
+                <h2>Quick Link</h2>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms Of Use</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© Copyright Rimel 2022. All right reserved</p>
+        </div>
+    </footer>
+
+    <!-- Nhúng navigation.js & search-bar.js trước để dùng chung T1Navigation.apiFetch -->
+    <script src="../js/navigation.js"></script>
+    <script src="../js/search-bar.js"></script>
+
+    <!-- ========================================================
+       PRODUCT DETAILS API INTEGRATION SCRIPT
+       ======================================================== -->
+    <script>
+        (function () {
+            "use strict";
+
+            var BACKEND_HOST = "http://127.0.0.1:8000";
+            var API_BASE = (window.T1Navigation && window.T1Navigation.apiBase) || (BACKEND_HOST + "/api");
+
+            var currentProduct = null;
+            var selectedVariant = null;
+            var currentQty = 1;
+
+            function normalizeImageUrl(rawUrl) {
+                var fallback = "../assets/images/products/GP11_PRD3 1.png";
+                if (!rawUrl) return fallback;
+                if (rawUrl.startsWith("http://") || rawUrl.startsWith("https://")) return rawUrl;
+                if (rawUrl.startsWith("/uploads/")) return BACKEND_HOST + rawUrl;
+                if (rawUrl.startsWith("/frontend/")) return ".." + rawUrl.replace("/frontend", "");
+                return rawUrl;
+            }
+
+            function formatMoney(val) {
+                var num = Number(val || 0);
+                return "$" + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            function bindGalleryEvents() {
+                var thumbs = document.querySelectorAll(".thumb-item");
+                var mainImg = document.getElementById("mainProductImg");
+                thumbs.forEach(function (thumb) {
+                    thumb.addEventListener("click", function () {
+                        thumbs.forEach(function (t) {
+                            t.classList.remove("is-active");
+                            t.setAttribute("aria-selected", "false");
+                        });
+                        thumb.classList.add("is-active");
+                        thumb.setAttribute("aria-selected", "true");
+                        var targetSrc = thumb.getAttribute("data-full-img");
+                        if (targetSrc && mainImg) {
+                            mainImg.style.opacity = "0.5";
+                            setTimeout(function () {
+                                mainImg.src = targetSrc;
+                                mainImg.style.opacity = "1";
+                            }, 120);
+                        }
+                    });
+                });
+            }
+
+            function renderProduct(product) {
+                currentProduct = product;
+                document.title = (product.name || "Product Details") + " - T1 Shop";
+
+                var bcName = document.getElementById("bcProductName");
+                if (bcName) bcName.textContent = product.name || "Product";
+
+                var bcCat = document.getElementById("bcCategoryLink");
+                if (bcCat && product.category && product.category.name) {
+                    bcCat.textContent = product.category.name;
+                }
+
+                var heading = document.getElementById("productHeading");
+                if (heading) heading.textContent = product.name || "Unnamed Product";
+
+                var desc = document.getElementById("productDesc");
+                if (desc) desc.textContent = product.description || "Official T1 Shop product.";
+
+                var variants = Array.isArray(product.variants) ? product.variants : [];
+                selectedVariant = variants.length > 0 ? variants[0] : null;
+
+                var activePrice = selectedVariant && selectedVariant.price != null
+                    ? selectedVariant.price
+                    : (product.base_price != null ? product.base_price : product.price);
+                var priceEl = document.getElementById("productPrice");
+                if (priceEl) priceEl.textContent = formatMoney(activePrice);
+
+                var stockQty = selectedVariant && selectedVariant.stock_quantity != null
+                    ? selectedVariant.stock_quantity
+                    : (product.stock_quantity != null ? product.stock_quantity : 10);
+                var stockEl = document.getElementById("stockStatus");
+                if (stockEl) {
+                    var isVi = document.documentElement.lang === "vi";
+                    if (stockQty > 0) {
+                        stockEl.textContent = isVi ? ("Còn Hàng (" + stockQty + ")") : ("In Stock (" + stockQty + ")");
+                        stockEl.style.color = "";
+                    } else {
+                        stockEl.textContent = isVi ? "Hết Hàng" : "Out of Stock";
+                        stockEl.style.color = "#db4444";
+                    }
+                }
+
+                // Render ảnh sản phẩm
+                var images = [];
+                if (product.image_url) images.push(normalizeImageUrl(product.image_url));
+                if (Array.isArray(product.images)) {
+                    product.images.forEach(function (img) {
+                        var u = normalizeImageUrl(typeof img === "string" ? img : img.image_url);
+                        if (images.indexOf(u) === -1) images.push(u);
+                    });
+                }
+                if (images.length === 0) images.push("../assets/images/products/GP11_PRD3 1.png");
+
+                var mainImg = document.getElementById("mainProductImg");
+                if (mainImg) {
+                    mainImg.src = images[0];
+                    mainImg.alt = product.name || "Product";
+                }
+
+                var thumbsContainer = document.getElementById("galleryThumbs");
+                if (thumbsContainer) {
+                    thumbsContainer.innerHTML = images.map(function (src, idx) {
+                        return '<button class="thumb-item' + (idx === 0 ? ' is-active' : '') + '" type="button" role="tab" ' +
+                            'aria-selected="' + (idx === 0 ? 'true' : 'false') + '" data-full-img="' + src + '">' +
+                            '<img src="' + src + '" alt="View ' + (idx + 1) + '" onerror="this.onerror=null;this.src=\'../assets/images/products/GP11_PRD3 1.png\';">' +
+                            '</button>';
+                    }).join("");
+                    bindGalleryEvents();
+                }
+
+                // Render biến thể thật từ database nếu có
+                var variantRow = document.getElementById("variantOptionRow");
+                var variantBox = document.getElementById("variantOptions");
+                if (variants.length > 0 && variantRow && variantBox) {
+                    variantRow.style.display = "flex";
+                    variantBox.innerHTML = variants.map(function (v, idx) {
+                        var label = v.name || v.sku || ("Option " + (idx + 1));
+                        return '<button class="size-btn' + (idx === 0 ? ' is-active' : '') + '" type="button" role="radio" ' +
+                            'aria-checked="' + (idx === 0 ? 'true' : 'false') + '" data-variant-idx="' + idx + '">' +
+                            label + '</button>';
+                    }).join("");
+
+                    variantBox.querySelectorAll(".size-btn").forEach(function (btn) {
+                        btn.addEventListener("click", function () {
+                            variantBox.querySelectorAll(".size-btn").forEach(function (b) {
+                                b.classList.remove("is-active");
+                                b.setAttribute("aria-checked", "false");
+                            });
+                            btn.classList.add("is-active");
+                            btn.setAttribute("aria-checked", "true");
+                            var idx = Number(btn.getAttribute("data-variant-idx"));
+                            selectedVariant = variants[idx] || null;
+                            if (selectedVariant && priceEl) {
+                                priceEl.textContent = formatMoney(selectedVariant.price != null ? selectedVariant.price : activePrice);
+                            }
+                        });
+                    });
+                }
+            }
+
+            function renderRelatedProducts(products, excludeId) {
+                var grid = document.getElementById("relatedProductGrid");
+                if (!grid) return;
+                var list = products.filter(function (p) { return String(p.id) !== String(excludeId); }).slice(0, 4);
+                if (list.length === 0) {
+                    grid.innerHTML = "<p>No related products found.</p>";
+                    return;
+                }
+                grid.innerHTML = list.map(function (item) {
+                    var imgUrl = normalizeImageUrl(item.image_url);
+                    var price = formatMoney(item.base_price != null ? item.base_price : item.price);
+                    return '<article class="product-card" style="cursor:pointer;" onclick="window.location.href=\'./ProductDetailsPage.html?id=' + item.id + '\'">' +
+                        '<div class="product-card__thumb">' +
+                        '<img src="' + imgUrl + '" onerror="this.onerror=null;this.src=\'../assets/images/products/GP11_PRD3 1.png\'" alt="' + (item.name || "") + '">' +
+                        '</div>' +
+                        '<h3 class="product-card__name">' + (item.name || "Product") + '</h3>' +
+                        '<div class="product-card__prices">' +
+                        '<span class="product-card__current-price">' + price + '</span>' +
+                        '</div>' +
+                        '</article>';
+                }).join("");
+            }
+
+            async function loadProductData() {
+                var params = new URLSearchParams(window.location.search);
+                var productId = params.get("id");
+
+                try {
+                    var listRes = await fetch(API_BASE + "/products", { headers: { Accept: "application/json" } });
+                    var listData = listRes.ok ? await listRes.json() : [];
+                    var allProducts = Array.isArray(listData) ? listData : (listData.items || []);
+
+                    if (!productId && allProducts.length > 0) {
+                        productId = allProducts[0].id;
+                    }
+
+                    if (productId) {
+                        var detailRes = await fetch(API_BASE + "/products/" + encodeURIComponent(productId), {
+                            headers: { Accept: "application/json" }
+                        });
+                        if (detailRes.ok) {
+                            var detail = await detailRes.json();
+                            renderProduct(detail);
+                            renderRelatedProducts(allProducts, detail.id);
+                            return;
+                        }
+                    }
+
+                    if (allProducts.length > 0) {
+                        renderProduct(allProducts[0]);
+                        renderRelatedProducts(allProducts, allProducts[0].id);
+                    } else {
+                        var heading = document.getElementById("productHeading");
+                        if (heading) heading.textContent = "Chưa có sản phẩm trong cơ sở dữ liệu";
+                    }
+                } catch (err) {
+                    var headingErr = document.getElementById("productHeading");
+                    if (headingErr) headingErr.textContent = "Lỗi kết nối Backend (8000): " + err.message;
+                }
+            }
+
+            /* Quantity Control */
+            var qtyMinus = document.getElementById("qtyMinus");
+            var qtyPlus = document.getElementById("qtyPlus");
+            var qtyValue = document.getElementById("qtyValue");
+            if (qtyMinus && qtyPlus && qtyValue) {
+                qtyMinus.addEventListener("click", function () {
+                    if (currentQty > 1) {
+                        currentQty--;
+                        qtyValue.textContent = currentQty;
+                    }
+                });
+                qtyPlus.addEventListener("click", function () {
+                    currentQty++;
+                    qtyValue.textContent = currentQty;
+                });
+            }
+
+            /* Colour & Size static buttons fallback */
+            document.querySelectorAll(".colour-btn").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    document.querySelectorAll(".colour-btn").forEach(function (b) {
+                        b.classList.remove("is-active");
+                        b.setAttribute("aria-checked", "false");
+                    });
+                    btn.classList.add("is-active");
+                    btn.setAttribute("aria-checked", "true");
+                });
+            });
+
+            document.querySelectorAll("#sizeOptionRow .size-btn").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    document.querySelectorAll("#sizeOptionRow .size-btn").forEach(function (b) {
+                        b.classList.remove("is-active");
+                        b.setAttribute("aria-checked", "false");
+                    });
+                    btn.classList.add("is-active");
+                    btn.setAttribute("aria-checked", "true");
+                });
+            });
+
+            /* Wishlist toggle */
+            var btnWishlist = document.getElementById("btnDetailsWishlist");
+            if (btnWishlist) {
+                btnWishlist.addEventListener("click", function () {
+                    btnWishlist.classList.toggle("is-active");
+                });
+            }
+
+            /* Buy Now -> Gọi POST /api/cart/items + đồng bộ giỏ hàng */
+            var btnBuy = document.getElementById("btnBuyNow");
+            if (btnBuy) {
+                btnBuy.addEventListener("click", async function () {
+                    if (!currentProduct) return;
+
+                    var variantId = selectedVariant ? selectedVariant.id : null;
+                    var unitPrice = Number(
+                        (selectedVariant && selectedVariant.price != null)
+                            ? selectedVariant.price
+                            : (currentProduct.base_price != null ? currentProduct.base_price : currentProduct.price || 0)
+                    );
+
+                    // 1. Thử đẩy lên Backend API nếu user đã đăng nhập
+                    if (window.T1Navigation && typeof window.T1Navigation.apiFetch === "function" && variantId) {
+                        try {
+                            var res = await window.T1Navigation.apiFetch("/cart/items", {
+                                method: "POST",
+                                body: JSON.stringify({
+                                    variant_id: variantId,
+                                    quantity: currentQty
+                                })
+                            });
+                            if (res && res.ok) {
+                                window.location.href = "./Cart.html";
+                                return;
+                            }
+                        } catch (e) {
+                            // Nếu chưa đăng nhập thì lưu tạm localStorage bên dưới
+                        }
+                    }
+
+                    // 2. Đồng bộ localStorage để Cart.html hiển thị ngay kể cả khi chưa login
+                    var cart = [];
+                    try {
+                        cart = JSON.parse(localStorage.getItem("t1shop-cart") || "[]");
+                    } catch (_) {
+                        cart = [];
+                    }
+
+                    var itemKey = variantId ? ("v-" + variantId) : ("p-" + currentProduct.id);
+                    var existing = cart.find(function (c) { return c.key === itemKey || String(c.product_id) === String(currentProduct.id); });
+                    if (existing) {
+                        existing.quantity = Number(existing.quantity || 1) + currentQty;
+                    } else {
+                        cart.push({
+                            key: itemKey,
+                            product_id: currentProduct.id,
+                            variant_id: variantId,
+                            name: currentProduct.name,
+                            variant_name: selectedVariant ? (selectedVariant.name || selectedVariant.sku || "") : "",
+                            price: unitPrice,
+                            quantity: currentQty,
+                            image: normalizeImageUrl(currentProduct.image_url)
+                        });
+                    }
+                    localStorage.setItem("t1shop-cart", JSON.stringify(cart));
+                    window.location.href = "./Cart.html";
+                });
+            }
+
+            /* Mobile menu & User dropdown */
+            var menuButton = document.querySelector(".menu-toggle");
+            var navigation = document.querySelector(".navigation");
+            if (menuButton && navigation) {
+                menuButton.addEventListener("click", function () {
+                    var isOpen = navigation.classList.toggle("navigation--open");
+                    menuButton.setAttribute("aria-expanded", String(isOpen));
+                });
+            }
+
+            var userAvatarBtn = document.getElementById("userAvatarBtn");
+            var accountPopupMenu = document.getElementById("accountPopupMenu");
+            if (userAvatarBtn && accountPopupMenu) {
+                userAvatarBtn.addEventListener("click", function (e) {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    var isOpen = accountPopupMenu.classList.toggle("account-popup-menu--open");
+                    userAvatarBtn.setAttribute("aria-expanded", String(isOpen));
+                });
+                document.addEventListener("click", function (e) {
+                    if (!userAvatarBtn.contains(e.target) && !accountPopupMenu.contains(e.target)) {
+                        accountPopupMenu.classList.remove("account-popup-menu--open");
+                        userAvatarBtn.setAttribute("aria-expanded", "false");
+                    }
+                });
+            }
+
+            /* Language Switcher */
+            var langBtn = document.getElementById("languageBtn");
+            var langDropdown = document.getElementById("languageDropdown");
+            var langOptions = document.querySelectorAll(".language-item");
+            var currentLangLabel = document.getElementById("currentLangLabel");
+
+            function applyLanguage(lang) {
+                var isVi = lang === "vi";
+                if (currentLangLabel) currentLangLabel.textContent = isVi ? "Tiếng Việt" : "English";
+                langOptions.forEach(function (item) {
+                    item.classList.toggle("language-item--active", item.getAttribute("data-lang") === lang);
+                });
+                var buyBtnEl = document.getElementById("btnBuyNow");
+                if (buyBtnEl) buyBtnEl.textContent = isVi ? "Mua Ngay" : "Buy Now";
+                var relatedHeading = document.getElementById("relatedHeading");
+                if (relatedHeading) relatedHeading.textContent = isVi ? "Sản phẩm liên quan" : "Related Item";
+                document.documentElement.lang = lang;
+                try { localStorage.setItem("t1shop_lang", lang); } catch (e) { }
+            }
+
+            if (langBtn && langDropdown) {
+                langBtn.addEventListener("click", function (e) {
+                    e.stopPropagation();
+                    var isOpen = langDropdown.classList.toggle("language-dropdown--open");
+                    langBtn.setAttribute("aria-expanded", String(isOpen));
+                });
+                langOptions.forEach(function (item) {
+                    item.addEventListener("click", function (e) {
+                        e.stopPropagation();
+                        applyLanguage(item.getAttribute("data-lang") || "en");
+                        langDropdown.classList.remove("language-dropdown--open");
+                        langBtn.setAttribute("aria-expanded", "false");
+                    });
+                });
+                document.addEventListener("click", function (e) {
+                    if (!langBtn.contains(e.target) && !langDropdown.contains(e.target)) {
+                        langDropdown.classList.remove("language-dropdown--open");
+                        langBtn.setAttribute("aria-expanded", "false");
+                    }
+                });
+                var savedLang = "en";
+                try { savedLang = localStorage.getItem("t1shop_lang") || "en"; } catch (e) { }
+                applyLanguage(savedLang);
+            }
+
+            loadProductData();
+        })();
+    </script>
+</body>
+
+</html>
