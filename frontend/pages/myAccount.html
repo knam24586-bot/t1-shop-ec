@@ -1,3 +1,780 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Tài khoản</title></head><body><script>location.replace("./Account.html"+location.search+location.hash)</script><a href="Account.html">Tiếp tục</a></body></html>
 
 
+  <!-- Google Fonts: Inter & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="../css/style1.css">
+  <link rel="stylesheet" href="../css/accontDropdown.css">
+  <link rel="stylesheet" href="../css/myAccount.css">
+
+  <style>
+    .orders-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+    .orders-table th,
+    .orders-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #ececec;
+      text-align: left;
+      vertical-align: top;
+    }
+    .orders-table th {
+      font-weight: 600;
+      color: #111;
+      background: #fafafa;
+    }
+    .order-status-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: #f0f4ff;
+      color: #1d4ed8;
+    }
+    .order-status-badge--cancelled {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+    .order-status-badge--delivered {
+      background: #ecfdf5;
+      color: #059669;
+    }
+    .btn-cancel-order {
+      padding: 6px 12px;
+      border: 1px solid #db4444;
+      background: #fff;
+      color: #db4444;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-cancel-order:hover {
+      background: #db4444;
+      color: #fff;
+    }
+    .btn-cancel-order:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .account-tab-panel {
+      display: none;
+    }
+    .account-tab-panel.is-active {
+      display: block;
+    }
+    .orders-empty-box {
+      padding: 36px 16px;
+      text-align: center;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ========================================================
+       HEADER & NAVIGATION
+       ======================================================== -->
+  <header class="site-header">
+    <div class="announcement">
+      <div class="announcement__inner">
+        <p>
+          Summer Sale For All Swim Suits And Free Express Delivery – OFF 50%!
+          <a href="./Shop.html">ShopNow</a>
+        </p>
+
+        <div class="language-picker" id="languagePicker">
+          <button class="language" id="languageBtn" type="button" aria-label="Select Language" aria-expanded="false"
+            aria-haspopup="true">
+            <span class="language-current-label" id="currentLangLabel">English</span>
+            <svg viewBox="0 0 12 8" aria-hidden="true">
+              <path d="m1 1.5 5 5 5-5" />
+            </svg>
+          </button>
+          <ul class="language-dropdown" id="languageDropdown" role="menu" aria-label="Language options">
+            <li role="none">
+              <button class="language-item language-item--active" type="button" role="menuitem" data-lang="en">
+                <span class="lang-text">English</span>
+                <span class="lang-check" aria-hidden="true">✓</span>
+              </button>
+            </li>
+            <li role="none">
+              <button class="language-item" type="button" role="menuitem" data-lang="vi">
+                <span class="lang-text">Tiếng Việt</span>
+                <span class="lang-check" aria-hidden="true">✓</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-header">
+      <div class="main-header__inner">
+        <a class="brand" href="./E-CommerceHomePage.html" aria-label="Trang chủ T1 Shop">
+          <img src="../assets/images/Worlds_2026_Simulator-removebg-preview.png" alt="Logo T1 Shop">
+        </a>
+
+        <button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false"
+          aria-controls="primary-navigation">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="navigation" id="primary-navigation" aria-label="Điều hướng chính">
+          <a class="navigation__link" href="./E-CommerceHomePage.html">Home</a>
+          <a class="navigation__link" href="./contact.html">Contact</a>
+          <a class="navigation__link" href="./About.html">About</a>
+          <a class="navigation__link" href="./Sign-in.html">Sign Up</a>
+        </nav>
+
+        <div class="header-actions">
+          <form class="search" role="search" action="./Shop.html" method="get">
+            <input type="search" name="q" placeholder="What are you looking for?" aria-label="Tìm kiếm sản phẩm"
+              autocomplete="off">
+            <button class="search-clear-btn" type="button" aria-label="Xóa từ khóa" style="display: none;">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+            <button type="submit" aria-label="Tìm kiếm">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                <path d="m16 16 5 5"></path>
+              </svg>
+            </button>
+          </form>
+
+          <a class="icon-link" href="./WishList.html" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.8 8.8c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z">
+              </path>
+            </svg>
+          </a>
+
+          <a class="icon-link cart-link" href="./Cart.html" aria-label="Giỏ hàng">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2.5 3h2.3l2.1 12.1a2 2 0 0 0 2 1.7h9.8a2 2 0 0 0 1.9-1.5L22 7H5.1"></path>
+              <circle cx="9" cy="20" r="1.2"></circle>
+              <circle cx="18" cy="20" r="1.2"></circle>
+            </svg>
+          </a>
+
+          <div class="user-account-dropdown" id="userAccountDropdown">
+            <button class="user-avatar-btn" id="userAvatarBtn" type="button" aria-label="Tài khoản người dùng"
+              aria-expanded="false" aria-haspopup="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </button>
+            <nav class="account-popup-menu" id="accountPopupMenu" aria-label="Menu tài khoản">
+              <ul class="account-popup-list">
+                <li>
+                  <a class="account-popup-item" href="#my-profile" data-tab-target="profile">
+                    <svg class="account-popup-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <span>Manage My Account</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="account-popup-item" href="#my-order" data-tab-target="orders">
+                    <svg class="account-popup-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                      <path d="M3 6h18" />
+                      <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                    <span>My Order</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="account-popup-item" href="#my-cancellations" data-tab-target="cancellations">
+                    <svg class="account-popup-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="m15 9-6 6" />
+                      <path d="m9 9 6 6" />
+                    </svg>
+                    <span>My Cancellations</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="account-popup-item" href="./Login.html" data-logout-link>
+                    <svg class="account-popup-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                      <polyline points="16 17 21 12 16 7" />
+                      <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    <span>Logout</span>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       MAIN ACCOUNT CONTENT
+       ======================================================== -->
+  <main class="account-page-main">
+    <div class="account-topbar">
+      <nav class="account-breadcrumb" aria-label="Breadcrumb">
+        <a href="./E-CommerceHomePage.html" class="bc-home">Home</a>
+        <span class="breadcrumb-separator" aria-hidden="true">/</span>
+        <span class="breadcrumb-current" aria-current="page">My Account</span>
+      </nav>
+      <div class="account-welcome">
+        Welcome! <span class="welcome-name" id="welcomeUserDisplay">Loading...</span>
+      </div>
+    </div>
+
+    <div class="account-layout">
+      <!-- Left Sidebar -->
+      <aside class="account-sidebar" aria-label="Account Navigation">
+        <div class="account-nav-group">
+          <h3 class="account-nav-title">Manage My Account</h3>
+          <ul class="account-nav-list">
+            <li class="account-nav-item">
+              <a href="#my-profile" class="active" data-tab-target="profile">My Profile</a>
+            </li>
+            <li class="account-nav-item">
+              <a href="#address-book" data-tab-target="profile">Address Book</a>
+            </li>
+            <li class="account-nav-item">
+              <a href="#payment-options" data-tab-target="profile">My Payment Options</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="account-nav-group">
+          <h3 class="account-nav-title">My Orders</h3>
+          <ul class="account-nav-list">
+            <li class="account-nav-item">
+              <a href="#my-order" data-tab-target="orders">All Orders</a>
+            </li>
+            <li class="account-nav-item">
+              <a href="#my-cancellations" data-tab-target="cancellations">My Cancellations</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="account-nav-group">
+          <h3 class="account-nav-title">
+            <a href="./WishList.html">My WishList</a>
+          </h3>
+        </div>
+      </aside>
+
+      <!-- Right Card -->
+      <section class="profile-card" aria-labelledby="profileCardTitle">
+        <!-- TAB 1: PROFILE -->
+        <div class="account-tab-panel is-active" id="tab-profile">
+          <h2 class="profile-card-title" id="profileCardTitle">Edit Your Profile</h2>
+
+          <form class="profile-form" id="profileForm" action="#save" method="post">
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" placeholder="First Name" required>
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" placeholder="Last Name" required>
+              </div>
+            </div>
+
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Email" required>
+              </div>
+              <div class="form-group">
+                <label for="address">Address / Phone</label>
+                <input type="text" id="address" name="address" placeholder="Address or phone">
+              </div>
+            </div>
+
+            <div class="password-section">
+              <label class="password-section-title">Password Changes</label>
+              <div class="password-inputs">
+                <input type="password" id="currentPassword" name="currentPassword" placeholder="Current Password"
+                  autocomplete="current-password">
+                <input type="password" id="newPassword" name="newPassword" placeholder="New Password"
+                  autocomplete="new-password">
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm New Password"
+                  autocomplete="new-password">
+              </div>
+            </div>
+
+            <div class="profile-actions">
+              <button type="button" class="btn-cancel" id="cancelBtn">Cancel</button>
+              <button type="submit" class="btn-save" id="saveBtn">Save Changes</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB 2: MY ORDERS -->
+        <div class="account-tab-panel" id="tab-orders">
+          <h2 class="profile-card-title">My Orders</h2>
+          <div id="ordersListContainer">
+            <p>Loading orders...</p>
+          </div>
+        </div>
+
+        <!-- TAB 3: MY CANCELLATIONS -->
+        <div class="account-tab-panel" id="tab-cancellations">
+          <h2 class="profile-card-title">My Cancellations</h2>
+          <div id="cancellationsListContainer">
+            <p>Loading cancelled orders...</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========================================================
+       FOOTER
+       ======================================================== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <section class="footer-column footer-newsletter" aria-labelledby="newsletter-title">
+        <h2 id="newsletter-title">T1 Shop</h2>
+        <p class="column-subtitle">Subscribe</p>
+        <p class="newsletter-copy">Get 10% off your first order</p>
+        <form class="subscribe-form" action="#subscribe" method="post"
+          onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã đăng ký!');">
+          <label class="visually-hidden" for="subscriber-email">Enter your email</label>
+          <input id="subscriber-email" type="email" name="email" placeholder="Enter your email" required>
+          <button type="submit" aria-label="Gửi đăng ký">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="m22 2-7 20-4-9-9-4Z" />
+              <path d="M22 2 11 13" />
+            </svg>
+          </button>
+        </form>
+      </section>
+
+      <nav class="footer-column" aria-label="Support">
+        <h2>Support</h2>
+        <ul>
+          <li><a href="#">PTIT</a></li>
+          <li><a href="mailto:t1shop@gmail.com">t1shop@gmail.com</a></li>
+          <li><a href="tel:+88015888889999">+88015-88888-9999</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-column" aria-label="Account">
+        <h2>Account</h2>
+        <ul>
+          <li><a href="./myAccount.html">My Account</a></li>
+          <li><a href="./Login.html">Login / Register</a></li>
+          <li><a href="./Cart.html">Cart</a></li>
+          <li><a href="./WishList.html">Wishlist</a></li>
+          <li><a href="./Shop.html">Shop</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-column" aria-label="Quick links">
+        <h2>Quick Link</h2>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms Of Use</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© Copyright Rimel 2022. All right reserved</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notice -->
+  <div class="toast-notice" id="toastNotice" role="alert" aria-live="polite">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 6L9 17l-5-5" />
+    </svg>
+    <span id="toastMsg">Changes saved successfully!</span>
+  </div>
+
+  <!-- Nhúng navigation.js & search-bar.js trước script chính -->
+  <script src="../js/navigation.js"></script>
+  <script src="../js/search-bar.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var cachedUser = null;
+      var cachedOrders = [];
+
+      var toastNotice = document.getElementById("toastNotice");
+      var toastMsg = document.getElementById("toastMsg");
+
+      function showToast(message) {
+        if (!toastNotice) return;
+        if (toastMsg) toastMsg.textContent = message;
+        toastNotice.classList.add("show");
+        setTimeout(function () {
+          toastNotice.classList.remove("show");
+        }, 3000);
+      }
+
+      /* 1. Tab Switching (Profile / My Orders / My Cancellations) */
+      function activateTab(tabName) {
+        document.querySelectorAll(".account-tab-panel").forEach(function (panel) {
+          panel.classList.toggle("is-active", panel.id === "tab-" + tabName);
+        });
+        document.querySelectorAll(".account-sidebar [data-tab-target]").forEach(function (link) {
+          link.classList.toggle("active", link.getAttribute("data-tab-target") === tabName);
+        });
+      }
+
+      function syncTabFromHash() {
+        var hash = (window.location.hash || "").toLowerCase();
+        if (hash === "#my-order" || hash === "#orders") {
+          activateTab("orders");
+        } else if (hash === "#my-cancellations" || hash === "#cancellations") {
+          activateTab("cancellations");
+        } else {
+          activateTab("profile");
+        }
+      }
+
+      document.querySelectorAll("[data-tab-target]").forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          var target = link.getAttribute("data-tab-target");
+          if (target) {
+            e.preventDefault();
+            activateTab(target);
+          }
+        });
+      });
+      window.addEventListener("hashchange", syncTabFromHash);
+      syncTabFromHash();
+
+      /* 2. Load User Info from GET /api/auth/me */
+      function fillUserForm(user) {
+        if (!user) return;
+        cachedUser = user;
+
+        var fullName = String(user.full_name || user.name || "").trim();
+        var parts = fullName ? fullName.split(/\s+/) : [];
+        var firstName = parts.length > 1 ? parts.slice(0, -1).join(" ") : (parts[0] || "");
+        var lastName = parts.length > 1 ? parts[parts.length - 1] : "";
+
+        var welcomeEl = document.getElementById("welcomeUserDisplay");
+        var firstEl = document.getElementById("firstName");
+        var lastEl = document.getElementById("lastName");
+        var emailEl = document.getElementById("email");
+        var addrEl = document.getElementById("address");
+
+        if (welcomeEl) welcomeEl.textContent = (fullName || user.email || "Member") + " (" + (user.role || "CUSTOMER") + ")";
+        if (firstEl) firstEl.value = firstName;
+        if (lastEl) lastEl.value = lastName;
+        if (emailEl && user.email) emailEl.value = user.email;
+        if (addrEl) addrEl.value = user.address || user.phone || "";
+      }
+
+      async function loadUserProfile() {
+        if (window.T1ShopAuth && typeof window.T1ShopAuth.requireAuth === "function") {
+          var session = await window.T1ShopAuth.requireAuth();
+          if (session && session.user) {
+            fillUserForm(session.user);
+            return;
+          }
+        }
+
+        if (window.T1Navigation && typeof window.T1Navigation.apiFetch === "function") {
+          try {
+            var res = await window.T1Navigation.apiFetch("/auth/me", { method: "GET" });
+            if (res.status === 401) {
+              window.location.href = "./Login.html";
+              return;
+            }
+            if (res.ok) {
+              var user = await res.json();
+              fillUserForm(user);
+            }
+          } catch (err) {
+            console.error("Failed to load profile:", err);
+          }
+        }
+      }
+
+      /* 3. Load Orders from GET /api/orders & Cancel Order */
+      function renderOrderTable(container, orders, allowCancel) {
+        if (!container) return;
+        if (!orders.length) {
+          container.innerHTML = '<div class="orders-empty-box"><p>No orders found in this section.</p></div>';
+          return;
+        }
+
+        container.innerHTML =
+          '<table class="orders-table">' +
+          '<thead><tr>' +
+          '<th>Order #</th>' +
+          '<th>Date</th>' +
+          '<th>Items</th>' +
+          '<th>Total</th>' +
+          '<th>Status</th>' +
+          (allowCancel ? '<th>Action</th>' : '') +
+          '</tr></thead>' +
+          '<tbody>' +
+          orders.map(function (order) {
+            var id = order.id;
+            var code = order.order_number || order.code || ("#" + id);
+            var createdRaw = order.created_at || order.order_date || "";
+            var createdStr = createdRaw ? new Date(createdRaw).toLocaleDateString() : "-";
+            var status = String(order.status || "PENDING").toUpperCase();
+            var total = Number(order.total_amount ?? order.total ?? 0);
+
+            var itemsList = Array.isArray(order.items) ? order.items : (Array.isArray(order.order_items) ? order.order_items : []);
+            var itemsHtml = itemsList.length
+              ? itemsList.map(function (it) {
+                  var pName = it.product_name || (it.product && it.product.name) || (it.variant && it.variant.product && it.variant.product.name) || "Item";
+                  var qty = Number(it.quantity || 1);
+                  return pName + " × " + qty;
+                }).join("<br>")
+              : (order.shipping_address || "Order items");
+
+            var badgeClass = "order-status-badge";
+            if (status.indexOf("CANCEL") !== -1) badgeClass += " order-status-badge--cancelled";
+            if (status === "DELIVERED" || status === "COMPLETED") badgeClass += " order-status-badge--delivered";
+
+            var canCancel = allowCancel && (status === "PENDING" || status === "CONFIRMED" || status === "PROCESSING");
+
+            return '<tr>' +
+              '<td><strong>' + code + '</strong></td>' +
+              '<td>' + createdStr + '</td>' +
+              '<td>' + itemsHtml + '</td>' +
+              '<td><strong>$' + total.toFixed(2) + '</strong></td>' +
+              '<td><span class="' + badgeClass + '">' + status + '</span></td>' +
+              (allowCancel
+                ? '<td>' + (canCancel
+                    ? '<button type="button" class="btn-cancel-order" data-cancel-order-id="' + id + '">Cancel Order</button>'
+                    : '<span style="color:#999;font-size:12px;">-</span>') + '</td>'
+                : '') +
+              '</tr>';
+          }).join("") +
+          '</tbody></table>';
+
+        if (allowCancel) {
+          container.querySelectorAll("[data-cancel-order-id]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var orderId = btn.getAttribute("data-cancel-order-id");
+              cancelOrderById(orderId, btn);
+            });
+          });
+        }
+      }
+
+      async function cancelOrderById(orderId, btnEl) {
+        if (!window.confirm("Are you sure you want to cancel this order?")) return;
+        if (!window.T1Navigation || typeof window.T1Navigation.apiFetch !== "function") return;
+
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.textContent = "Cancelling...";
+        }
+
+        // Thử lần lượt các endpoint hủy đơn trong backend (order_cancellation.py / order.py)
+        var candidates = [
+          { path: "/orders/" + orderId + "/cancel", method: "POST", body: JSON.stringify({ reason: "Customer requested cancellation" }) },
+          { path: "/orders/" + orderId + "/cancel", method: "PATCH", body: JSON.stringify({ reason: "Customer requested cancellation" }) },
+          { path: "/order-cancellations", method: "POST", body: JSON.stringify({ order_id: Number(orderId), reason: "Customer requested cancellation" }) }
+        ];
+
+        var succeeded = false;
+        var lastError = "Unable to cancel order";
+
+        for (var i = 0; i < candidates.length; i++) {
+          var req = candidates[i];
+          try {
+            var res = await window.T1Navigation.apiFetch(req.path, {
+              method: req.method,
+              body: req.body
+            });
+            if (res.ok) {
+              succeeded = true;
+              break;
+            }
+            if (res.status !== 404 && res.status !== 405) {
+              var errData = await res.json().catch(function () { return {}; });
+              lastError = errData.detail || lastError;
+              break;
+            }
+          } catch (e) {
+            lastError = e.message;
+          }
+        }
+
+        if (succeeded) {
+          showToast("Order cancelled successfully!");
+          await loadUserOrders();
+        } else {
+          alert("Cancel failed: " + lastError);
+          if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.textContent = "Cancel Order";
+          }
+        }
+      }
+
+      async function loadUserOrders() {
+        var ordersContainer = document.getElementById("ordersListContainer");
+        var cancelContainer = document.getElementById("cancellationsListContainer");
+        if (!window.T1Navigation || typeof window.T1Navigation.apiFetch !== "function") return;
+
+        try {
+          var res = await window.T1Navigation.apiFetch("/orders", { method: "GET" });
+          if (!res || !res.ok) {
+            if (ordersContainer) ordersContainer.innerHTML = "<p>Unable to load orders.</p>";
+            return;
+          }
+          var data = await res.json();
+          cachedOrders = Array.isArray(data) ? data : (data.items || data.orders || []);
+
+          var activeOrders = cachedOrders.filter(function (o) {
+            return String(o.status || "").toUpperCase().indexOf("CANCEL") === -1;
+          });
+          var cancelledOrders = cachedOrders.filter(function (o) {
+            return String(o.status || "").toUpperCase().indexOf("CANCEL") !== -1;
+          });
+
+          renderOrderTable(ordersContainer, activeOrders, true);
+          renderOrderTable(cancelContainer, cancelledOrders, false);
+        } catch (err) {
+          if (ordersContainer) ordersContainer.innerHTML = "<p>Error loading orders: " + err.message + "</p>";
+        }
+      }
+
+      /* 4. Profile Form Save & Reset */
+      var profileForm = document.getElementById("profileForm");
+      var cancelBtn = document.getElementById("cancelBtn");
+
+      if (profileForm) {
+        profileForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var fn = document.getElementById("firstName").value.trim();
+          var ln = document.getElementById("lastName").value.trim();
+          var newPass = document.getElementById("newPassword").value;
+          var confirmPass = document.getElementById("confirmPassword").value;
+
+          if (newPass && newPass !== confirmPass) {
+            alert("Mật khẩu mới và mật khẩu xác nhận không trùng khớp!");
+            return;
+          }
+
+          var fullName = (fn + " " + ln).trim();
+          var welcomeEl = document.getElementById("welcomeUserDisplay");
+          if (fullName && welcomeEl) {
+            welcomeEl.textContent = fullName + (cachedUser && cachedUser.role ? " (" + cachedUser.role + ")" : "");
+          }
+          showToast("Profile changes saved!");
+        });
+      }
+
+      if (cancelBtn) {
+        cancelBtn.addEventListener("click", function () {
+          if (cachedUser) fillUserForm(cachedUser);
+          showToast("Form reset to saved profile.");
+        });
+      }
+
+      /* 5. Header UI (Mobile menu, Language switcher, User popup) */
+      var menuButton = document.querySelector(".menu-toggle");
+      var navigation = document.querySelector(".navigation");
+      if (menuButton && navigation) {
+        menuButton.addEventListener("click", function () {
+          var isOpen = navigation.classList.toggle("navigation--open");
+          menuButton.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+
+      var userAvatarBtn = document.getElementById("userAvatarBtn");
+      var accountPopupMenu = document.getElementById("accountPopupMenu");
+      if (userAvatarBtn && accountPopupMenu) {
+        userAvatarBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          e.preventDefault();
+          var isOpen = accountPopupMenu.classList.toggle("account-popup-menu--open");
+          userAvatarBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+        document.addEventListener("click", function (e) {
+          if (!userAvatarBtn.contains(e.target) && !accountPopupMenu.contains(e.target)) {
+            accountPopupMenu.classList.remove("account-popup-menu--open");
+            userAvatarBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      var langBtn = document.getElementById("languageBtn");
+      var langDropdown = document.getElementById("languageDropdown");
+      var langOptions = document.querySelectorAll(".language-item");
+      var currentLangLabel = document.getElementById("currentLangLabel");
+
+      function applyLanguage(lang) {
+        var isVi = lang === "vi";
+        if (currentLangLabel) currentLangLabel.textContent = isVi ? "Tiếng Việt" : "English";
+        langOptions.forEach(function (item) {
+          item.classList.toggle("language-item--active", item.getAttribute("data-lang") === lang);
+        });
+        try { localStorage.setItem("t1shop_lang", lang); } catch (e) { }
+      }
+
+      if (langBtn && langDropdown) {
+        langBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var isOpen = langDropdown.classList.toggle("language-dropdown--open");
+          langBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+        langOptions.forEach(function (item) {
+          item.addEventListener("click", function (e) {
+            e.stopPropagation();
+            applyLanguage(item.getAttribute("data-lang") || "en");
+            langDropdown.classList.remove("language-dropdown--open");
+            langBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+        document.addEventListener("click", function (e) {
+          if (!langBtn.contains(e.target) && !langDropdown.contains(e.target)) {
+            langDropdown.classList.remove("language-dropdown--open");
+            langBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+        try {
+          var savedLang = localStorage.getItem("t1shop_lang") || "en";
+          if (savedLang === "vi") applyLanguage("vi");
+        } catch (e) { }
+      }
+
+      loadUserProfile();
+      loadUserOrders();
+    })();
+  </script>
+</body>
+
+</html>
