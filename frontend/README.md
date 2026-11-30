@@ -1,6 +1,6 @@
 # Front-end T1 Shop
 
-Front-end dùng HTML, CSS và JavaScript thuần. Không cần build framework. Mở `frontend/index.html` qua Live Server; API mặc định là `http://127.0.0.1:8000/api` và có thể đổi bằng thẻ `<meta name="t1shop-api-base" content="...">` trên trang hoặc `window.T1SHOP_API_BASE` trước khi nạp `app-bootstrap.js`.
+Front-end dùng HTML, CSS và JavaScript thuần. Không cần build framework. Mở `frontend/index.html` qua Live Server; API mặc định là `http://127.0.0.1:8001/api` và có thể đổi bằng thẻ `<meta name="t1shop-api-base" content="...">` trên trang hoặc `window.T1SHOP_API_BASE` trước khi nạp `app-bootstrap.js`.
 
 ## Cấu trúc
 

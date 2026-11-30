@@ -10,6 +10,7 @@ from app.routers import (
     cart,
     categories,
     customer_order,
+    health,
     order,
     order_cancellation,
     payment,
@@ -36,6 +37,7 @@ app.add_middleware(
 )
 
 app.include_router(auth_router, prefix="/api")
+app.include_router(health.router, prefix="/api")
 app.include_router(categories.router, prefix="/api")
 app.include_router(products_router)
 app.include_router(stores_router)

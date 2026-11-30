@@ -14,6 +14,8 @@ class CreateCODOrderRequest(BaseModel):
         description="Địa chỉ giao hàng snapshot (bắt buộc, tối thiểu 5 ký tự)",
         examples=["Số 10 Nguyễn Trãi, Thanh Xuân, Hà Nội"],
     )
+    recipient_name: str | None = Field(default=None, min_length=2, max_length=150)
+    recipient_phone: str | None = Field(default=None, min_length=7, max_length=30)
     voucher_code: str | None = Field(
         None,
         description="Mã giảm giá áp dụng (nếu có)",
@@ -61,8 +63,14 @@ class OrderResponse(BaseModel):
     id: int
     order_code: str
     customer_id: int
+    recipient_name: str = ""
+    recipient_phone: str = ""
+    subtotal: Decimal = Decimal("0.00")
+    shipping_fee: Decimal = Decimal("0.00")
+    discount_amount: Decimal = Decimal("0.00")
     total_price: Decimal = Field(..., description="Tổng giá trị đơn hàng sau khi trừ giảm giá")
     shipping_address: str = Field(..., description="Địa chỉ giao hàng snapshot")
+    note: str | None = None
     status: str = Field(..., description="Trạng thái đơn hàng (PENDING, CONFIRMED...)")
     created_at: datetime
     updated_at: datetime

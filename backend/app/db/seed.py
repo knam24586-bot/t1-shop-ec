@@ -51,6 +51,7 @@ def seed_demo_data(db: Session) -> None:
         variant = ProductVariant(
             product_id=product.id,
             sku="MVP-DEMO-001",
+            price=product.price,
             stock=20,
         )
         db.add(variant)

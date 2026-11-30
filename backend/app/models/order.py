@@ -82,8 +82,24 @@ class Order(Base):
     total_price: Mapped[Decimal] = mapped_column(
         Numeric(12, 2), nullable=False, default=Decimal("0.00")
     )
+    recipient_name: Mapped[str] = mapped_column(
+        String(150), nullable=False, default="", server_default=""
+    )
+    recipient_phone: Mapped[str] = mapped_column(
+        String(30), nullable=False, default="", server_default=""
+    )
+    subtotal: Mapped[Decimal] = mapped_column(
+        Numeric(12, 2), nullable=False, default=Decimal("0.00"), server_default="0.00"
+    )
+    shipping_fee: Mapped[Decimal] = mapped_column(
+        Numeric(12, 2), nullable=False, default=Decimal("0.00"), server_default="0.00"
+    )
+    discount_amount: Mapped[Decimal] = mapped_column(
+        Numeric(12, 2), nullable=False, default=Decimal("0.00"), server_default="0.00"
+    )
     # Địa chỉ snapshot: Lưu nguyên vẹn địa chỉ giao hàng tại thời điểm đặt đơn
-    shipping_address: Mapped[str] = mapped_column(String(255), nullable=False)
+    shipping_address: Mapped[str] = mapped_column(String(500), nullable=False)
+    note: Mapped[str | None] = mapped_column(String(500), nullable=True)
     # Trạng thái đơn hàng
     status: Mapped[str] = mapped_column(
         String(30),

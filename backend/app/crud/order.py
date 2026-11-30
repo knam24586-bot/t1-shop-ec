@@ -17,6 +17,7 @@ from app.models.order import Order, OrderStatus
 from app.models.order_item import OrderItem
 from app.models.payment import Payment, PaymentMethod, PaymentStatus
 from app.models.product import Product
+from app.models.user import User
 from app.models.variant import ProductVariant
 from app.models.voucher import Voucher, VoucherStatus
 from app.schemas.order import (
@@ -38,8 +39,7 @@ def build_order_response(order: Order, payment: Payment | None = None) -> OrderR
             sku = item.variant.sku
             color = item.variant.color
             size = item.variant.size
-        if item.product:
-            product_name = item.product.name
+        product_name = item.product.name if item.product else item.product_name
 
         items_response.append(
             OrderItemResponse(
@@ -71,8 +71,14 @@ def build_order_response(order: Order, payment: Payment | None = None) -> OrderR
         id=order.id,
         order_code=order.order_code,
         customer_id=order.customer_id,
+        recipient_name=order.recipient_name,
+        recipient_phone=order.recipient_phone,
+        subtotal=order.subtotal,
+        shipping_fee=order.shipping_fee,
+        discount_amount=order.discount_amount,
         total_price=order.total_price,
         shipping_address=order.shipping_address,
+        note=order.note,
         status=order.status,
         created_at=order.created_at,
         updated_at=order.updated_at,
@@ -85,6 +91,9 @@ def create_cod_order(
     db: Session,
     user_id: int,
     shipping_address: str,
+    recipient_name: str | None = None,
+    recipient_phone: str | None = None,
+    note: str | None = None,
     voucher_code: str | None = None,
 ) -> tuple[Order, Payment]:
     """Tạo đơn hàng COD từ giỏ hàng hiện tại của người dùng.
@@ -103,6 +112,10 @@ def create_cod_order(
        - Xoá sạch giỏ hàng đã thanh toán.
        - Commit toàn bộ; nếu lỗi ở bất kỳ bước nào -> Rollback 100%.
     """
+    customer = db.get(User, user_id)
+    if customer is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Không tìm thấy khách hàng.")
+
     # 1. Kiểm tra địa chỉ giao hàng
     if not shipping_address or not shipping_address.strip():
         raise HTTPException(
@@ -189,7 +202,13 @@ def create_cod_order(
         order = Order(
             order_code=Order.generate_order_code("COD"),
             customer_id=user_id,
+            recipient_name=(recipient_name or "").strip() or customer.full_name,
+            recipient_phone=(recipient_phone or "").strip() or customer.phone or "",
+            subtotal=subtotal,
+            shipping_fee=Decimal("0.00"),
+            discount_amount=discount_amount,
             shipping_address=clean_address,
+            note=note.strip() if note and note.strip() else None,
             total_price=final_total,
             status=OrderStatus.PENDING.value,
         )
@@ -211,6 +230,10 @@ def create_cod_order(
                 unit_price=price,
                 quantity=cart_item.quantity,
                 line_total=line_total,
+                product_name=variant.product.name,
+                sku=variant.sku,
+                variant_description=" ".join(value for value in (variant.color, variant.size) if value) or None,
+                image_url=variant.product.image_url,
             )
             db.add(order_item)
 

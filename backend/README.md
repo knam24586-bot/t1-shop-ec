@@ -1,7 +1,7 @@
 # Backend T1 Shop EC
 
 Backend của dự án thương mại điện tử T1 Shop EC, xây dựng bằng FastAPI và
-SQLAlchemy, kết nối MySQL qua PyMySQL. Tên database chuẩn là `t1shop_db`.
+SQLAlchemy, kết nối MySQL qua PyMySQL. Database của dự án là `t1shop_ec_db`.
 
 ## Chức năng hiện có
 
@@ -112,30 +112,30 @@ tồn kho dùng `variant_id` và mọi thay đổi đều tạo một bản ghi 
 | PUT | `/api/inventory/{variant_id}` | Đặt tồn kho tuyệt đối (`stock >= 0`) |
 | GET | `/api/inventory/{variant_id}/movements` | Lịch sử biến động |
 
-## Khởi tạo database (quy trình chuẩn duy nhất)
+## Khởi tạo database trên MySQL cài trực tiếp
 
-Chạy các lệnh PowerShell trong thư mục `backend`:
+1. Khởi động MySQL Server trên máy.
+2. Chạy `sql/init.sql` trong MySQL Workbench để tạo database rỗng `t1shop_ec_db` (nếu chưa có).
+3. Sao chép `.env.example` thành `.env`, sau đó điền đúng thông tin MySQL và
+   tạo `JWT_SECRET_KEY` riêng.
+4. Chạy các lệnh PowerShell trong thư mục `backend`:
 
 ```powershell
-copy .env.example .env
-docker compose up -d mysql
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python -m app.db.bootstrap
 ```
 
-Database chuẩn là `t1shop_db`; Docker mở MySQL tại `127.0.0.1:3307`. Lệnh
-bootstrap chạy toàn bộ Alembic migrations rồi seed danh mục, sản phẩm/biến thể
-mẫu và tài khoản demo nếu chưa có. Seed có thể chạy lại mà không ghi đè dữ liệu
-đã tồn tại. Tài khoản demo lấy email và mật khẩu từ `SEED_DEMO_USER_*` trong
-`.env`; database chỉ lưu mật khẩu đã băm. Hãy đổi mật khẩu mẫu trước khi chia sẻ
-môi trường. Nếu `.env` tạo từ phiên bản trước, hãy bổ sung `JWT_SECRET_KEY` và
-`ACCESS_TOKEN_EXPIRE_MINUTES` như hướng dẫn đăng nhập ở trên.
+Database chuẩn là `t1shop_ec_db`; MySQL mặc định chạy tại `127.0.0.1:3306`. File
+`sql/init.sql` chỉ tạo database rỗng. Bootstrap chạy toàn bộ Alembic migrations
+rồi seed danh mục, sản phẩm/biến thể mẫu và tài khoản demo nếu chưa có. Seed có
+thể chạy lại mà không ghi đè dữ liệu đã tồn tại. Tài khoản demo lấy email và mật
+khẩu từ `SEED_DEMO_USER_*` trong `.env`; database chỉ lưu mật khẩu đã băm.
 
-Nếu kết nối tới MySQL cài sẵn trên máy thay vì Docker, hãy tạo database
-`t1shop_db`, cấp quyền cho tài khoản trong `.env`, rồi vẫn chạy đúng lệnh
-`python -m app.db.bootstrap`.
+Nếu dùng tài khoản MySQL riêng thay cho `root`, hãy cấp quyền trên database
+`t1shop_ec_db` cho tài khoản đó trước khi chạy bootstrap.
 
 ### Database đã có dữ liệu
 
@@ -157,29 +157,25 @@ sau đó cập nhật đúng dòng bằng
 `UPDATE cart_items SET variant_id = <variant_id> WHERE id = <cart_item_id>;`.
 Chỉ chọn biến thể có `product_id` trùng với sản phẩm được báo lỗi.
 
-Nếu dữ liệu nằm trong database Docker cũ tên `app_db`, hãy sao lưu và chuyển dữ
-liệu sang database `t1shop_db` trước khi bootstrap. Không đổi tên hoặc xóa Docker
-volume để xử lý việc này vì volume có thể chứa dữ liệu duy nhất.
-
 ## Chạy backend
 
 Sau khi bootstrap:
 
 ```powershell
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload --port 8001
 ```
 
-- API: `http://127.0.0.1:8000`
-- Health check: `http://127.0.0.1:8000/api/health`
-- Swagger UI: `http://127.0.0.1:8000/docs`
+- API: `http://127.0.0.1:8001`
+- Health check: `http://127.0.0.1:8001/api/health`
+- Swagger UI: `http://127.0.0.1:8001/docs`
 
 ## Quy tắc schema
 
 - SQLAlchemy models trong `app/models/` mô tả schema hiện tại.
 - `alembic/versions/` là lịch sử thay đổi schema có thứ tự.
 - Chạy `python -m app.db.bootstrap` để nâng cấp database và seed dữ liệu.
-- Không chạy schema bằng Workbench, không mount SQL init script vào Docker và
-  không dùng migration thủ công riêng cho cart.
+- Workbench chỉ dùng để tạo database rỗng; không tạo/sửa bảng thủ công ở đó.
+- Không dùng một bộ DDL khác hoặc migration thủ công riêng cho cart.
 
 Khi thay đổi model, hãy tạo và rà soát một Alembic revision mới trước khi chia
 sẻ thay đổi với nhóm. Không sửa revision đã được áp dụng trên database dùng chung.

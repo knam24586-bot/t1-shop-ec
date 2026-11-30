@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from decimal import Decimal
+from sqlalchemy import String
 from typing import TYPE_CHECKING
 
 from sqlalchemy import (
@@ -56,7 +57,13 @@ class OrderItem(Base):
     )
 
     # Thành tiền snapshot = unit_price * quantity
-    line_total: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False)
+    product_name: Mapped[str] = mapped_column(
+        String(255), nullable=False, default="", server_default=""
+    )
+    sku: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    variant_description: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    image_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    line_total: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
 
     # Quan hệ N-1 với Order
     order: Mapped[Order] = relationship("Order", back_populates="items")
@@ -114,6 +121,10 @@ class OrderItem(Base):
             unit_price=price_snapshot,
             quantity=quantity,
             line_total=line_total_snapshot,
+            product_name=variant.product.name if variant.product is not None else "",
+            sku=variant.sku,
+            variant_description=" ".join(value for value in (variant.color, variant.size) if value) or None,
+            image_url=(variant.product.image_url if variant.product is not None else None),
         )
         return item
 

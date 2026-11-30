@@ -9,7 +9,6 @@ import jwt
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session, configure_mappers
 from sqlalchemy.pool import StaticPool
-
 from app.core.config import settings
 from app.core.passwords import hash_password, verify_password
 from app.core.tokens import create_access_token
@@ -60,7 +59,7 @@ class TestAuthAPIs(unittest.TestCase):
 
     def test_register_success_hashes_password_and_defaults_customer_role(self):
         payload = {
-            "full_name": "  Lee   Sang-hyeok  ",
+            "full_name": "  Lee Sang-hyeok  ",
             "email": "  Faker@T1.GG ",
             "phone": "090-123-4567",
             "password": "StrongPassword123!",

@@ -31,6 +31,9 @@
     if (submit) { submit.disabled = true; submit.setAttribute("aria-busy", "true"); }
     showMessage("Đang đăng nhập…", "");
     try {
+      if (!window.T1ShopAuthApi || typeof window.T1ShopAuthApi.login !== "function" || !window.T1ShopAuth) {
+        throw new Error("Không tải được mô-đun đăng nhập. Hãy tải lại trang hoặc kiểm tra các tệp JavaScript.");
+      }
       const result = await window.T1ShopAuthApi.login({ identifier, password });
       window.T1ShopAuth.saveSession(result.access_token, result.user);
       const storedReturnUrl = sessionStorage.getItem("t1shop-return-url");
