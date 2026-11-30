@@ -1,14 +1,206 @@
-<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thanh toán - T1 Shop</title>
-  <link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css"><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/style1.css"><link rel="stylesheet" href="../css/pages/checkout.css"></head>
-<body><script src="../js/app-bootstrap.js"></script>
-<header class="site-header"><div class="main-header"><div class="main-header__inner"><a class="brand" href="./Home.html"><img src="../assets/images/Worlds_2026_Simulator-removebg-preview.png" alt="T1 Shop"></a><nav class="navigation"><a class="navigation__link" href="./Home.html">Trang chủ</a><a class="navigation__link" href="./Shop.html">Cửa hàng</a><a class="navigation__link" href="./Cart.html">Giỏ hàng</a></nav></div></div></header>
-<main class="checkout-page"><section><nav class="shop-breadcrumb"><a href="./Home.html">Trang chủ</a><span>/</span><a href="./Cart.html">Giỏ hàng</a><span>/</span><span>Thanh toán</span></nav><h1>Thông tin giao hàng</h1><div id="checkoutMessage" role="status" aria-live="polite"></div><form class="checkout-form" id="checkoutForm"><label>Họ và tên *<input name="full_name" id="fullName" required minlength="2" maxlength="150" autocomplete="name"></label><label>Địa chỉ nhận hàng *<input name="shipping_address" id="shippingAddress" required minlength="5" maxlength="255" autocomplete="street-address"></label><label>Số điện thoại<input name="phone" id="phone" readonly></label><label>Email<input type="email" name="email" id="email" readonly></label><label>Ghi chú<input name="note" id="note" maxlength="500"></label><div class="cod-label"><input type="radio" checked disabled><span>Thanh toán tiền mặt khi nhận hàng (COD)</span></div></form></section><aside class="order-summary"><h2>Đơn hàng</h2><div id="checkoutItems"><p>Đang tải giỏ hàng…</p></div><button class="place-order" id="placeOrder" type="submit" form="checkoutForm">Đặt hàng COD</button></aside></main>
-<script src="../js/pages/checkout.page.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - T1 Shop</title>
+  <link rel="stylesheet" href="../css/style1.css">
+  <style>
+    .checkout-page { max-width: 1170px; margin: 40px auto 80px; padding: 0 24px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; }
+    .checkout-form { display: grid; gap: 14px; }
+    .checkout-form label { display: grid; gap: 7px; font-weight: 500; }
+    .checkout-form input { height: 42px; border: 1px solid #ddd; background: #f5f5f5; padding: 0 12px; }
+    .order-summary { border: 1px solid #eee; padding: 24px; height: fit-content; }
+    .summary-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #eee; }
+    .place-order { width: 100%; height: 44px; border: 0; border-radius: 4px; background:#db4444; color:#fff; cursor:pointer; margin-top:20px; }
+    .place-order:disabled { opacity: 0.6; cursor: not-allowed; }
+    @media (max-width: 760px) {.checkout-page { grid-template-columns:1fr; }}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="main-header"><div class="main-header__inner">
+      <a class="brand" href="./E-CommerceHomePage.html"><img src="../assets/images/Worlds_2026_Simulator-removebg-preview.png" alt="T1 Shop"></a>
+      <nav class="navigation">
+        <a class="navigation__link" href="./E-CommerceHomePage.html">Home</a>
+        <a class="navigation__link" href="./Shop.html">Shop</a>
+        <a class="navigation__link" href="./contact.html">Contact</a>
+        <a class="navigation__link" href="./About.html">About</a>
+      </nav>
+    </div></div>
+  </header>
+  <main class="checkout-page">
+    <section>
+      <nav class="shop-breadcrumb"><a href="./E-CommerceHomePage.html">Home</a><span>/</span><a href="./Cart.html">Cart</a><span>/</span><span>Checkout</span></nav>
+      <h1>Billing Details</h1>
+      <form class="checkout-form" id="checkoutForm">
+        <label>First Name *<input name="firstName" required></label>
+        <label>Company Name<input name="company"></label>
+        <label>Street Address *<input name="street" required></label>
+        <label>Apartment, floor, etc. (optional)<input name="apartment"></label>
+        <label>Town/City *<input name="city" required></label>
+        <label>Phone Number *<input name="phone" required></label>
+        <label>Email Address *<input type="email" name="email" required></label>
+        <label><input type="checkbox" name="save" style="height:auto"> Save this information for next time</label>
+      </form>
+    </section>
+    <aside class="order-summary">
+      <h2>Order Summary</h2>
+      <div id="checkoutItems"><p style="padding: 16px 0;">Loading order summary...</p></div>
+      <button class="place-order" id="placeOrder" type="button">Place Order</button>
+    </aside>
+  </main>
 
+  <script src="../js/navigation.js"></script>
+  <script>
+    (function () {
+      "use strict";
 
+      const checkoutItems = document.getElementById("checkoutItems");
+      const placeOrderBtn = document.getElementById("placeOrder");
+      const form = document.getElementById("checkoutForm");
+      let cartItems = [];
 
+      function getLocalCart() {
+        try { return JSON.parse(localStorage.getItem("t1shop-cart") || "[]"); } catch (_) { return []; }
+      }
 
+      function normalizeItems(rawList) {
+        return rawList.map((item) => {
+          const variant = item.variant || {};
+          const product = item.product || variant.product || {};
+          const baseName = item.product_name || item.name || product.name || "Product";
+          const variantName = item.variant_name || variant.name || variant.sku || "";
+          return {
+            id: item.id,
+            variant_id: item.variant_id ?? variant.id ?? null,
+            name: variantName ? `${baseName} (${variantName})` : baseName,
+            price: Number(item.unit_price ?? item.price ?? variant.price ?? product.base_price ?? 0),
+            quantity: Math.max(1, Number(item.quantity || 1))
+          };
+        });
+      }
 
+      async function prefillUserInfo() {
+        if (!window.T1Navigation || typeof window.T1Navigation.apiFetch !== "function") return;
+        try {
+          const res = await window.T1Navigation.apiFetch("/auth/me", { method: "GET" });
+          if (!res || !res.ok) return;
+          const user = await res.json();
+          if (user.full_name && form.elements.firstName && !form.elements.firstName.value) {
+            form.elements.firstName.value = user.full_name;
+          }
+          if (user.email && form.elements.email && !form.elements.email.value) {
+            form.elements.email.value = user.email;
+          }
+          if (user.phone && form.elements.phone && !form.elements.phone.value) {
+            form.elements.phone.value = user.phone;
+          }
+        } catch (_) {}
+      }
 
+      async function loadCartItems() {
+        if (window.T1Navigation && typeof window.T1Navigation.apiFetch === "function") {
+          try {
+            const res = await window.T1Navigation.apiFetch("/cart", { method: "GET" });
+            if (res && res.ok) {
+              const data = await res.json();
+              const list = Array.isArray(data) ? data : (data.items || data.cart_items || []);
+              return normalizeItems(list);
+            }
+          } catch (_) {}
+        }
+        return normalizeItems(getLocalCart());
+      }
 
+      async function renderCheckout() {
+        cartItems = await loadCartItems();
+        const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+        checkoutItems.innerHTML =
+          (cartItems.map(item => `
+            <div class="summary-row">
+              <span>${item.name} × ${item.quantity}</span>
+              <strong>$${(item.price * item.quantity).toFixed(2)}</strong>
+            </div>
+          `).join("") || '<div class="summary-row"><span>Cart is empty</span></div>') +
+          `<div class="summary-row"><span>Shipping</span><strong>Free</strong></div>` +
+          `<div class="summary-row"><strong>Total</strong><strong>$${subtotal.toFixed(2)}</strong></div>` +
+          `<label style="display:flex;gap:8px;margin-top:16px"><input type="radio" name="payment" value="COD" checked> COD</label>` +
+          `<label style="display:flex;gap:8px;margin-top:8px"><input type="radio" name="payment" value="BANK"> Bank</label>`;
+      }
+
+      placeOrderBtn.addEventListener("click", async () => {
+        if (!form.reportValidity()) return;
+        if (!cartItems.length) {
+          alert("Your cart is empty.");
+          window.location.href = "./Cart.html";
+          return;
+        }
+
+        const recipientName = form.elements.firstName.value.trim();
+        const company = form.elements.company.value.trim();
+        const street = form.elements.street.value.trim();
+        const apartment = form.elements.apartment.value.trim();
+        const city = form.elements.city.value.trim();
+        const phone = form.elements.phone.value.trim();
+        const email = form.elements.email.value.trim();
+        const paymentRadio = document.querySelector('input[name="payment"]:checked');
+        const paymentMethod = paymentRadio ? paymentRadio.value : "COD";
+
+        const fullAddress = [street, apartment, city].filter(Boolean).join(", ");
+        const noteText = [company ? `Company: ${company}` : "", email ? `Email: ${email}` : ""].filter(Boolean).join(" | ");
+
+        const payload = {
+          recipient_name: recipientName,
+          recipient_phone: phone,
+          shipping_address: fullAddress,
+          payment_method: paymentMethod,
+          note: noteText || null
+        };
+
+        placeOrderBtn.disabled = true;
+        const origLabel = placeOrderBtn.textContent;
+        placeOrderBtn.textContent = "Placing Order...";
+
+        try {
+          if (!window.T1Navigation || typeof window.T1Navigation.apiFetch !== "function") {
+            throw new Error("Navigation API helper not loaded.");
+          }
+
+          const res = await window.T1Navigation.apiFetch("/orders", {
+            method: "POST",
+            body: JSON.stringify(payload)
+          });
+
+          if (res.status === 401) {
+            alert("Vui lòng đăng nhập trước khi đặt hàng!");
+            window.location.href = "./Login.html";
+            return;
+          }
+
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const msg = typeof data.detail === "string"
+              ? data.detail
+              : (Array.isArray(data.detail) ? data.detail.map(e => e.msg).join(", ") : "Đặt hàng thất bại");
+            throw new Error(msg);
+          }
+
+          localStorage.removeItem("t1shop-cart");
+          alert("Order placed successfully!");
+          window.location.href = "./myAccount.html#my-order";
+        } catch (err) {
+          alert("Lỗi đặt hàng: " + err.message);
+        } finally {
+          placeOrderBtn.disabled = false;
+          placeOrderBtn.textContent = origLabel;
+        }
+      });
+
+      prefillUserInfo();
+      renderCheckout();
+    })();
+  </script>
+</body>
+</html>
