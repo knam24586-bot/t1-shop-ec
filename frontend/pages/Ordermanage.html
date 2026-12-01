@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>Quản Lý Đơn Hàng - T1 Shop Merchant Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/frontend/css/Management.css">
+  <link rel="stylesheet" href="../css/Management.css">
+  <link rel="stylesheet" href="/frontend/css/merchant-suite.css">
+  <link rel="stylesheet" href="../css/merchant-suite.css">
+</head>
+<body class="merchant-body">
+  <script src="../js/app-bootstrap.js"></script>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="merchant-shell">
+    <aside class="merchant-sidebar" id="merchantSidebar" aria-label="Thanh điều hướng người bán"></aside>
+
+    <div class="merchant-workspace">
+      <header class="admin-header">
+        <button class="mobile-menu-btn" id="mobileSidebarToggle" type="button" aria-label="Mở menu quản lý">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <form class="header-search" role="search" action="#" method="get">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+          <input type="search" name="q" placeholder="Tìm đơn hàng, SKU, khách hàng..." aria-label="Tìm đơn hàng, SKU, khách hàng">
+        </form>
+
+        <div class="header-status" aria-label="Cửa hàng đang mở bán">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Cửa hàng đang mở bán</span>
+        </div>
+
+        <div class="header-actions-wrap">
+          <button class="header-notification" type="button" aria-label="4 thông báo chưa đọc">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+              <path d="M10 21h4"></path>
+            </svg>
+            <span class="notification-count">4</span>
+          </button>
+
+          <div class="header-popover" id="headerNotifPopover" role="dialog" aria-label="Thông báo vận hành">
+            <div class="header-popover__head">
+              <span>Thông báo đơn hàng</span>
+              <span class="ms-pill ms-pill--red">Cập nhật</span>
+            </div>
+            <a class="header-popover__item" href="./Ordermanage.html?status=PENDING">
+              <strong>Đơn chờ xác nhận</strong>
+              <span>Kiểm tra và điều phối giao hàng đúng SLA.</span>
+            </a>
+            <a class="header-popover__item" href="./ProductManagement.html?stock=low">
+              <strong>Tồn kho sản phẩm</strong>
+              <span>Xem danh sách SKU cần nhập thêm.</span>
+            </a>
+          </div>
+
+          <button class="header-profile" type="button" aria-label="Tài khoản TechZone Flagship Store">
+            <img class="profile-avatar" src="/frontend/assets/images/d5d807c724d7168532f5e7eca71c01f35bce172a.jpg" alt="Ảnh đại diện TechZone" onerror="this.hidden=true">
+            <span class="profile-info">
+              <strong>TechZone Flagship Store</strong>
+              <small>techzone@shopnest.vn</small>
+            </span>
+            <svg class="profile-chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m7 10 5 5 5-5"></path>
+            </svg>
+          </button>
+
+          <div class="header-popover" id="headerProfilePopover" role="menu">
+            <div class="header-popover__head"><span>Tài khoản quản trị</span></div>
+            <a class="header-popover__item" href="./Account.html"><strong>Hồ sơ tài khoản</strong><span>Xem thông tin cá nhân</span></a>
+            <a class="header-popover__item" href="./Home.html"><strong>Trang mua sắm</strong><span>Về giao diện cửa hàng</span></a>
+            <a class="header-popover__item" href="#logout" data-action="logout"><strong>Đăng xuất</strong><span>Thoát phiên đăng nhập hiện tại</span></a>
+          </div>
+        </div>
+      </header>
+
+      <main class="merchant-main">
+        <div class="data-source-bar" id="dataSourceBar">
+          <div class="data-source-bar__left">
+            <span class="data-source-dot" aria-hidden="true"></span>
+            <span class="data-source-msg">Đang tải danh sách đơn hàng từ Backend API...</span>
+          </div>
+          <div class="data-source-bar__actions">
+            <a class="data-source-link" href="./Login.html">Đăng nhập Seller →</a>
+          </div>
+        </div>
+
+        <section class="page-hero">
+          <div>
+            <p class="page-hero__eyebrow">
+              <span>BÁN LẺ ĐA KÊNH • TECHZONE HUB</span>
+              <span style="color:#6b7280;font-weight:500;text-transform:none;">• Đồng bộ tự động thời gian thực</span>
+            </p>
+            <h1 class="page-hero__title">Quản Lý Đơn Hàng</h1>
+            <p class="page-hero__subtitle">Theo dõi luồng xử lý, đối soát vận tải và điều phối giao hàng đa sàn thời gian thực.</p>
+          </div>
+          <div class="page-hero__controls">
+            <button class="ms-btn" id="btnExportOrdersCsv" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Xuất CSV
+            </button>
+            <button class="ms-btn" id="btnPrintLabels" type="button">In hàng loạt phiếu gửi</button>
+            <button class="ms-btn ms-btn--primary" id="btnPosNotice" type="button">+ Tạo đơn tại quầy</button>
+          </div>
+        </section>
+
+        <!-- 4 KPI Cards -->
+        <section class="kpi-grid" aria-label="Thống kê đơn hàng">
+          <article class="kpi-card">
+            <div class="kpi-card__top">
+              <span class="kpi-card__label">Doanh số hôm nay</span>
+              <span class="kpi-card__icon kpi-card__icon--red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </span>
+            </div>
+            <div class="kpi-card__value-row">
+              <strong class="kpi-card__value" id="kpiOrdRevenue">48.250.000 ₫</strong>
+            </div>
+            <div class="kpi-card__meta">
+              <span style="color:#15803d;font-weight:600;">↗ +14.8% so với hôm qua</span>
+            </div>
+          </article>
+
+          <article class="kpi-card kpi-card--alert">
+            <div class="kpi-card__top">
+              <span class="kpi-card__label">Cần xử lý gấp (&lt;2h)</span>
+              <span class="kpi-card__icon kpi-card__icon--red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+            </div>
+            <div class="kpi-card__value-row">
+              <strong class="kpi-card__value" id="kpiOrdUrgent">12 đơn</strong>
+            </div>
+            <div class="kpi-card__meta">
+              <span style="color:#b91c1c;" id="kpiOrdUrgentSub">• 4 đơn hỏa tốc chờ duyệt</span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-card__top">
+              <span class="kpi-card__label">Tỷ lệ hoàn thành đơn</span>
+              <span class="kpi-card__icon kpi-card__icon--green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </div>
+            <div class="kpi-card__value-row">
+              <strong class="kpi-card__value" id="kpiOrdCompletion">96.4%</strong>
+            </div>
+            <div class="kpi-card__meta">
+              <span style="color:#15803d;font-weight:600;">✓ Chỉ số vận hành tốt</span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-card__top">
+              <span class="kpi-card__label">COD chờ đối soát</span>
+              <span class="kpi-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+              </span>
+            </div>
+            <div class="kpi-card__value-row">
+              <strong class="kpi-card__value" id="kpiOrdCod">19.420.000 ₫</strong>
+            </div>
+            <div class="kpi-card__meta">
+              <span>Kỳ đối soát 15h30 chiều nay</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Filter Tabs & Table Card -->
+        <section class="ms-card">
+          <div class="ms-tabs" id="orderStatusTabs" role="tablist" aria-label="Trạng thái đơn hàng">
+            <button class="ms-tab is-active" type="button" data-status="ALL">Tất cả <span class="ms-tab__count" id="tabCountAll">0</span></button>
+            <button class="ms-tab" type="button" data-status="PENDING">Chờ xác nhận <span class="ms-tab__count" id="tabCountPending">0</span></button>
+            <button class="ms-tab" type="button" data-status="CONFIRMED">Chờ lấy hàng <span class="ms-tab__count" id="tabCountConfirmed">0</span></button>
+            <button class="ms-tab" type="button" data-status="SHIPPED">Đang vận chuyển <span class="ms-tab__count" id="tabCountShipped">0</span></button>
+            <button class="ms-tab" type="button" data-status="DELIVERED">Đã giao thành công <span class="ms-tab__count" id="tabCountDelivered">0</span></button>
+            <button class="ms-tab" type="button" data-status="CANCELLED">Đã hủy <span class="ms-tab__count" id="tabCountCancelled">0</span></button>
+          </div>
+
+          <div class="ms-filter-bar">
+            <div class="ms-input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+              <input class="ms-input" id="orderSearchInput" type="search" placeholder="Tìm theo Mã đơn #ORD, Tên khách hàng, SĐT...">
+            </div>
+
+            <select class="ms-select" id="orderChannelSelect" aria-label="Lọc kênh bán hàng">
+              <option value="ALL">Kênh bán hàng: Tất cả</option>
+              <option value="Website Store">Website Store</option>
+              <option value="TikTok Shop">TikTok Shop</option>
+              <option value="Shopee Mall">Shopee Mall</option>
+              <option value="Bán tại quầy Store">Bán tại quầy Store</option>
+            </select>
+
+            <select class="ms-select" id="orderCarrierSelect" aria-label="Lọc đơn vị vận chuyển">
+              <option value="ALL">Đơn vị VC: Tất cả</option>
+              <option value="GrabExpress">GrabExpress</option>
+              <option value="Giao Hàng Nhanh (GHN)">Giao Hàng Nhanh (GHN)</option>
+              <option value="Viettel Post">Viettel Post</option>
+              <option value="Khách tự nhận">Khách tự nhận</option>
+            </select>
+
+            <select class="ms-select" id="orderPaymentSelect" aria-label="Hình thức thanh toán">
+              <option value="ALL">Hình thức thanh toán</option>
+              <option value="PAID">Đã thanh toán / tất toán</option>
+              <option value="COD">Chờ thu COD</option>
+              <option value="REFUNDED">Đã hoàn tiền</option>
+            </select>
+
+            <button class="ms-btn" id="btnResetOrderFilters" type="button">Đặt lại</button>
+          </div>
+
+          <div class="table-scroll">
+            <table class="ms-table">
+              <thead>
+                <tr>
+                  <th style="width:36px;"><input type="checkbox" id="selectAllOrders" aria-label="Chọn tất cả đơn hàng"></th>
+                  <th>Mã đơn &amp; Ngày tạo</th>
+                  <th>Khách hàng</th>
+                  <th>Chi tiết sản phẩm</th>
+                  <th>Tổng tiền</th>
+                  <th>Thanh toán</th>
+                  <th>Vận chuyển</th>
+                  <th>Trạng thái đơn</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="ms-pagination">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span id="ordersPaginationInfo">Hiển thị 1 - 5 đơn hàng</span>
+              <label>Số dòng:
+                <select class="ms-select" id="orderPageSize" style="height:30px;padding:0 8px;">
+                  <option value="5">5</option>
+                  <option value="10" selected>10</option>
+                  <option value="20">20</option>
+                </select>
+              </label>
+            </div>
+            <div class="ms-page-btns" id="ordersPageButtons"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Chi Tiết Đơn Hàng (Read-Only) -->
+  <div class="ms-modal" id="orderDetailModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="ms-modal__dialog">
+      <div class="ms-modal__head">
+        <h2 class="ms-modal__title" id="orderModalTitle">Chi tiết đơn hàng</h2>
+        <button class="ms-modal__close" type="button" data-close-modal aria-label="Đóng">&times;</button>
+      </div>
+      <div id="orderModalBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <section class="footer-column footer-newsletter" aria-labelledby="newsletter-title">
+        <h2 id="newsletter-title">T1shop</h2>
+        <p class="column-subtitle">Subscribe</p>
+        <p class="newsletter-copy">Get 10% off your first order</p>
+        <form class="subscribe-form" action="#subscribe" method="post" onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã đăng ký!');">
+          <label class="visually-hidden" for="subscriber-email">Enter your email</label>
+          <input id="subscriber-email" type="email" name="email" placeholder="Enter your email" required>
+          <button type="submit" aria-label="Gửi đăng ký">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m22 2-7 20-4-9-9-4Z"/>
+              <path d="M22 2 11 13"/>
+            </svg>
+          </button>
+        </form>
+      </section>
+
+      <nav class="footer-column" aria-label="Support">
+        <h2>Support</h2>
+        <ul>
+          <li><a href="#">PTIT</a></li>
+          <li><a href="mailto:t1shop@gmail.com">t1shop@gmail.com</a></li>
+          <li><a href="tel:+84015888889999">+84015-88888-9999</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-column" aria-label="Account">
+        <h2>Account</h2>
+        <ul>
+          <li><a href="./Account.html">My Account</a></li>
+          <li><a href="./Login.html">Login / Register</a></li>
+          <li><a href="./Cart.html">Cart</a></li>
+          <li><a href="./WishList.html">Wishlist</a></li>
+          <li><a href="./Shop.html">Shop</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-column" aria-label="Quick links">
+        <h2>Quick Link</h2>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms Of Use</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© Copyright Rimel 2022. All right reserved</p>
+    </div>
+  </footer>
+
+  <script src="../js/services/merchant-data.service.js"></script>
+  <script src="../js/pages/merchant-orders.page.js"></script>
+  <script src="../js/navigation.js"></script>
+</body>
+</html>

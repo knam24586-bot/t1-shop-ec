@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     DB_HOST: str = "127.0.0.1"
     DB_PORT: int = 3306
     DB_USER: str = "root"
-    DB_PASSWORD: str = ""
+    DB_PASSWORD: str = "1234567890"
     DB_NAME: str = "t1shop_ec_db"
 
     JWT_SECRET_KEY: str = ""
