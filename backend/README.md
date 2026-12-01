@@ -130,8 +130,9 @@ python -m app.db.bootstrap
 
 Database chuẩn là `t1shop_ec_db`; MySQL mặc định chạy tại `127.0.0.1:3306`. File
 `sql/init.sql` chỉ tạo database rỗng. Bootstrap chạy toàn bộ Alembic migrations
-rồi seed danh mục, sản phẩm/biến thể mẫu và tài khoản demo nếu chưa có. Seed có
-thể chạy lại mà không ghi đè dữ liệu đã tồn tại. Tài khoản demo lấy email và mật
+rồi seed danh mục, 100 sản phẩm mẫu có ảnh/biến thể và tài khoản demo nếu chưa có.
+Seed có thể chạy lại mà không tạo trùng hoặc ghi đè dữ liệu đã tồn tại. Ảnh mẫu
+dùng các tệp trong `frontend/assets/images/products`. Tài khoản demo lấy email và mật
 khẩu từ `SEED_DEMO_USER_*` trong `.env`; database chỉ lưu mật khẩu đã băm.
 
 Nếu dùng tài khoản MySQL riêng thay cho `root`, hãy cấp quyền trên database
