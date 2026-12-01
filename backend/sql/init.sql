@@ -1,10 +1,4 @@
--- T1 Shop EC: tạo database rỗng trên MySQL cài trực tiếp trên máy.
--- Không tạo bảng trong file này: schema chuẩn được quản lý duy nhất bởi
--- SQLAlchemy models và Alembic migrations.
---
--- Chạy script này một lần trong MySQL Workbench. Sau đó chạy trong thư mục backend:
---   python -m app.db.bootstrap
--- Lệnh trên áp dụng toàn bộ migration và seed dữ liệu demo an toàn.
+
 
 CREATE DATABASE IF NOT EXISTS t1shop_ec_db
     CHARACTER SET utf8mb4
@@ -121,7 +115,6 @@ CREATE TABLE product_variants (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP,
     UNIQUE KEY uk_product_variants_sku (sku),
-    -- Phuc vu rang buoc anh bien the phai thuoc dung san pham.
     UNIQUE KEY uk_variants_product_id_id (product_id, id),
     KEY ix_variants_product_status (product_id, status),
     CONSTRAINT ck_variants_price CHECK (price >= 0),

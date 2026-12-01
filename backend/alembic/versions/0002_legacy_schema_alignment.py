@@ -51,9 +51,7 @@ def _record_added_column(bind, table_name: str, column_name: str) -> None:
 def _add_column(bind, table_name: str, column_name: str, definition: str) -> None:
     if column_name in _columns(bind, table_name):
         return
-    # Record first: MySQL implicitly commits the marker when ALTER TABLE runs.
-    # If a later data check stops the migration, downgrade still knows which
-    # columns were introduced by this revision.
+  
     _record_added_column(bind, table_name, column_name)
     bind.execute(
         text(

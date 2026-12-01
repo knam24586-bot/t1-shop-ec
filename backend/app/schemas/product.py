@@ -1,8 +1,9 @@
 """Các schema request/response cho API sản phẩm."""
 from datetime import datetime
 from decimal import Decimal
+from urllib.parse import urlsplit
 
-from pydantic import AnyHttpUrl, BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 PRODUCT_STATUSES = {"Published", "Draft", "Archived"}
@@ -54,7 +55,7 @@ class ProductBase(BaseModel):
         decimal_places=1,
     )
     stock: int = Field(default=0, ge=0)
-    image_url: AnyHttpUrl | None = None
+    image_url: str | None = None
     status: str = "Published"
     store_id: int | None = Field(default=None, gt=0)
 
@@ -64,6 +65,11 @@ class ProductBase(BaseModel):
         if value not in PRODUCT_STATUSES:
             raise ValueError(f"status must be one of {sorted(PRODUCT_STATUSES)}")
         return value
+
+    @field_validator("image_url")
+    @classmethod
+    def validate_image_url(cls, value: str | None) -> str | None:
+        return _normalize_image_url(value)
 
     @field_validator("slug", "name")
     @classmethod
@@ -88,7 +94,7 @@ class ProductUpdate(BaseModel):
         default=None, ge=0, le=5, max_digits=2, decimal_places=1
     )
     stock: int | None = Field(default=None, ge=0)
-    image_url: AnyHttpUrl | None = None
+    image_url: str | None = None
     status: str | None = None
     store_id: int | None = Field(default=None, gt=0)
     variants: list[ProductVariantCreate] | None = None
@@ -99,6 +105,11 @@ class ProductUpdate(BaseModel):
         if value is not None and value not in PRODUCT_STATUSES:
             raise ValueError(f"status must be one of {sorted(PRODUCT_STATUSES)}")
         return value
+
+    @field_validator("image_url")
+    @classmethod
+    def validate_image_url(cls, value: str | None) -> str | None:
+        return _normalize_image_url(value)
 
     @field_validator("slug", "name")
     @classmethod
@@ -126,3 +137,19 @@ class ProductSearchResponse(BaseModel):
     page_size: int
     total: int
     total_pages: int
+
+
+def _normalize_image_url(value: str | None) -> str | None:
+    if value is None:
+        return None
+    normalized = value.strip()
+    if not normalized:
+        return None
+    parsed = urlsplit(normalized)
+    if parsed.scheme:
+        if parsed.scheme.lower() not in {"http", "https"} or not parsed.netloc:
+            raise ValueError("image_url must use http/https or a relative path")
+        return normalized
+    if parsed.netloc or normalized.startswith("//") or "\\" in normalized:
+        raise ValueError("image_url must be an HTTP URL or a web path")
+    return normalized

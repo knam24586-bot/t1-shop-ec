@@ -10,27 +10,183 @@
 
 (() => {
   // SVG Data URI fallback khi ảnh không tải được
-  const FALLBACK_IMAGE = "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2280%22%20height%3D%2280%22%20viewBox%3D%220%200%2080%2080%22%20fill%3D%22none%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20fill%3D%22%23F5F5F5%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2240%22%20r%3D%2218%22%20fill%3D%22%23E0E0E0%22%2F%3E%3Ctext%20x%3D%2240%22%20y%3D%2244%22%20text-anchor%3D%22middle%22%20fill%3D%22%23888%22%20font-size%3D%2210%22%3ET1%3C%2Ftext%3E%3C%2Fsvg%3E";
+  const FALLBACK_IMAGE =
+    "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2280%22%20height%3D%2280%22%20viewBox%3D%220%200%2080%2080%22%20fill%3D%22none%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20fill%3D%22%23F5F5F5%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2240%22%20r%3D%2218%22%20fill%3D%22%23E0E0E0%22%2F%3E%3Ctext%20x%3D%2240%22%20y%3D%2244%22%20text-anchor%3D%22middle%22%20fill%3D%22%23888%22%20font-size%3D%2210%22%3ET1%3C%2Ftext%3E%3C%2Fsvg%3E";
 
   // Danh mục sản phẩm chuẩn hóa
   const CATEGORIES = [
-    { key: "gaming", en: "Gaming", vi: "Gaming & Phụ Kiện", keywords: ["gaming", "game", "tay cam", "gamepad", "ban phim", "keyboard", "chuot", "mouse"] },
-    { key: "computers", en: "Computers", vi: "Máy Tính & Laptop", keywords: ["computer", "computers", "laptop", "pc", "man hinh", "monitor", "asus", "fhd"] },
-    { key: "electronics", en: "Electronics", vi: "Đồ Điện Tử", keywords: ["electronics", "dien tu", "camera", "may anh", "eos", "loa", "speaker", "jbl", "cooler", "tan nhiet", "cpu"] },
-    { key: "fashion", en: "Fashion", vi: "Thời Trang", keywords: ["fashion", "thoi trang", "tui", "bag", "duffle", "gucci", "jacket", "ao khoac", "coat", "satin"] },
-    { key: "home-lifestyle", en: "Home & Lifestyle", vi: "Nhà Cửa & Đời Sống", keywords: ["home", "lifestyle", "nha cua", "chair", "ghe", "bookshelf", "ke sach", "gia sach"] },
-    { key: "sports", en: "Sports", vi: "Thể Thao", keywords: ["sports", "sport", "the thao", "cleats", "giay da bong", "soccer", "zoom"] },
-    { key: "health-beauty", en: "Health & Beauty", vi: "Sức Khỏe & Làm Đẹp", keywords: ["health", "beauty", "lam dep", "curology", "my pham", "skincare"] },
-    { key: "baby-toys", en: "Baby & Toys", vi: "Đồ Chơi & Mẹ Bé", keywords: ["baby", "toys", "do choi", "toy", "electric car", "o to dien", "mercedes"] },
-    { key: "groceries", en: "Groceries", vi: "Bách Hóa & Thú Cưng", keywords: ["groceries", "dog food", "thuc an cho", "pet", "thu cung"] }
+    {
+      key: "gaming",
+      en: "Gaming",
+      vi: "Gaming & Phụ Kiện",
+      keywords: [
+        "gaming",
+        "game",
+        "tay cam",
+        "gamepad",
+        "ban phim",
+        "keyboard",
+        "chuot",
+        "mouse",
+      ],
+    },
+    {
+      key: "computers",
+      en: "Computers",
+      vi: "Máy Tính & Laptop",
+      keywords: [
+        "computer",
+        "computers",
+        "laptop",
+        "pc",
+        "man hinh",
+        "monitor",
+        "asus",
+        "fhd",
+      ],
+    },
+    {
+      key: "electronics",
+      en: "Electronics",
+      vi: "Đồ Điện Tử",
+      keywords: [
+        "electronics",
+        "dien tu",
+        "camera",
+        "may anh",
+        "eos",
+        "loa",
+        "speaker",
+        "jbl",
+        "cooler",
+        "tan nhiet",
+        "cpu",
+      ],
+    },
+    {
+      key: "fashion",
+      en: "Fashion",
+      vi: "Thời Trang",
+      keywords: [
+        "fashion",
+        "thoi trang",
+        "tui",
+        "bag",
+        "duffle",
+        "gucci",
+        "jacket",
+        "ao khoac",
+        "coat",
+        "satin",
+      ],
+    },
+    {
+      key: "home-lifestyle",
+      en: "Home & Lifestyle",
+      vi: "Nhà Cửa & Đời Sống",
+      keywords: [
+        "home",
+        "lifestyle",
+        "nha cua",
+        "chair",
+        "ghe",
+        "bookshelf",
+        "ke sach",
+        "gia sach",
+      ],
+    },
+    {
+      key: "sports",
+      en: "Sports",
+      vi: "Thể Thao",
+      keywords: [
+        "sports",
+        "sport",
+        "the thao",
+        "cleats",
+        "giay da bong",
+        "soccer",
+        "zoom",
+      ],
+    },
+    {
+      key: "health-beauty",
+      en: "Health & Beauty",
+      vi: "Sức Khỏe & Làm Đẹp",
+      keywords: [
+        "health",
+        "beauty",
+        "lam dep",
+        "curology",
+        "my pham",
+        "skincare",
+      ],
+    },
+    {
+      key: "baby-toys",
+      en: "Baby & Toys",
+      vi: "Đồ Chơi & Mẹ Bé",
+      keywords: [
+        "baby",
+        "toys",
+        "do choi",
+        "toy",
+        "electric car",
+        "o to dien",
+        "mercedes",
+      ],
+    },
+    {
+      key: "groceries",
+      en: "Groceries",
+      vi: "Bách Hóa & Thú Cưng",
+      keywords: ["groceries", "dog food", "thuc an cho", "pet", "thu cung"],
+    },
   ];
 
-  // Khoảng giá gợi ý
+
   const PRICE_PRESETS = [
-    { labelEn: "Under ₫1,000,000", labelVi: "Dưới 1.000.000₫", min: 0, max: 1000000, keywords: ["duoi 1000000", "duoi 1 trieu", "under 1000000", "<1000000", "gia re", "re"] },
-    { labelEn: "₫1,000,000 – ₫5,000,000", labelVi: "Từ 1.000.000₫ đến 5.000.000₫", min: 1000000, max: 5000000, keywords: ["1000000-5000000", "1-5 trieu", "tam trung"] },
-    { labelEn: "₫5,000,000 – ₫10,000,000", labelVi: "Từ 5.000.000₫ đến 10.000.000₫", min: 5000000, max: 10000000, keywords: ["5000000-10000000", "5-10 trieu"] },
-    { labelEn: "Over ₫10,000,000", labelVi: "Trên 10.000.000₫", min: 10000000, max: null, keywords: ["tren 10000000", "tren 10 trieu", "over 10000000", ">10000000", "cao cap"] }
+    {
+      labelEn: "Under ₫1,000,000",
+      labelVi: "Dưới 1.000.000₫",
+      min: 0,
+      max: 1000000,
+      keywords: [
+        "duoi 1000000",
+        "duoi 1 trieu",
+        "under 1000000",
+        "<1000000",
+        "gia re",
+        "re",
+      ],
+    },
+    {
+      labelEn: "₫1,000,000 – ₫5,000,000",
+      labelVi: "Từ 1.000.000₫ đến 5.000.000₫",
+      min: 1000000,
+      max: 5000000,
+      keywords: ["1000000-5000000", "1-5 trieu", "tam trung"],
+    },
+    {
+      labelEn: "₫5,000,000 – ₫10,000,000",
+      labelVi: "Từ 5.000.000₫ đến 10.000.000₫",
+      min: 5000000,
+      max: 10000000,
+      keywords: ["5000000-10000000", "5-10 trieu"],
+    },
+    {
+      labelEn: "Over ₫10,000,000",
+      labelVi: "Trên 10.000.000₫",
+      min: 10000000,
+      max: null,
+      keywords: [
+        "tren 10000000",
+        "tren 10 trieu",
+        "over 10000000",
+        ">10000000",
+        "cao cap",
+      ],
+    },
   ];
 
   let CATALOG_PRODUCTS = [];
@@ -83,8 +239,14 @@
     if (!cleanQ) return escapedText;
 
     try {
-      const regex = new RegExp(`(${cleanQ.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
-      return escapedText.replace(regex, "<mark class='search-highlight'>$1</mark>");
+      const regex = new RegExp(
+        `(${cleanQ.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`,
+        "gi",
+      );
+      return escapedText.replace(
+        regex,
+        "<mark class='search-highlight'>$1</mark>",
+      );
     } catch {
       return escapedText;
     }
@@ -92,10 +254,14 @@
 
   // Khởi tạo thanh tìm kiếm trên trang hiện tại
   function initHeaderSearchBar() {
-    const searchForm = document.querySelector('.search[role="search"]') || document.querySelector("form.search");
+    const searchForm =
+      document.querySelector('.search[role="search"]') ||
+      document.querySelector("form.search");
     if (!searchForm) return;
 
-    const searchInput = searchForm.querySelector('input[type="search"]') || searchForm.querySelector('input[name="q"]');
+    const searchInput =
+      searchForm.querySelector('input[type="search"]') ||
+      searchForm.querySelector('input[name="q"]');
     if (!searchInput) return;
 
     // 1. Cấu hình form đích đến trang Shop.html
@@ -109,21 +275,26 @@
     searchInput.setAttribute("name", "q");
     searchInput.setAttribute("autocomplete", "off");
     searchInput.setAttribute("spellcheck", "false");
-    window.T1ShopProductsApi.list().then((items) => {
-      CATALOG_PRODUCTS = (Array.isArray(items) ? items : []).map((item) => ({
-        id: item.id,
-        name: item.name,
-        category: String(item.category_id || "all"),
-        price: Number(item.price),
-        oldPrice: null,
-        image: item.image_url || FALLBACK_IMAGE,
-        description: item.description || ""
-      }));
-      if (searchInput.value.trim()) renderSuggestions(searchInput.value);
-    }).catch(() => { CATALOG_PRODUCTS = []; });
+    window.T1ShopProductsApi.list()
+      .then((items) => {
+        CATALOG_PRODUCTS = (Array.isArray(items) ? items : []).map((item) => ({
+          id: item.id,
+          name: item.name,
+          category: String(item.category_id || "all"),
+          price: Number(item.price),
+          oldPrice: null,
+          image: item.image_url || FALLBACK_IMAGE,
+          description: item.description || "",
+        }));
+        if (searchInput.value.trim()) renderSuggestions(searchInput.value);
+      })
+      .catch(() => {
+        CATALOG_PRODUCTS = [];
+      });
 
     // 2. Thêm hoặc chuẩn hóa nút Xóa nhanh (✕) duy nhất
-    const CLEAR_ICON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+    const CLEAR_ICON_SVG =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
     let clearBtn = searchForm.querySelector(".search-clear-btn");
     if (!clearBtn) {
       clearBtn = document.createElement("button");
@@ -133,7 +304,9 @@
       clearBtn.innerHTML = CLEAR_ICON_SVG;
       clearBtn.style.display = "none";
 
-      const submitBtn = searchForm.querySelector('button[type="submit"]') || searchForm.querySelector("button");
+      const submitBtn =
+        searchForm.querySelector('button[type="submit"]') ||
+        searchForm.querySelector("button");
       if (submitBtn) {
         searchForm.insertBefore(clearBtn, submitBtn);
       } else {
@@ -202,8 +375,17 @@
         const normKey = removeAccents(c.key);
         const normEn = removeAccents(c.en);
         const normVi = removeAccents(c.vi);
-        const inKeywords = c.keywords.some((kw) => removeAccents(kw).includes(normQ) || normQ.includes(removeAccents(kw)));
-        return normKey.includes(normQ) || normEn.includes(normQ) || normVi.includes(normQ) || inKeywords;
+        const inKeywords = c.keywords.some(
+          (kw) =>
+            removeAccents(kw).includes(normQ) ||
+            normQ.includes(removeAccents(kw)),
+        );
+        return (
+          normKey.includes(normQ) ||
+          normEn.includes(normQ) ||
+          normVi.includes(normQ) ||
+          inKeywords
+        );
       });
 
       // B. Kiểm tra khoảng giá khớp từ khóa
@@ -216,15 +398,21 @@
         const normName = removeAccents(p.name);
         const normCat = removeAccents(p.category);
         const normDesc = removeAccents(p.description || "");
-        return normName.includes(normQ) || normCat.includes(normQ) || normDesc.includes(normQ);
+        return (
+          normName.includes(normQ) ||
+          normCat.includes(normQ) ||
+          normDesc.includes(normQ)
+        );
       });
 
       // Kiểm tra sản phẩm có trong Wishlist của trang WishList.html
       const wishlistCardIds = new Set();
-      document.querySelectorAll(".wishlist-card[data-product-name]").forEach((el) => {
-        const pName = el.getAttribute("data-product-name");
-        if (pName) wishlistCardIds.add(removeAccents(pName));
-      });
+      document
+        .querySelectorAll(".wishlist-card[data-product-name]")
+        .forEach((el) => {
+          const pName = el.getAttribute("data-product-name");
+          if (pName) wishlistCardIds.add(removeAccents(pName));
+        });
 
       let html = "";
 
@@ -249,9 +437,10 @@
       // Khối 2: Gợi ý Lọc theo Khoảng Giá nếu người dùng gõ từ khóa liên quan đến giá
       if (matchedPrice) {
         const priceLabel = isVi ? matchedPrice.labelVi : matchedPrice.labelEn;
-        const priceQuery = matchedPrice.max !== null
-          ? `min=${matchedPrice.min}&max=${matchedPrice.max}`
-          : `min=${matchedPrice.min}`;
+        const priceQuery =
+          matchedPrice.max !== null
+            ? `min=${matchedPrice.min}&max=${matchedPrice.max}`
+            : `min=${matchedPrice.min}`;
         html += `
           <div class="search-dropdown__section">
             <div class="search-dropdown__section-title">
@@ -281,8 +470,14 @@
           const highlightedName = highlightMatch(prod.name, q);
           const isWishlisted = wishlistCardIds.has(removeAccents(prod.name));
           const catObj = CATEGORIES.find((c) => c.key === prod.category);
-          const catLabel = catObj ? (isVi ? catObj.vi : catObj.en) : prod.category;
-          const oldPriceHtml = prod.oldPrice ? `<span class="search-item__old-price">$${prod.oldPrice}</span>` : "";
+          const catLabel = catObj
+            ? isVi
+              ? catObj.vi
+              : catObj.en
+            : prod.category;
+          const oldPriceHtml = prod.oldPrice
+            ? `<span class="search-item__old-price">$${prod.oldPrice}</span>`
+            : "";
           const wlBadge = isWishlisted
             ? `<span class="search-item__wl-badge">❤️ ${isVi ? "Trong Wishlist" : "In Wishlist"}</span>`
             : "";
@@ -371,23 +566,33 @@
 
     // Phím điều hướng Up, Down, Enter, Escape
     searchInput.addEventListener("keydown", (e) => {
-      const items = dropdown.querySelectorAll(".search-category-chip-link, .search-price-chip-link, .search-dropdown__item, .search-dropdown__footer-link");
+      const items = dropdown.querySelectorAll(
+        ".search-category-chip-link, .search-price-chip-link, .search-dropdown__item, .search-dropdown__footer-link",
+      );
       if (e.key === "ArrowDown") {
         if (dropdown.style.display === "block" && items.length > 0) {
           e.preventDefault();
           activeIndex = (activeIndex + 1) % items.length;
-          items.forEach((item, idx) => item.classList.toggle("is-focused", idx === activeIndex));
+          items.forEach((item, idx) =>
+            item.classList.toggle("is-focused", idx === activeIndex),
+          );
           items[activeIndex].scrollIntoView({ block: "nearest" });
         }
       } else if (e.key === "ArrowUp") {
         if (dropdown.style.display === "block" && items.length > 0) {
           e.preventDefault();
           activeIndex = (activeIndex - 1 + items.length) % items.length;
-          items.forEach((item, idx) => item.classList.toggle("is-focused", idx === activeIndex));
+          items.forEach((item, idx) =>
+            item.classList.toggle("is-focused", idx === activeIndex),
+          );
           items[activeIndex].scrollIntoView({ block: "nearest" });
         }
       } else if (e.key === "Enter") {
-        if (dropdown.style.display === "block" && activeIndex >= 0 && items[activeIndex]) {
+        if (
+          dropdown.style.display === "block" &&
+          activeIndex >= 0 &&
+          items[activeIndex]
+        ) {
           e.preventDefault();
           items[activeIndex].click();
         } else {
@@ -439,7 +644,10 @@
 
       let visibleCount = 0;
       cards.forEach((card) => {
-        const name = card.getAttribute("data-product-name") || card.querySelector(".wishlist-card__title")?.textContent || "";
+        const name =
+          card.getAttribute("data-product-name") ||
+          card.querySelector(".wishlist-card__title")?.textContent ||
+          "";
         const normName = removeAccents(name);
         const isMatch = !normQ || normName.includes(normQ);
         card.style.display = isMatch ? "" : "none";
@@ -458,8 +666,14 @@
           const titleEl = emptyState.querySelector(".empty-title");
           const descEl = emptyState.querySelector(".empty-desc");
           const isVi = getIsVi();
-          if (titleEl) titleEl.textContent = isVi ? `Không có sản phẩm nào khớp với "${keyword}"` : `No wishlist items match "${keyword}"`;
-          if (descEl) descEl.textContent = isVi ? "Hãy thử tìm bằng từ khóa khác hoặc xóa ô tìm kiếm để xem toàn bộ danh sách yêu thích." : "Try adjusting your search query or clear the search to view all items.";
+          if (titleEl)
+            titleEl.textContent = isVi
+              ? `Không có sản phẩm nào khớp với "${keyword}"`
+              : `No wishlist items match "${keyword}"`;
+          if (descEl)
+            descEl.textContent = isVi
+              ? "Hãy thử tìm bằng từ khóa khác hoặc xóa ô tìm kiếm để xem toàn bộ danh sách yêu thích."
+              : "Try adjusting your search query or clear the search to view all items.";
         } else if (visibleCount > 0) {
           grid.style.display = "grid";
           emptyState.classList.remove("is-visible");
@@ -475,8 +689,3 @@
     initHeaderSearchBar();
   }
 })();
-
-
-
-
-
