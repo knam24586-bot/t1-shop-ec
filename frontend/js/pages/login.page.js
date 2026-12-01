@@ -38,11 +38,15 @@
       window.T1ShopAuth.saveSession(result.access_token, result.user);
       const storedReturnUrl = sessionStorage.getItem("t1shop-return-url");
       sessionStorage.removeItem("t1shop-return-url");
-      let destination = "./Account.html";
+      let destination = "./E-CommerceHomePage.html";
       if (storedReturnUrl) {
         try {
           const candidate = new URL(storedReturnUrl, location.href);
-          if (candidate.origin === location.origin) destination = candidate.href;
+          if (candidate.origin === location.origin) {
+            destination = candidate.pathname.toLowerCase().endsWith("/home.html")
+              ? "./E-CommerceHomePage.html" + candidate.search + candidate.hash
+              : candidate.href;
+          }
         } catch (_) {}
       }
       showMessage("Đăng nhập thành công. Đang chuyển trang…", "success");

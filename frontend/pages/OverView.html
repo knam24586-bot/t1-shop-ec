@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>Tổng Quan Kinh Doanh - T1 Shop Merchant Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/frontend/css/Management.css">
+  <link rel="stylesheet" href="../css/Management.css">
+  <link rel="stylesheet" href="/frontend/css/merchant-suite.css">
+  <link rel="stylesheet" href="../css/merchant-suite.css">
+</head>
+<body class="merchant-body">
+  <script src="../js/app-bootstrap.js"></script>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="merchant-shell">
+    <!-- Sidebar điều hướng Merchant Suite -->
+    <aside class="merchant-sidebar" id="merchantSidebar" aria-label="Thanh điều hướng người bán"></aside>
+
+    <div class="merchant-workspace">
+      <!-- Admin Header đồng bộ từ Management.html -->
+      <header class="admin-header">
+        <button class="mobile-menu-btn" id="mobileSidebarToggle" type="button" aria-label="Mở menu quản lý">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <form class="header-search" role="search" action="#" method="get">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+          <input type="search" name="q" placeholder="Tìm đơn hàng, SKU, khách hàng..." aria-label="Tìm đơn hàng, SKU, khách hàng">
+        </form>
+
+        <div class="header-status" aria-label="Cửa hàng đang mở bán">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Cửa hàng đang mở bán</span>
+        </div>
+
+        <div class="header-actions-wrap">
+          <button class="header-notification" type="button" aria-label="4 thông báo chưa đọc">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+              <path d="M10 21h4"></path>
+            </svg>
+            <span class="notification-count" id="notifCountBadge">4</span>
+          </button>
+
+          <div class="header-popover" id="headerNotifPopover" role="dialog" aria-label="Thông báo vận hành">
+            <div class="header-popover__head">
+              <span>Thông báo cửa hàng</span>
+              <span class="ms-pill ms-pill--red" id="notifSummaryPill">Mới</span>
+            </div>
+            <div id="notifPopoverList">
+              <a class="header-popover__item" href="./Ordermanage.html">
+                <strong>Đơn hàng cần xử lý gấp</strong>
+                <span>Kiểm tra các đơn hàng đang chờ xác nhận trong ngày.</span>
+              </a>
+              <a class="header-popover__item" href="./ProductManagement.html?stock=low">
+                <strong>Cảnh báo tồn kho thấp</strong>
+                <span>Một số SKU có tồn kho dưới ngưỡng an toàn.</span>
+              </a>
+            </div>
+          </div>
+
+          <button class="header-profile" type="button" aria-label="Tài khoản TechZone Flagship Store">
+            <img class="profile-avatar" src="/frontend/assets/images/d5d807c724d7168532f5e7eca71c01f35bce172a.jpg" alt="Ảnh đại diện TechZone" onerror="this.hidden=true">
+            <span class="profile-info">
+              <strong>TechZone Flagship Store</strong>
+              <small>techzone@shopnest.vn</small>
+            </span>
+            <svg class="profile-chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m7 10 5 5 5-5"></path>
+            </svg>
+          </button>
+
+          <div class="header-popover" id="headerProfilePopover" role="menu">
+            <div class="header-popover__head"><span>Tài khoản quản trị</span></div>
+            <a class="header-popover__item" href="./Account.html"><strong>Hồ sơ tài khoản</strong><span>Xem thông tin cá nhân</span></a>
+            <a class="header-popover__item" href="./Home.html"><strong>Trang mua sắm</strong><span>Về giao diện cửa hàng</span></a>
+            <a class="header-popover__item" href="#logout" data-action="logout"><strong>Đăng xuất</strong><span>Thoát phiên đăng nhập hiện tại</span></a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Nội dung Tổng Quan Kinh Doanh -->
+      <main class="merchant-main">
+        <div class="data-source-bar" id="dataSourceBar">
+          <div class="data-source-bar__left">
+            <span class="data-source-dot" aria-hidden="true"></span>
+            <span class="data-source-msg">Đang đồng bộ dữ liệu từ Backend API...</span>
+          </div>
+          <div class="data-source-bar__actions">
+            <a class="data-source-link" href="./Login.html">Đăng nhập Seller →</a>
+          </div>
+        </div>
+
+        <section class="page-hero">
+          <div>
+            <div class="page-hero__title-row">
+              <h1 class="page-hero__title">Tổng Quan Kinh Doanh</h1>
+              <span class="ms-pill ms-pill--green">● Đồng bộ thời gian thực</span>
+            </div>
+            <p class="page-hero__subtitle" id="overviewSyncSubtitle">Dữ liệu tài chính &amp; vận hành tự động cập nhật theo trạng thái hiện tại</p>
+          </div>
+          <div class="page-hero__controls">
+            <div class="ms-segmented" role="group" aria-label="Khoảng thời gian thống kê">
+              <button class="ms-segmented__btn is-active" type="button" data-range="today">Hôm nay</button>
+              <button class="ms-segmented__btn" type="button" data-range="7d">7 ngày qua</button>
+              <button class="ms-segmented__btn" type="button" data-range="30d">30 ngày</button>
+              <button class="ms-segmented__btn" type="button" data-range="custom">Tùy chỉnh</button>
+            </div>
+            <button class="ms-btn" id="btnExportOverviewCsv" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Xuất Excel
+            </button>
+            <a class="ms-btn ms-btn--primary" href="./Ordermanage.html">+ Tạo đơn nhanh</a>
+          </div>
+        </section>
+
+        <!-- 4 KPI Cards -->
+        <section class="kpi-grid" aria-label="Chỉ số kinh doanh chính">
+          <article class="kpi-card">
+            <div class="kpi-card__top">
+              <span class="kpi-card__label">Tổng doanh thu hôm nay</span>
+              <span class="kpi-card__icon kpi-card__icon--red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </span>
+            </div>
+            <div class="kpi-card__value-row">
+              <strong class="kpi-card__value" id="kpiOverviewRevenue">18.450.000 ₫</strong>
+            </div>
+            <div class="kpi-card__meta">
+              <span class="ms-pill ms-pill--green" id="kpiOverviewRevenueTrend">↗ +12.5%</span>
+              <span>vs hôm qua (16.4M)</span>
+            </div>
+            <svg viewBox="0 0 200 28" width="100%" height="26" aria-hidden="true">
+              <polyline fill="none" stroke="#16a34a" stroke-width="2.2" points="0,24 30,21 62,22 95,15 128,17 162,9 200,4"/>
+            </svg>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-card__top">
+              <span class="kpi-card__label">Đơn hàng mới</span>
+              <span class="kpi-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </span>
+            </div>
+            <div class="kpi-card__value-row">
+              <strong class="kpi-card__value" id="kpiOverviewOrders">48</strong>
+              <span class="kpi-card__unit">đơn</span>
+            </div>
+            <div class="kpi-card__meta">
+              <span class="ms-pill ms-pill--green">↗ +8.0%</span>
+              <span id="kpiOverviewPendingSub">24 đơn chờ gói</span>
+            </div>
+            <svg viewBox="0 0 200 28" width="100%" height="26" aria-hidden="true">
+              <polyline fill="none" stroke="#111827" stroke-width="2" points="0,22 35,20 70,18 105,19 140,14 170,12 200,8"/>
+            </svg>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-card__top">
+              <span class="kpi-card__label">Tỷ lệ chuyển đổi</span>
+              <span class="kpi-card__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              </span>
+            </div>
+            <div class="kpi-card__value-row">
+              <strong class="kpi-card__value" id="kpiOverviewConversion">3.2%</strong>
+              <span class="kpi-card__unit" style="color:#15803d;">Trung bình ngành 2.8%</span>
+            </div>
+            <div class="kpi-card__meta">
+              <span>👁 2.410 lượt ghé shop</span>
+              <span>~50đ / visitor</span>
+            </div>
+            <div class="kpi-progress"><div class="kpi-progress__bar kpi-progress__bar--dark" style="width:68%;"></div></div>
+          </article>
+
+          <article class="kpi-card kpi-card--alert">
+            <div class="kpi-card__top">
+              <span class="kpi-card__label">Cảnh báo sắp hết hàng</span>
+              <span class="kpi-card__icon kpi-card__icon--red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </span>
+            </div>
+            <div class="kpi-card__value-row">
+              <strong class="kpi-card__value" id="kpiOverviewLowStock">05</strong>
+              <span class="kpi-card__unit">mặt hàng</span>
+            </div>
+            <div class="kpi-card__meta">
+              <span class="ms-pill ms-pill--red">Cần nhập kho gấp</span>
+              <a class="data-source-link" href="./ProductManagement.html?stock=low">Xem chi tiết →</a>
+            </div>
+            <div class="kpi-progress"><div class="kpi-progress__bar kpi-progress__bar--red" id="lowStockProgressBar" style="width:45%;"></div></div>
+          </article>
+        </section>
+
+        <!-- Row 2: Biểu đồ doanh thu tuần & Chỉ số vận hành -->
+        <section class="ms-grid-2-asym">
+          <article class="ms-card">
+            <div class="ms-card__header">
+              <div>
+                <h2 class="ms-card__title">Xu Hướng Doanh Thu Tuần <span class="ms-pill ms-pill--gray">T2 - CN</span></h2>
+                <p style="margin:6px 0 0;font-size:22px;font-weight:800;color:#111827;" id="weeklyHeadlineValue">114.280.000 ₫ <span style="font-size:12.5px;font-weight:500;color:#6b7280;">(Tổng 7 ngày gần nhất)</span></p>
+              </div>
+              <div class="ms-segmented" role="group" aria-label="Chế độ biểu đồ">
+                <button class="ms-segmented__btn is-active" type="button" data-chart-mode="revenue">Doanh thu</button>
+                <button class="ms-segmented__btn" type="button" data-chart-mode="orders">Lượng đơn</button>
+                <button class="ms-segmented__btn" type="button" data-chart-mode="views">Lượt xem</button>
+              </div>
+            </div>
+
+            <div class="chart-box" id="weeklyBarChartBox"></div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:12px;margin-top:10px;border-top:1px solid var(--ms-border-soft);font-size:12px;color:var(--ms-text-muted);">
+              <span><strong style="color:var(--ms-red);">■</strong> Đỉnh doanh thu: <strong>21.800.000₫</strong> (Thứ 7)</span>
+              <span><strong>■</strong> Hôm nay đang tiến tới mốc 20M</span>
+              <span style="color:#15803d;font-weight:600;">✓ Đạt 112% mục tiêu tuần</span>
+            </div>
+          </article>
+
+          <article class="ms-card">
+            <div class="ms-card__header">
+              <div>
+                <h2 class="ms-card__title">Chỉ Số Vận Hành Shop</h2>
+                <p class="ms-card__subtitle">Đánh giá tiêu chuẩn Shop Yêu Thích+ tuần này</p>
+              </div>
+              <span class="ms-pill ms-pill--green">Rất Tốt</span>
+            </div>
+
+            <div class="metric-stack">
+              <div>
+                <div class="metric-row__head"><span>Tỉ lệ phản hồi chat</span><span style="color:#15803d;">99.2%</span></div>
+                <div class="kpi-progress"><div class="kpi-progress__bar" style="width:99%;"></div></div>
+                <div class="metric-row__sub"><span>Thời gian phản hồi TB: 4 phút</span><span>Yêu cầu sàn: &gt;85%</span></div>
+              </div>
+
+              <div>
+                <div class="metric-row__head"><span>Thời gian chuẩn bị hàng</span><span>&lt; 2.0 Giờ</span></div>
+                <div class="kpi-progress"><div class="kpi-progress__bar kpi-progress__bar--dark" style="width:92%;"></div></div>
+                <div class="metric-row__sub"><span>Đóng gói trong ngày: 98%</span><span>Yêu cầu sàn: &lt; 24h</span></div>
+              </div>
+
+              <div>
+                <div class="metric-row__head"><span>Chuẩn giao vận sàn</span><span style="color:#15803d;">98.4%</span></div>
+                <div class="kpi-progress"><div class="kpi-progress__bar" style="width:98%;"></div></div>
+                <div class="metric-row__sub"><span>Tỉ lệ giao trễ: 0.6%</span><span>Hủy do người bán: 0%</span></div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:10px;background:#f8fafc;border:1px solid var(--ms-border);">
+                <div>
+                  <strong style="display:block;font-size:13.5px;" id="opsActiveProductsCount">348 Sản Phẩm Active</strong>
+                  <span style="font-size:12px;color:var(--ms-text-muted);" id="opsTotalVariantsSub">Trên tổng 360 SKU đã duyệt</span>
+                </div>
+                <a class="ms-btn ms-btn--sm" href="./ProductManagement.html">Quản lý</a>
+              </div>
+
+              <div style="padding:10px 12px;border-radius:9px;background:#f0fdf4;border:1px solid #bbf7d0;color:#15803d;font-size:12.5px;font-weight:600;display:flex;justify-content:space-between;">
+                <span>★ Huy hiệu Shop Xuất Sắc duy trì 4 tháng</span>
+                <span>›</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Row 3: Đơn hàng cần xử lý gấp & Top sản phẩm tuần -->
+        <section class="ms-grid-2-asym">
+          <article class="ms-card">
+            <div class="ms-card__header">
+              <div>
+                <h2 class="ms-card__title">Đơn Hàng Cần Xử Lý Gấp <span class="ms-pill ms-pill--red" id="urgentBadgeCount">12 chờ xuất</span></h2>
+                <p class="ms-card__subtitle">Ưu tiên đơn bàn giao trước 17:00 cho đơn vị vận chuyển</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="ms-btn ms-btn--sm" href="./Ordermanage.html?status=PENDING">Lọc nhanh</a>
+                <button class="ms-btn ms-btn--sm ms-btn--dark" id="btnOverviewBatchPrint" type="button">In hàng loạt</button>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="ms-table ms-table--compact">
+                <thead>
+                  <tr>
+                    <th>Mã đơn &amp; Thời gian</th>
+                    <th>Khách hàng</th>
+                    <th>Sản phẩm chi tiết</th>
+                    <th style="text-align:right;">Tổng tiền</th>
+                  </tr>
+                </thead>
+                <tbody id="overviewUrgentOrdersBody"></tbody>
+              </table>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:12px;font-size:12.5px;color:var(--ms-text-muted);">
+              <span id="urgentFooterSummary">Hiển thị các đơn hàng đang chờ xử lý</span>
+              <a class="data-source-link" href="./Ordermanage.html">Xem toàn bộ danh sách đơn hàng →</a>
+            </div>
+          </article>
+
+          <article class="ms-card">
+            <div class="ms-card__header">
+              <div>
+                <h2 class="ms-card__title">Top Sản Phẩm Tuần</h2>
+                <p class="ms-card__subtitle">Tự động tính toán nhu cầu tồn kho an toàn</p>
+              </div>
+              <span class="ms-pill ms-pill--gray">Xếp theo SL bán</span>
+            </div>
+
+            <div id="overviewTopProductsList"></div>
+
+            <a class="ms-btn" href="./ProductManagement.html?stock=low" style="width:100%;margin-top:14px;">
+              Tạo phiếu nhập hàng nhà cung cấp
+            </a>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer đồng bộ từ phần trước -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <section class="footer-column footer-newsletter" aria-labelledby="newsletter-title">
+        <h2 id="newsletter-title">T1shop</h2>
+        <p class="column-subtitle">Subscribe</p>
+        <p class="newsletter-copy">Get 10% off your first order</p>
+        <form class="subscribe-form" action="#subscribe" method="post" onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã đăng ký!');">
+          <label class="visually-hidden" for="subscriber-email">Enter your email</label>
+          <input id="subscriber-email" type="email" name="email" placeholder="Enter your email" required>
+          <button type="submit" aria-label="Gửi đăng ký">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m22 2-7 20-4-9-9-4Z"/>
+              <path d="M22 2 11 13"/>
+            </svg>
+          </button>
+        </form>
+      </section>
+
+      <nav class="footer-column" aria-label="Support">
+        <h2>Support</h2>
+        <ul>
+          <li><a href="#">PTIT</a></li>
+          <li><a href="mailto:t1shop@gmail.com">t1shop@gmail.com</a></li>
+          <li><a href="tel:+84015888889999">+84015-88888-9999</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-column" aria-label="Account">
+        <h2>Account</h2>
+        <ul>
+          <li><a href="./Account.html">My Account</a></li>
+          <li><a href="./Login.html">Login / Register</a></li>
+          <li><a href="./Cart.html">Cart</a></li>
+          <li><a href="./WishList.html">Wishlist</a></li>
+          <li><a href="./Shop.html">Shop</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-column" aria-label="Quick links">
+        <h2>Quick Link</h2>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms Of Use</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© Copyright Rimel 2022. All right reserved</p>
+    </div>
+  </footer>
+
+  <script src="../js/services/merchant-data.service.js"></script>
+  <script src="../js/pages/merchant-overview.page.js"></script>
+  <script src="../js/navigation.js"></script>
+</body>
+</html>

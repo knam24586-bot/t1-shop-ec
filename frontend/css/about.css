@@ -126,6 +126,74 @@
   transform: scale(1.03);
 }
 
+.story-image-wrap--t1 {
+  background: radial-gradient(circle at 75% 25%, rgba(219, 68, 68, 0.38), transparent 55%),
+    linear-gradient(135deg, #101014 0%, #1c1014 55%, #3a0d12 100%);
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px;
+  text-align: center;
+  position: relative;
+}
+
+.t1-story-showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 420px;
+}
+
+.t1-story-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(219, 68, 68, 0.18);
+  color: #ffffff;
+  font-family: var(--font-poppins);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.t1-story-logo {
+  width: min(290px, 75%);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 32px rgba(219, 68, 68, 0.35));
+  transition: transform 0.45s ease;
+}
+
+.story-image-wrap--t1:hover .t1-story-logo {
+  transform: scale(1.05);
+}
+
+.t1-story-tagline {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-family: var(--font-poppins);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (max-width: 992px) {
+  .story-image-wrap--t1 {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 640px) {
+  .story-image-wrap--t1 {
+    min-height: 300px;
+    padding: 32px 20px;
+  }
+}
+
 /* ========================================================
    3. STATS / ACHIEVEMENTS CARDS
    ======================================================== */

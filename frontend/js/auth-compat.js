@@ -6,10 +6,17 @@
   async function logout() { try { await api.logout(); } finally { session.clear(); } }
   global.T1ShopAuth = Object.freeze({ apiBase: global.T1ShopConfig.apiBase, getAccessToken: session.getAccessToken, getUser: session.getUser, saveSession: session.save, fetch: fetchApi, logout, requireAuth });
   global.T1Shop = Object.freeze({
-    pages: { home: "./Home.html", shop: "./Shop.html", cart: "./Cart.html", checkout: "./Checkout.html", login: "./Login.html", account: "./Account.html" },
+    pages: {
+      get home() { return session.isAuthenticated() ? "./E-CommerceHomePage.html" : "./Home.html"; },
+      shop: "./Shop.html",
+      cart: "./Cart.html",
+      checkout: "./Checkout.html",
+      login: "./Login.html",
+      account: "./Account.html"
+    },
     isLoggedIn: session.isAuthenticated, getLoggedInUser: session.getUser,
     requireLogin: (callback) => { if (session.isAuthenticated()) { if (typeof callback === "function") callback(); return true; } sessionStorage.setItem("t1shop-return-url", location.href); location.assign("./Login.html?auth=required"); return false; },
-    updateCartBadges: () => global.T1ShopCartApi.get().then((cart) => { const count = Number(cart.total_items) || 0; document.querySelectorAll(".cart-link, [aria-label='Giỏ hàng'], [aria-label='Cart']").forEach((link) => { let badge = link.querySelector(".cart-badge"); if (count && !badge) { badge = document.createElement("span"); badge.className = "cart-badge"; link.appendChild(badge); } if (badge) { badge.textContent = String(count); badge.hidden = count === 0; } }); }).catch(() => {})
+    updateCartBadges: () => global.T1ShopCartApi.get().then((cart) => { const count = Number(cart.total_items) || 0; document.querySelectorAll(".cart-link, [aria-label='Giỏ hàng'], [aria-label='Cart']").forEach((link) => { let badge = link.querySelector(".cart-badge"); if (count && !badge) { badge = document.createElement("span"); badge.className = "cart-badge"; link.appendChild(badge); } if (badge) { badge.textContent = String(count); badge.hidden = count === 0; badge.style.display = count > 0 ? "inline-flex" : "none"; } }); }).catch(() => {})
   });
 })(window);
 

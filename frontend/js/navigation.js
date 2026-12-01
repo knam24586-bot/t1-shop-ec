@@ -1,8 +1,15 @@
 /* Backward-compatible link cleanup for the existing static pages. */
 (function () {
   "use strict";
+  function getHomePage() {
+    try {
+      return localStorage.getItem("t1shop-access-token") ? "./E-CommerceHomePage.html" : "./Home.html";
+    } catch (_) {
+      return "./Home.html";
+    }
+  }
   const routes = {
-    "#home": "./Home.html",
+    "#home": getHomePage(),
     "#shop": "./Shop.html",
     "#wishlist": "./WishList.html",
     "#cart": "./Cart.html",

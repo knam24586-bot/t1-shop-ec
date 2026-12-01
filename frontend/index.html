@@ -1,1 +1,23 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T1 Shop</title><meta http-equiv="refresh" content="0; url=pages/Home.html"></head><body><p><a href="pages/Home.html">Mở cửa hàng T1 Shop</a></p></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>T1 Shop</title>
+</head>
+<body>
+  <script>
+    (function () {
+      var hasToken = false;
+      try {
+        hasToken = Boolean(localStorage.getItem("t1shop-access-token"));
+      } catch (_) {}
+      location.replace(hasToken ? "pages/E-CommerceHomePage.html" : "pages/Home.html");
+    })();
+  </script>
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=pages/Home.html">
+    <p><a href="pages/Home.html">Mở cửa hàng T1 Shop</a></p>
+  </noscript>
+</body>
+</html>
