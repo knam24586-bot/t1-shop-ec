@@ -1,11 +1,35 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="vi">
+<<<<<<< HEAD
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>T1 Shop</title>
+    <meta http-equiv="refresh" content="0; url=pages/Home.html" />
+  </head>
+  <body>
+    <p><a href="pages/Home.html">Mở cửa hàng T1 Shop</a></p>
+  </body>
+=======
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>T1 Shop</title>
 </head>
 <body>
-  
+  <script>
+    (function () {
+      var hasToken = false;
+      try {
+        hasToken = Boolean(localStorage.getItem("t1shop-access-token"));
+      } catch (_) {}
+      location.replace(hasToken ? "pages/E-CommerceHomePage.html" : "pages/Home.html");
+    })();
+  </script>
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=pages/Home.html">
+    <p><a href="pages/Home.html">Mở cửa hàng T1 Shop</a></p>
+  </noscript>
 </body>
+>>>>>>> f3d0bb46fc1857e81ada8568e2a6a06294f86223
 </html>

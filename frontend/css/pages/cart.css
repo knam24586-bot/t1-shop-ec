@@ -1,0 +1,456 @@
+/* ==========================================================================
+   T1 SHOP - CART PAGE STYLES (Figma Exclusive E-Commerce Layout)
+   Responsive: Desktop / Tablet / Mobile
+   ========================================================================== */
+
+.cart-page {
+  width: min(100% - 48px, 1170px);
+  margin: 48px auto 96px;
+  padding: 0;
+  flex: 1 0 auto;
+  font-family: 'Poppins', 'Inter', Arial, sans-serif;
+}
+
+.cart-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 52px;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.cart-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.cart-breadcrumb a:hover {
+  color: #111111;
+}
+
+.cart-breadcrumb span[aria-current="page"] {
+  color: #111111;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   FLOATING CART ROWS (FIGMA CARD TABLE STYLE)
+   ========================================================================== */
+.cart-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.cart-row {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1fr 0.8fr;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 36px;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 1px 13px rgba(0, 0, 0, 0.05);
+}
+
+.cart-row--head {
+  font-size: 16px;
+  font-weight: 400;
+  color: #111111;
+}
+
+.cart-row--head > div:last-child,
+.cart-cell--subtotal {
+  text-align: right;
+}
+
+.cart-cell--product {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.cart-thumb-wrap {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-thumb-wrap img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: #f5f5f5;
+}
+
+.cart-remove-badge {
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #db4444;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.92;
+  transition: transform 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.cart-remove-badge:hover {
+  transform: scale(1.1);
+  background: #b91c1c;
+  opacity: 1;
+}
+
+.cart-product-meta {
+  min-width: 0;
+}
+
+.cart-product-title {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 400;
+  color: #111111;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cart-product-title:hover {
+  color: #db4444;
+}
+
+.cart-product-sku {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.cart-cell--price,
+.cart-cell--subtotal {
+  font-size: 15.5px;
+  font-weight: 400;
+  color: #111111;
+}
+
+.cart-qty-input {
+  width: 72px;
+  height: 44px;
+  padding: 6px 10px;
+  border: 1.5px solid rgba(0, 0, 0, 0.35);
+  border-radius: 4px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  color: #111111;
+  text-align: center;
+}
+
+.cart-qty-input:focus {
+  outline: none;
+  border-color: #db4444;
+}
+
+.cart-mobile-label {
+  display: none;
+  font-size: 12.5px;
+  color: #6b7280;
+  margin-right: 6px;
+}
+
+/* ==========================================================================
+   ACTION BUTTONS ROW (Return To Shop / Update Cart)
+   ========================================================================== */
+.cart-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.cart-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 42px;
+  border: 1px solid rgba(0, 0, 0, 0.45);
+  border-radius: 4px;
+  background: #ffffff;
+  color: #111111;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cart-btn-outline:hover {
+  background: #f5f5f5;
+  border-color: #111111;
+}
+
+.cart-btn-red {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 42px;
+  border: 0;
+  border-radius: 4px;
+  background: #db4444;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.12s ease;
+}
+
+.cart-btn-red:hover {
+  background: #c53030;
+}
+
+/* ==========================================================================
+   BOTTOM ROW: COUPON CODE & CART TOTAL SUMMARY BOX
+   ========================================================================== */
+.cart-bottom-grid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 36px;
+  margin-top: 68px;
+}
+
+.cart-coupon-wrap {
+  flex: 1 1 auto;
+  max-width: 540px;
+}
+
+.cart-coupon-form {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cart-coupon-input {
+  flex: 1 1 240px;
+  max-width: 300px;
+  height: 52px;
+  padding: 0 20px;
+  border: 1px solid #111111;
+  border-radius: 4px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  color: #111111;
+}
+
+.cart-coupon-input::placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.cart-coupon-feedback {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  min-height: 20px;
+}
+
+.cart-coupon-feedback--ok {
+  color: #15803d;
+}
+
+.cart-coupon-feedback--err {
+  color: #b91c1c;
+}
+
+.cart-summary-box {
+  width: min(100%, 470px);
+  flex: 0 0 auto;
+  border: 1.5px solid #111111;
+  border-radius: 4px;
+  padding: 30px 24px;
+  background: #ffffff;
+}
+
+.cart-summary-box__title {
+  margin: 0 0 18px;
+  font-size: 20px;
+  font-weight: 500;
+  color: #111111;
+}
+
+.cart-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  font-size: 15.5px;
+  color: #111111;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+.cart-summary-row--total {
+  border-bottom: 0;
+  font-weight: 500;
+  padding-bottom: 18px;
+}
+
+.cart-summary-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   EMPTY & MESSAGE STATES
+   ========================================================================== */
+.empty-cart,
+.cart-message {
+  text-align: center;
+  padding: 64px 20px;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 1px 13px rgba(0, 0, 0, 0.05);
+}
+
+.empty-cart h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  color: #111111;
+}
+
+.empty-cart p {
+  margin: 0 0 24px;
+  font-size: 15px;
+  color: #6b7280;
+}
+
+.cart-error {
+  color: #b42318;
+}
+
+/* ==========================================================================
+   RESPONSIVE: TABLET & MOBILE
+   ========================================================================== */
+@media (max-width: 900px) {
+  .cart-page {
+    margin: 32px auto 64px;
+  }
+
+  .cart-breadcrumb {
+    margin-bottom: 32px;
+  }
+
+  .cart-row {
+    padding: 18px 20px;
+    gap: 14px;
+  }
+
+  .cart-bottom-grid {
+    flex-direction: column;
+    margin-top: 44px;
+  }
+
+  .cart-coupon-wrap,
+  .cart-summary-box {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 680px) {
+  .cart-page {
+    width: min(100% - 28px, 540px);
+  }
+
+  .cart-row--head {
+    display: none;
+  }
+
+  .cart-rows {
+    gap: 16px;
+  }
+
+  .cart-row {
+    grid-template-columns: 1fr 1fr;
+    padding: 16px;
+    gap: 12px 10px;
+  }
+
+  .cart-cell--product {
+    grid-column: 1 / -1;
+    gap: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .cart-mobile-label {
+    display: inline;
+  }
+
+  .cart-cell--price {
+    grid-column: 1;
+    font-size: 14px;
+  }
+
+  .cart-cell--qty {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .cart-cell--subtotal {
+    grid-column: 1 / -1;
+    text-align: left;
+    padding-top: 8px;
+    border-top: 1px solid #f1f5f9;
+    font-weight: 600;
+  }
+
+  .cart-actions-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cart-btn-outline,
+  .cart-btn-red {
+    width: 100%;
+    padding: 0 20px;
+    min-height: 46px;
+  }
+
+  .cart-coupon-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cart-coupon-input {
+    max-width: 100%;
+    width: 100%;
+    height: 46px;
+  }
+}

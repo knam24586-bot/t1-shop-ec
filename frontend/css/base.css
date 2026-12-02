@@ -1,0 +1,2 @@
+*,*::before,*::after{box-sizing:border-box}body{margin:0;color:var(--text,#111);background:var(--surface,#fff);font-family:Inter,Arial,sans-serif}button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}img{max-width:100%}:focus-visible{outline:3px solid #2864dc;outline-offset:2px}
+
